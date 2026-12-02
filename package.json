@@ -1,0 +1,21 @@
+{
+  "name": "european-growth-os",
+  "version": "1.0.0",
+  "description": "European Growth OS — marketing & acquisition operating system for a company internalising its marketing function. V1 demo on simulated data.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fixtures": "node scripts/generate-fixtures.cjs",
+    "schemas": "node scripts/build-schemas.cjs",
+    "agents": "node scripts/build-agents.cjs",
+    "bundle": "node scripts/bundle.cjs",
+    "workflows": "node scripts/build-workflows.cjs",
+    "build": "npm run fixtures && npm run schemas && npm run agents && npm run bundle && npm run workflows && npm run demo && node scripts/build-demo.cjs",
+    "demo": "node runtime/cli.cjs run --mode fixture",
+    "replay": "node runtime/cli.cjs run --mode replay --data fixtures/csv --out outputs/replay",
+    "status": "node runtime/cli.cjs status",
+    "serve": "python3 -m http.server 8080 --directory app",
+    "test": "node --test tests/*.test.cjs"
+  }
+}

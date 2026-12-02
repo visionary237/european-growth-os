@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/revenue.schema.json",
+  "title": "Revenue (monthly per customer)",
+  "type": "object",
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Reference to customers.id"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "country": {
+      "type": "string"
+    },
+    "business_unit": {
+      "type": "string"
+    },
+    "revenue_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "gross_margin_eur": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "customer_id",
+    "month",
+    "country",
+    "business_unit",
+    "revenue_eur",
+    "gross_margin_eur"
+  ],
+  "additionalProperties": true
+}

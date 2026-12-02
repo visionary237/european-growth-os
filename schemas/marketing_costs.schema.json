@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/marketing_costs.schema.json",
+  "title": "Marketing cost",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "media",
+        "content",
+        "tools_and_enrichment",
+        "freelance_fees",
+        "martech",
+        "events",
+        "agency_fees",
+        "other"
+      ]
+    },
+    "campaign_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "country": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "business_unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "funnel": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "amount_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "vendor_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "month",
+    "category",
+    "amount_eur"
+  ],
+  "additionalProperties": true
+}

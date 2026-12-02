@@ -1,0 +1,23 @@
+id,name,country,business_unit,channel,funnel,audience_id,start_month,status,objective,managed_by
+FR-GS-TEMP-CLI,Google Search · Temp staffing · FR clients,FR,temp,google_search,client,AUD-FR-OPS,2025-12,active,client_acquisition,freelancer
+FR-LI-TEMP-CLI,LinkedIn Ads · HR & Ops directors · FR,FR,temp,linkedin_ads,client,AUD-FR-HRD,2025-12,active,client_acquisition,freelancer
+FR-LI-PERM-CLI,LinkedIn Ads · Hiring managers · FR perm,FR,perm,linkedin_ads,client,AUD-FR-HM,2025-12,active,client_acquisition,freelancer
+FR-META-TEMP-CLI,Meta Ads · SME owners · FR,FR,temp,meta_ads,client,AUD-FR-SME,2025-12,active,client_acquisition,freelancer
+FR-GS-FS-CLI,Google Search · Facility services · FR,FR,fs,google_search,client,AUD-FR-FM,2025-12,active,client_acquisition,freelancer
+FR-SEO-ALL-CLI,SEO content hub · FR clients,FR,temp,seo,client,,2025-12,active,client_acquisition,freelancer
+FR-OUT-FS-CLI,Outbound · Facility services · FR (RUBICON lane),FR,fs,outbound,client,AUD-FR-FM,2026-03,active,client_acquisition,company
+FR-JB-TEMP-CAN,Job boards · Warehouse operators · FR,FR,temp,job_boards,candidate,AUD-FR-WH,2025-12,active,candidate_acquisition,freelancer
+FR-META-TEMP-CAN,Meta Ads · Logistics candidates · FR,FR,temp,meta_ads,candidate,AUD-FR-LOG,2025-12,active,candidate_acquisition,freelancer
+FR-GS-PERM-CAN,Google Search · Engineers · FR perm candidates,FR,perm,google_search,candidate,AUD-FR-ENG,2025-12,active,candidate_acquisition,freelancer
+BE-GS-TEMP-CLI,Google Search · Temp staffing · BE clients,BE,temp,google_search,client,AUD-BE-OPS,2025-12,active,client_acquisition,freelancer
+BE-LI-TEMP-CLI,LinkedIn Ads · HR directors · BE,BE,temp,linkedin_ads,client,AUD-BE-HRD,2025-12,active,client_acquisition,freelancer
+BE-META-TEMP-CAN,Meta Ads · Logistics candidates · BE,BE,temp,meta_ads,candidate,AUD-BE-LOG,2025-12,active,candidate_acquisition,freelancer
+BE-JB-TEMP-CAN,Job boards · Warehouse operators · BE,BE,temp,job_boards,candidate,AUD-BE-WH,2025-12,active,candidate_acquisition,freelancer
+NL-GS-TEMP-CLI,Google Search · Temp staffing · NL clients,NL,temp,google_search,client,AUD-NL-OPS,2025-12,active,client_acquisition,freelancer
+NL-LI-PERM-CLI,LinkedIn Ads · Hiring managers · NL perm,NL,perm,linkedin_ads,client,AUD-NL-HM,2025-12,active,client_acquisition,freelancer
+NL-JB-TEMP-CAN,Job boards · Warehouse operators · NL,NL,temp,job_boards,candidate,AUD-NL-WH,2025-12,active,candidate_acquisition,freelancer
+DE-GS-TEMP-CLI,Google Search · Temp staffing · DE clients,DE,temp,google_search,client,AUD-DE-OPS,2026-06,active,client_acquisition,freelancer
+DE-LI-TEMP-CLI,LinkedIn Ads · HR directors · DE,DE,temp,linkedin_ads,client,AUD-DE-HRD,2026-06,active,client_acquisition,freelancer
+DE-JB-TEMP-CAN,Job boards · Warehouse operators · DE,DE,temp,job_boards,candidate,AUD-DE-WH,2026-06,active,candidate_acquisition,freelancer
+ES-GS-TEMP-CLI,Google Search · Temp staffing · ES clients (test),ES,temp,google_search,client,AUD-ES-OPS,2026-09,active,client_acquisition,freelancer
+ES-META-TEMP-CAN,Meta Ads · Logistics candidates · ES (test),ES,temp,meta_ads,candidate,AUD-ES-LOG,2026-09,active,candidate_acquisition,freelancer

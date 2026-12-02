@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/marketing_assets.schema.json",
+  "title": "Marketing asset (handover inventory)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "campaign_history",
+        "ad_accounts",
+        "asset_ownership",
+        "analytics",
+        "search_console",
+        "crm",
+        "audiences",
+        "ad_creatives",
+        "landing_pages",
+        "budgets",
+        "automations",
+        "documentation",
+        "freelancer_dependency"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "owner_type": {
+      "type": "string",
+      "enum": [
+        "company",
+        "freelancer",
+        "agency",
+        "unknown"
+      ]
+    },
+    "admin_access_company": {
+      "type": "boolean"
+    },
+    "documented": {
+      "type": "boolean"
+    },
+    "last_verified": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "partial",
+        "missing"
+      ]
+    },
+    "contains_personal_data": {
+      "type": "boolean"
+    },
+    "risk_hint": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "category",
+    "name",
+    "platform",
+    "owner_type",
+    "admin_access_company",
+    "documented",
+    "status",
+    "contains_personal_data"
+  ],
+  "additionalProperties": true
+}

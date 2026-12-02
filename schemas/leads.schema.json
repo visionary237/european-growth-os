@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/leads.schema.json",
+  "title": "Lead",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "created_month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "description": "Reference to campaigns.id"
+    },
+    "country": {
+      "type": "string"
+    },
+    "business_unit": {
+      "type": "string"
+    },
+    "funnel": {
+      "type": "string",
+      "enum": [
+        "client",
+        "candidate"
+      ]
+    },
+    "touches": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_mql": {
+      "type": "boolean"
+    },
+    "is_sql": {
+      "type": "boolean"
+    },
+    "opportunity_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "created_month",
+    "campaign_id",
+    "country",
+    "business_unit",
+    "funnel",
+    "touches",
+    "is_mql",
+    "is_sql"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/audiences.schema.json",
+  "title": "Audience",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "description": "Reference to countries.id"
+    },
+    "funnel": {
+      "type": "string",
+      "enum": [
+        "client",
+        "candidate"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "description": "Reference to marketing_channels.id"
+    },
+    "targeting_type": {
+      "type": "string"
+    },
+    "owner_type": {
+      "type": "string",
+      "enum": [
+        "company",
+        "freelancer",
+        "agency",
+        "unknown"
+      ]
+    },
+    "documented": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "country",
+    "funnel",
+    "channel",
+    "targeting_type",
+    "owner_type",
+    "documented"
+  ],
+  "additionalProperties": true
+}

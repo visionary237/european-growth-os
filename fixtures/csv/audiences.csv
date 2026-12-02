@@ -1,0 +1,21 @@
+id,name,country,funnel,channel,targeting_type,owner_type,documented
+AUD-FR-OPS,Operations & site managers (search intent) · FR,FR,client,google_search,keyword,company,true
+AUD-FR-HRD,"HR & operations directors, logistics/industry, 50–1000 staff · FR",FR,client,linkedin_ads,matched_attributes,freelancer,false
+AUD-FR-HM,"Hiring managers, engineering & finance · FR",FR,client,linkedin_ads,matched_attributes,freelancer,false
+AUD-FR-SME,"SME owners, interest-based · FR",FR,client,meta_ads,interest,freelancer,false
+AUD-FR-FM,Facility managers & office managers · FR,FR,client,google_search,keyword,company,true
+AUD-FR-WH,Warehouse operators & forklift drivers · FR,FR,candidate,job_boards,job_category,company,true
+AUD-FR-LOG,"Logistics job seekers, 18–55 · FR",FR,candidate,meta_ads,interest,freelancer,false
+AUD-FR-ENG,Engineers searching for jobs · FR,FR,candidate,google_search,keyword,company,true
+AUD-BE-OPS,Operations managers (search intent) · BE,BE,client,google_search,keyword,company,true
+AUD-BE-HRD,HR directors · BE,BE,client,linkedin_ads,matched_attributes,freelancer,false
+AUD-BE-LOG,Logistics job seekers · BE,BE,candidate,meta_ads,interest,freelancer,false
+AUD-BE-WH,Warehouse operators · BE,BE,candidate,job_boards,job_category,company,true
+AUD-NL-OPS,Operations managers (search intent) · NL,NL,client,google_search,keyword,company,true
+AUD-NL-HM,Hiring managers · NL,NL,client,linkedin_ads,matched_attributes,freelancer,false
+AUD-NL-WH,Warehouse operators · NL,NL,candidate,job_boards,job_category,company,true
+AUD-DE-OPS,Operations managers (search intent) · DE,DE,client,google_search,keyword,company,true
+AUD-DE-HRD,HR directors · DE,DE,client,linkedin_ads,matched_attributes,company,true
+AUD-DE-WH,Warehouse operators · DE,DE,candidate,job_boards,job_category,company,true
+AUD-ES-OPS,Operations managers (search intent) · ES,ES,client,google_search,keyword,company,true
+AUD-ES-LOG,Logistics job seekers · ES,ES,candidate,meta_ads,interest,company,true

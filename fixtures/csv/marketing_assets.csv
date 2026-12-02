@@ -1,0 +1,24 @@
+id,category,name,platform,owner_type,admin_access_company,documented,last_verified,status,contains_personal_data,risk_hint,notes
+AS-01,campaign_history,"Google Ads account (search, all countries)",Google Ads,company,true,true,2026-11-20,available,false,,Company MCC owns the account; freelancer has standard access.
+AS-02,ad_accounts,Meta Business portfolio & ad account,Meta,freelancer,false,false,,partial,false,ownership,Ad account sits in the freelancer’s business portfolio. Company is only an advertiser partner.
+AS-03,ad_accounts,LinkedIn Campaign Manager account,LinkedIn,company,true,false,2026-11-18,available,false,,Company page admin confirmed; billing on company card.
+AS-04,ad_accounts,"Job board employer accounts (FR, BE, NL, DE)",Job boards,company,true,true,2026-11-15,available,false,,
+AS-05,asset_ownership,Domain names & DNS,Registrar,company,true,true,2026-11-10,available,false,,
+AS-06,analytics,GA4 property (main site),Google Analytics 4,company,true,false,2026-11-12,partial,true,tracking,Key events exist but their definitions are not documented; two duplicate lead events suspected.
+AS-07,analytics,Google Tag Manager container,GTM,freelancer,false,false,,partial,true,ownership,Container created under the freelancer’s account; company has read access only.
+AS-08,search_console,Search Console · .fr / .be / .nl,Search Console,company,true,true,2026-11-10,available,false,,
+AS-09,search_console,Search Console · .de domain,Search Console,freelancer,false,false,,missing,false,ownership,Verified via the freelancer’s DNS TXT record only.
+AS-10,crm,CRM (company instance),CRM,company,true,true,2026-11-25,available,true,,Lifecycle stages exist; MQL definition not written down.
+AS-11,crm,Lead source & UTM conventions,CRM,freelancer,true,false,,partial,true,documentation,UTM naming changed in May 2026; mapping table not provided.
+AS-12,audiences,"LinkedIn matched audiences (HR directors, hiring managers)",LinkedIn,freelancer,true,false,,partial,true,documentation,Source lists and consent basis not documented.
+AS-13,audiences,Meta custom & lookalike audiences,Meta,freelancer,false,false,,missing,true,ownership,Lives in the freelancer’s portfolio (see AS-02).
+AS-14,ad_creatives,Creative library (source files),Shared drive,freelancer,false,false,,missing,false,ownership,Only exported PNG/MP4 received; layered source files not handed over.
+AS-15,ad_creatives,Brand guidelines,Shared drive,company,true,true,2026-09-01,available,false,,
+AS-16,landing_pages,Campaign landing pages (8 pages),No-code site builder,freelancer,false,false,,partial,false,ownership,Hosted on the freelancer’s builder workspace; forms post to the company CRM.
+AS-17,budgets,Budget plan & pacing sheet 2026,Spreadsheet,freelancer,true,false,2026-11-28,available,false,documentation,Monthly plan received; assumptions behind forecasts not documented.
+AS-18,automations,Lead routing & nurture automations,n8n (freelancer instance),freelancer,false,false,,missing,false,ownership,Running on the freelancer’s own n8n; workflows not exported.
+AS-19,automations,Outbound lane (RUBICON workflows),n8n (company self-hosted),company,true,true,2026-11-22,available,false,,See vendor/rubicon.
+AS-20,documentation,Campaign naming convention & reporting guide,Doc,freelancer,true,false,,missing,false,documentation,Not provided.
+AS-21,documentation,Monthly performance reports (Jan–Oct 2026),PDF,freelancer,true,true,2026-11-05,available,false,,Report figures not reconcilable with ad platforms for Feb–Apr (Meta BE impressions missing).
+AS-22,freelancer_dependency,Freelance contract & notice period,Contract,company,true,true,2026-10-28,available,false,dependency,Ends 2026-11-30. Two weeks of paid handover support included.
+AS-23,freelancer_dependency,Personal logins used for platform 2FA,Various,freelancer,false,false,,missing,false,dependency,Several platforms use the freelancer’s phone for 2FA.

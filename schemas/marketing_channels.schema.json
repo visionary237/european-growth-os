@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/marketing_channels.schema.json",
+  "title": "Marketing channel",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "paid",
+        "owned",
+        "earned"
+      ]
+    },
+    "funnels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "min_test_budget_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "has_impressions": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "type",
+    "funnels",
+    "min_test_budget_eur",
+    "has_impressions"
+  ],
+  "additionalProperties": true
+}

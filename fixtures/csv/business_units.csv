@@ -1,0 +1,4 @@
+id,name,gross_margin_rate,target_cac_eur,target_payback_months,target_cost_per_placement_eur,monthly_churn_assumption,funnels
+temp,Temporary Staffing,0.18,3000,6,150,,client|candidate
+perm,Permanent Placement,0.85,2500,4,400,,client|candidate
+fs,Facility & Business Services,0.3,3500,9,,,client

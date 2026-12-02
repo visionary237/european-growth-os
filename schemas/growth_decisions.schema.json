@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/growth_decisions.schema.json",
+  "title": "Growth decision",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "decided_by": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "SCALE",
+        "OPTIMIZE",
+        "TEST",
+        "HOLD",
+        "STOP"
+      ]
+    },
+    "change": {
+      "type": "string"
+    },
+    "rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outcome_reviewed": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "date",
+    "decided_by",
+    "scope",
+    "decision",
+    "change",
+    "outcome_reviewed"
+  ],
+  "additionalProperties": true
+}

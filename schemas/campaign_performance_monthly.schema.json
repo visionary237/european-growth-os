@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/campaign_performance_monthly.schema.json",
+  "title": "Campaign performance (monthly fact)",
+  "type": "object",
+  "properties": {
+    "campaign_id": {
+      "type": "string",
+      "description": "Reference to campaigns.id"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "country": {
+      "type": "string"
+    },
+    "business_unit": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "funnel": {
+      "type": "string",
+      "enum": [
+        "client",
+        "candidate"
+      ]
+    },
+    "spend_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "impressions": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "clicks": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "leads": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "mqls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sqls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opportunities": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pipeline_eur": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "customers": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "campaign_id",
+    "month",
+    "country",
+    "business_unit",
+    "channel",
+    "funnel",
+    "spend_eur",
+    "leads",
+    "mqls",
+    "sqls",
+    "customers"
+  ],
+  "additionalProperties": true
+}

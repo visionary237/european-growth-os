@@ -1,0 +1,9 @@
+id,name,type,country,business_unit,funnel,date,status,cost_eur,registrants,attendees,leads,opportunities,pipeline_eur,won_gross_margin_eur,placements,note
+EV-01,Logistics & Warehousing Trade Fair (fictional) · Paris,trade_fair,FR,temp,client,2026-03-18,completed,18500,,,64,14,196000,38400,,
+EV-02,HR Leaders Breakfast · Brussels,roundtable,BE,temp,client,2026-04-23,completed,3200,34,22,15,5,69000,14100,,
+EV-03,Webinar · Temporary work compliance basics,webinar,FR,temp,client,2026-05-12,completed,1400,212,96,41,6,72000,0,,
+EV-04,Job Fair · Rotterdam (fictional),job_fair,NL,temp,candidate,2026-06-06,completed,4800,,610,188,,,,21,
+EV-05,Facility Management Forum (fictional) · Lyon,trade_fair,FR,fs,client,2026-09-29,completed,9800,,,27,4,61000,,,
+EV-06,Webinar · Market entry Germany (DE),webinar,DE,temp,client,2026-10-14,completed,1900,88,0,0,0,0,0,,Attendance export missing in fixture: attendees recorded as 0 pending check.
+EV-07,Client breakfast · Amsterdam,roundtable,NL,perm,client,2027-01-21,planned,3500,,,,,,,,
+EV-08,Job Fair · Madrid (fictional),job_fair,ES,temp,candidate,2027-02-11,planned,4200,,,,,,,,

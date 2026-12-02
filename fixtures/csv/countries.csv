@@ -1,0 +1,8 @@
+id,name,currency,languages,active,entry_status,sales_reps,sql_capacity_per_rep_month,demand_index,competition_index,cpc_index,digital_maturity_index,regulatory_complexity_index,timezone,indices_note
+FR,France,EUR,fr,true,mature,4,14,82,78,100,74,70,Europe/Paris,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+BE,Belgium,EUR,fr|nl,true,established,1,14,68,62,92,76,66,Europe/Brussels,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+NL,Netherlands,EUR,nl|en,true,established,1,14,74,70,104,88,58,Europe/Amsterdam,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+DE,Germany,EUR,de,true,launch,1,14,86,84,118,72,80,Europe/Berlin,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+ES,Spain,EUR,es,true,test,0.5,14,64,60,71,68,64,Europe/Madrid,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+IT,Italy,EUR,it,false,candidate,0,14,66,58,76,62,72,Europe/Rome,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.
+PL,Poland,PLN,pl,false,candidate,0,14,70,52,48,66,62,Europe/Warsaw,Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.

@@ -1,0 +1,166 @@
+{
+  "agent": "experimentation-agent",
+  "module": "experimentation",
+  "moduleNumber": 7,
+  "moduleName": "Experimentation Engine",
+  "input": {
+    "description": "Output of MODULES.experimentation (see engine/modules.cjs). Upstream dependencies: budget, international.",
+    "requiredKeys": [
+      "readouts",
+      "backlog"
+    ]
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "agent",
+      "module",
+      "provider",
+      "findings",
+      "recommendations",
+      "hypotheses",
+      "dataGaps"
+    ],
+    "properties": {
+      "agent": {
+        "type": "string"
+      },
+      "module": {
+        "type": "string"
+      },
+      "provider": {
+        "type": "string"
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "statement",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "severity": {
+              "enum": [
+                "info",
+                "warning",
+                "critical"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "ref"
+                ],
+                "properties": {
+                  "ref": {
+                    "type": "string"
+                  },
+                  "value": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "recommendations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "action",
+            "rationale",
+            "evidence",
+            "requiresApproval"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "action": {
+              "type": "string"
+            },
+            "decision": {
+              "enum": [
+                "SCALE",
+                "OPTIMIZE",
+                "TEST",
+                "HOLD",
+                "STOP",
+                null
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1
+            },
+            "requiresApproval": {
+              "const": true
+            }
+          }
+        }
+      },
+      "hypotheses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "statement",
+            "metric",
+            "threshold",
+            "horizonDays"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "statement": {
+              "type": "string"
+            },
+            "metric": {
+              "type": "string"
+            },
+            "threshold": {
+              "type": "string"
+            },
+            "horizonDays": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "dataGaps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "validation": [
+    "Use only facts present in the module output. Never invent results, clients, partners, studies or financial figures.",
+    "Every finding and recommendation cites ≥ 1 evidence path that resolves in the module output (`a.b[key=value].c`), with the value copied exactly.",
+    "Every number written in a statement, action or rationale must appear in the cited evidence (rounding allowed). Unsupported numbers make the whole output invalid.",
+    "Every recommendation has `requiresApproval: true`. No recommendation may apply a budget, send a message or write to a system.",
+    "`decision`, when present, is one of SCALE, OPTIMIZE, TEST, HOLD, STOP.",
+    "Hypotheses are testable: a metric, a threshold and a horizon in days.",
+    "A null KPI is reported as a data gap with its reason — never replaced by an estimate.",
+    "Simulated data is labelled as simulated in any user-facing text."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/budget_allocations.schema.json",
+  "title": "Budget allocation",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "business_unit": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "funnel": {
+      "type": "string",
+      "enum": [
+        "client",
+        "candidate"
+      ]
+    },
+    "planned_budget_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "forecast_leads": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "forecast_customers": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "approved",
+        "executed",
+        "proposal"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "month",
+    "campaign_id",
+    "country",
+    "business_unit",
+    "channel",
+    "funnel",
+    "planned_budget_eur",
+    "status"
+  ],
+  "additionalProperties": true
+}

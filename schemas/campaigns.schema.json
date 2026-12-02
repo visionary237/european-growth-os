@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/campaigns.schema.json",
+  "title": "Campaign",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "description": "Reference to countries.id"
+    },
+    "business_unit": {
+      "type": "string",
+      "description": "Reference to business_units.id"
+    },
+    "channel": {
+      "type": "string",
+      "description": "Reference to marketing_channels.id"
+    },
+    "funnel": {
+      "type": "string",
+      "enum": [
+        "client",
+        "candidate"
+      ]
+    },
+    "audience_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Reference to audiences.id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "start_month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused",
+        "ended",
+        "planned"
+      ]
+    },
+    "objective": {
+      "type": "string"
+    },
+    "managed_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "country",
+    "business_unit",
+    "channel",
+    "funnel",
+    "start_month",
+    "status",
+    "objective",
+    "managed_by"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,9 @@
+id,name,hypothesis,campaign_id,country,funnel,metric,start,end,status,control_n,control_conversions,variant_n,variant_conversions,mde_relative,owner,note
+EXP-01,Landing page: short form vs long form,A 4-field form increases lead conversion rate without lowering MQL rate.,FR-GS-TEMP-CLI,FR,client,landing_conversion_rate,2026-05-04,2026-06-15,completed,4200,252,4150,319,0.15,freelancer,
+EXP-02,LinkedIn: lead gen form vs landing page,Native lead forms lower CPL but may reduce lead quality.,FR-LI-TEMP-CLI,FR,client,mql_rate,2026-06-01,2026-07-31,completed,180,117,210,118,0.15,freelancer,
+EXP-03,Job ad: salary displayed vs hidden,Showing the hourly rate increases qualified application rate.,FR-JB-TEMP-CAN,FR,candidate,qualified_application_rate,2026-09-01,2026-10-15,completed,2600,880,2580,1010,0.1,company,
+EXP-04,BE: bilingual FR/NL ad copy,Bilingual ads raise CTR in Flanders-targeted placements.,BE-GS-TEMP-CLI,BE,client,ctr,2026-10-01,,running,5200,281,5050,297,0.1,company,
+EXP-05,Meta SME: video vs static creative,Video creative improves lead-to-MQL rate for SME owners.,FR-META-TEMP-CLI,FR,client,mql_rate,2026-04-01,2026-05-15,completed,95,31,88,33,0.2,freelancer,
+EXP-06,NL: case-study landing page,A sector case-study page increases demo-request rate.,NL-GS-TEMP-CLI,NL,client,landing_conversion_rate,2026-07-01,2026-08-31,completed,2100,126,,,0.15,freelancer,Variant results not exported by the previous provider.
+EXP-07,DE: German-native vs translated copy,Native copywriting lowers CPC-to-lead cost in DE.,DE-GS-TEMP-CLI,DE,client,landing_conversion_rate,,,proposed,,,,,0.15,company,
+EXP-08,Job ad: shift schedule in title,Showing shift hours in titles lowers no-show at interview.,NL-JB-TEMP-CAN,NL,candidate,interview_show_rate,2026-08-01,2026-09-15,completed,410,164,395,150,0.15,company,
