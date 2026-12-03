@@ -12,6 +12,8 @@ const { isNum, round, sum, groupBy, byId, clamp, uniq } = require('./util.cjs');
 const { computeKpis } = require('./kpi.cjs');
 const { predictLeads } = require('./curves.cjs');
 
+const eurTxt = (v) => (isNum(v) ? Math.round(v).toLocaleString('en-GB') : 'n/a');
+
 const DEFAULTS = {
   minCustomers: { client: 5, candidate: 20 },
   minMonths: 4,
@@ -62,29 +64,29 @@ function decideCampaign(D, camp, ctx, cfg = DEFAULTS) {
   if (!isNum(target)) { decision = 'HOLD'; reasons.push({ code: 'no_target_defined', text: `No cost target defined for ${bu.name} (${funnel} funnel): the engine cannot judge efficiency.` }); }
   else if (months < cfg.minMonths || customers < minC) {
     if (months >= cfg.minMonths && spend >= cfg.stopCostMultiple * target && (!isNum(cac) || cac > 2 * target)) {
-      decision = 'STOP'; reasons.push({ code: 'expensive_without_evidence', text: `${months} months and €${round(spend, 0)} spent (≥ ${cfg.stopCostMultiple}× target) with ${customers} result(s): average cost ${isNum(cac) ? '€' + round(cac, 0) : 'undefined'} vs target €${target}.` });
+      decision = 'STOP'; reasons.push({ code: 'expensive_without_evidence', text: `${months} months and €${eurTxt(spend)} spent (≥ ${cfg.stopCostMultiple}× target) with ${customers} result(s): average cost ${isNum(cac) ? '€' + eurTxt(cac) : 'undefined'} vs target €${eurTxt(target)}.` });
     } else {
       decision = 'TEST'; reasons.push({ code: 'insufficient_sample', text: `Sample too small to judge (${customers}/${minC} results, ${months}/${cfg.minMonths} months). Keep at test budget and define a stop rule.` });
-      if (isNum(cac)) reasons.push({ code: 'early_signal', text: `Early average cost €${round(cac, 0)} vs target €${target} (${cac <= target ? 'promising' : 'above target'}; not conclusive).` });
+      if (isNum(cac)) reasons.push({ code: 'early_signal', text: `Early average cost €${eurTxt(cac)} vs target €${eurTxt(target)} (${cac <= target ? 'promising' : 'above target'}; not conclusive).` });
     }
   } else if (cac > cfg.optimizeBand * target) {
     const launch = ctx.countries && ['launch', 'test'].includes((ctx.countries[camp.country] || {}).entry_status) && months < cfg.launchProtectionMonths;
     decision = (isNum(marginal) && marginal <= target) || launch ? 'OPTIMIZE' : 'STOP';
-    reasons.push({ code: 'cost_far_above_target', text: `Average cost €${round(cac, 0)} is ${round(cac / target, 2)}× the €${target} target over ${customers} results.` });
-    if (isNum(marginal) && marginal <= target) reasons.push({ code: 'marginal_below_target', text: `Marginal cost €${round(marginal, 0)} is below target: reduce spend toward the efficient zone rather than stop.` });
+    reasons.push({ code: 'cost_far_above_target', text: `Average cost €${eurTxt(cac)} is ${round(cac / target, 2)}× the €${eurTxt(target)} target over ${customers} results.` });
+    if (isNum(marginal) && marginal <= target) reasons.push({ code: 'marginal_below_target', text: `Marginal cost €${eurTxt(marginal)} is below target: reduce spend toward the efficient zone rather than stop.` });
     else if (launch) reasons.push({ code: 'launch_phase_protection', text: `${camp.country} is in its launch phase (${months} of ${cfg.launchProtectionMonths} protected months; recent cohorts still maturing): optimise and review at month ${cfg.launchProtectionMonths} instead of stopping.` });
   } else if (cac > target) {
-    decision = 'OPTIMIZE'; reasons.push({ code: 'cost_above_target', text: `Average cost €${round(cac, 0)} is above the €${target} target (within ${cfg.optimizeBand}×): fix targeting/creative/landing before adding budget.` });
+    decision = 'OPTIMIZE'; reasons.push({ code: 'cost_above_target', text: `Average cost €${eurTxt(cac)} is above the €${eurTxt(target)} target (within ${cfg.optimizeBand}×): fix targeting/creative/landing before adding budget.` });
   } else {
-    reasons.push({ code: 'average_within_target', text: `Average cost €${round(cac, 0)} ≤ target €${target} over ${customers} results.` });
+    reasons.push({ code: 'average_within_target', text: `Average cost €${eurTxt(cac)} ≤ target €${eurTxt(target)} over ${customers} results.` });
     if (!curve.ok && curve.reason.code === 'non_positive_elasticity') { decision = 'OPTIMIZE'; reasons.push({ code: 'saturated_no_response', text: `${curve.reason.explanation} Do not add budget; test creative/audience refresh.` }); }
     else if (!curve.ok) { decision = 'TEST'; reasons.push({ code: curve.reason.code, text: `${curve.reason.explanation} Run a controlled +20% spend step-test to measure the marginal response before scaling.` }); }
     else if (saturated || (isNum(marginal) && marginal > cfg.marginalTolerance * target)) {
       decision = 'OPTIMIZE';
-      reasons.push({ code: 'marginal_above_target', text: `Marginal cost €${round(marginal, 0)} at current spend (elasticity ${curve.elasticity}) is ${round(marginal / target, 2)}× target: the next euro is far less efficient than the average one. Do not scale; reallocate the increment.` });
+      reasons.push({ code: 'marginal_above_target', text: `Marginal cost €${eurTxt(marginal)} at current spend (elasticity ${curve.elasticity}) is ${round(marginal / target, 2)}× target: the next euro is far less efficient than the average one. Do not scale; reallocate the increment.` });
     } else if (funnel === 'client' && cap.status !== 'available') {
       decision = 'HOLD'; reasons.push({ code: 'sales_capacity_constrained', text: `${camp.country} sales capacity is ${cap.status === 'no_sales_capacity' ? 'zero' : `at ${round(cap.utilization * 100, 0)}% utilisation`}: more leads would not be worked. Scale after capacity is added.` });
-    } else { decision = 'SCALE'; reasons.push({ code: 'marginal_within_target', text: `Marginal cost €${round(marginal, 0)} stays within ${cfg.marginalTolerance}× target and capacity is available.` }); }
+    } else { decision = 'SCALE'; reasons.push({ code: 'marginal_within_target', text: `Marginal cost €${eurTxt(marginal)} stays within ${cfg.marginalTolerance}× target and capacity is available.` }); }
   }
 
   const confidence = customers >= 2 * minC && months >= 6 && (curve.r2 ?? 0) >= 0.5 ? 'high' : customers >= minC && months >= cfg.minMonths ? 'medium' : 'low';
@@ -158,7 +160,7 @@ function optimize(D, decisionList, funnel, budget, cfg = DEFAULTS) {
     best.alloc += cfg.step; remaining -= cfg.step;
   }
   const unallocated = round(Math.max(0, remaining), 0) + Math.max(0, explorationTarget - explorationSpend);
-  if (remaining >= cfg.step) notes.push(`€${round(remaining, 0)} could not be placed: every eligible campaign hit its +${cfg.maxIncrease * 100}% cap, its saturation point or its country's sales capacity. Unallocated budget is a signal, not an error.`);
+  if (remaining >= cfg.step) notes.push(`€${eurTxt(remaining)} could not be placed: every eligible campaign hit its +${cfg.maxIncrease * 100}% cap, its saturation point or its country's sales capacity. Unallocated budget is a signal, not an error.`);
 
   const proj = (i, spend) => { const l = predictLeads(i.curve, spend); return isNum(l) ? { leads: round(l, 1), results: round(l * i.l2c, 2) } : { leads: null, results: null }; };
   const rows = items.map((i) => {
@@ -199,6 +201,21 @@ const LOCAL_NOTES = {
   ES: ['Validate local temporary-work regulations with counsel before launch.'],
 };
 
+/** Market similarity between two countries on the synthetic indices (0–1). */
+function marketSimilarity(src, t) {
+  return 1 - (Math.abs(src.demand_index - t.demand_index) + Math.abs(src.competition_index - t.competition_index) + Math.abs(src.digital_maturity_index - t.digital_maturity_index)) / 300;
+}
+/** Local adaptations needed to move a campaign/playbook from src to t (shared by V1 transfers and V2 playbooks). */
+function localAdaptations(src, t) {
+  const out = [];
+  if (!t.languages.some((l) => src.languages.includes(l))) out.push(`Native ${t.languages.join('/').toUpperCase()} copy and landing page (translation alone is not enough for search intent).`);
+  if (t.currency !== src.currency) out.push(`Local currency (${t.currency}) in offers and budgets.`);
+  if (Math.abs(t.cpc_index - src.cpc_index) >= 15) out.push(`Recalibrate bids: CPC index ${t.cpc_index} vs ${src.cpc_index} in ${src.id} (synthetic index).`);
+  if (t.regulatory_complexity_index >= 70) out.push('Regulatory review before launch (complexity index ≥ 70).');
+  out.push(...(LOCAL_NOTES[t.id] || []));
+  return out;
+}
+
 function transferability(D, decisionList) {
   const C = byId(D.countries), camps = byId(D.campaigns);
   const caps = byId(capacity(D).map((c) => ({ ...c, id: c.country })));
@@ -211,7 +228,7 @@ function transferability(D, decisionList) {
     for (const t of D.countries) {
       if (t.id === s.country) continue;
       const existing = D.campaigns.find((c) => c.country === t.id && c.channel === s.channel && c.business_unit === s.business_unit && c.funnel === 'client');
-      const sim = 1 - (Math.abs(src.demand_index - t.demand_index) + Math.abs(src.competition_index - t.competition_index) + Math.abs(src.digital_maturity_index - t.digital_maturity_index)) / 300;
+      const sim = marketSimilarity(src, t);
       const channelEvidence = Math.min(1, channelProvenIn.length / Math.max(1, active));
       const sampleConfidence = s.confidence === 'high' ? 1 : s.confidence === 'medium' ? 0.7 : 0.4;
       const sharedLang = t.languages.some((l) => src.languages.includes(l));
@@ -227,11 +244,7 @@ function transferability(D, decisionList) {
       const cap = caps[t.id];
       if (cap.status === 'no_sales_capacity') blockers.push('No sales capacity in this market: leads would not be worked.');
       if (existing) continue; // already running there: judged on its own data, not transferred
-      if (!sharedLang) adaptations.push(`Native ${t.languages.join('/').toUpperCase()} copy and landing page (translation alone is not enough for search intent).`);
-      if (t.currency !== src.currency) adaptations.push(`Local currency (${t.currency}) in offers and budgets.`);
-      if (Math.abs(t.cpc_index - src.cpc_index) >= 15) adaptations.push(`Recalibrate bids: CPC index ${t.cpc_index} vs ${src.cpc_index} in ${src.id} (synthetic index).`);
-      if (t.regulatory_complexity_index >= 70) adaptations.push('Regulatory review before launch (complexity index ≥ 70).');
-      adaptations.push(...(LOCAL_NOTES[t.id] || []));
+      adaptations.push(...localAdaptations(src, t));
       adaptations.push(`Rebuild audience ${camp.audience_id ? camp.audience_id.replace(src.id, t.id) : ''} with local keywords/job titles; do not reuse ${src.id} lists.`.replace('  ', ' '));
       const level = blockers.length ? 'blocked' : score >= 70 ? 'pilot' : score >= 55 ? 'prepare' : 'not_now';
       out.push({ source_campaign_id: s.campaign_id, sourceCountry: s.country, targetCountry: t.id, channel: s.channel, business_unit: s.business_unit, score, parts, level, blockers, adaptations, suggestedPilotBudget: (D.channels.find((c) => c.id === s.channel) || {}).min_test_budget_eur || null, sourceEvidence: { avgCac: s.evidence.avgCost, customers: s.evidence.customers, confidence: s.confidence } });
@@ -242,4 +255,4 @@ function transferability(D, decisionList) {
   return Object.values(best).sort((a, b) => b.score - a.score);
 }
 
-module.exports = { DEFAULTS, capacity, decisions, decideCampaign, optimize, scenarios, transferability, unitValue, LOCAL_NOTES };
+module.exports = { DEFAULTS, capacity, decisions, decideCampaign, optimize, scenarios, transferability, unitValue, LOCAL_NOTES, marketSimilarity, localAdaptations };

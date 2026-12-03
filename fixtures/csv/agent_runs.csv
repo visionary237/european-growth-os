@@ -1,0 +1,382 @@
+id,agent,mission,month,date,status,duration_s,tokens,cost_eur,outputs,validated,error,synthetic
+RUN-0001,atlas,Refresh market scores,2026-09,2026-09-23,done,132,4389,0.19,5,true,,true
+RUN-0002,atlas,Refresh market scores,2026-09,2026-09-14,done,151,4563,0.22,4,true,,true
+RUN-0003,atlas,Refresh market scores,2026-09,2026-09-12,done,109,2409,0.2,5,true,,true
+RUN-0004,atlas,Refresh market scores,2026-09,2026-09-18,done,255,3567,0.12,2,true,,true
+RUN-0005,scout,Source accounts for a segment,2026-09,2026-09-21,done,113,6461,0.06,2,true,,true
+RUN-0006,scout,Source accounts for a segment,2026-09,2026-09-02,error,255,10971,0.05,0,false,source_data_missing,true
+RUN-0007,scout,Source accounts for a segment,2026-09,2026-09-14,done,170,9127,0.07,6,true,,true
+RUN-0008,scout,Source accounts for a segment,2026-09,2026-09-10,done,115,3947,0.05,6,true,,true
+RUN-0009,scout,Source accounts for a segment,2026-09,2026-09-12,done,59,4432,0.05,6,false,,true
+RUN-0010,scout,Source accounts for a segment,2026-09,2026-09-13,done,156,5714,0.04,6,true,,true
+RUN-0011,scout,Source accounts for a segment,2026-09,2026-09-24,done,95,9329,0.08,1,false,,true
+RUN-0012,scout,Source accounts for a segment,2026-09,2026-09-22,done,48,4871,0.05,2,true,,true
+RUN-0013,scout,Source accounts for a segment,2026-09,2026-09-10,done,147,3741,0.07,5,true,,true
+RUN-0014,scout,Source accounts for a segment,2026-09,2026-09-09,done,216,8926,0.04,4,true,,true
+RUN-0015,scout,Source accounts for a segment,2026-09,2026-09-05,done,22,8969,0.05,4,true,,true
+RUN-0016,scout,Source accounts for a segment,2026-09,2026-09-27,done,202,9625,0.08,6,true,,true
+RUN-0017,scout,Source accounts for a segment,2026-09,2026-09-02,done,241,4412,0.07,6,true,,true
+RUN-0018,scout,Source accounts for a segment,2026-09,2026-09-23,done,36,4678,0.06,6,true,,true
+RUN-0019,scout,Source accounts for a segment,2026-09,2026-09-03,done,126,3816,0.05,4,true,,true
+RUN-0020,scout,Source accounts for a segment,2026-09,2026-09-11,done,267,9511,0.05,5,true,,true
+RUN-0021,scout,Source accounts for a segment,2026-09,2026-09-02,done,277,10729,0.04,5,true,,true
+RUN-0022,scout,Source accounts for a segment,2026-09,2026-09-21,done,149,7682,0.06,4,true,,true
+RUN-0023,scout,Source accounts for a segment,2026-09,2026-09-06,needs_approval,245,2756,0.08,3,false,,true
+RUN-0024,scout,Source accounts for a segment,2026-09,2026-09-03,done,221,7310,0.04,6,true,,true
+RUN-0025,scout,Source accounts for a segment,2026-09,2026-09-24,done,277,5676,0.04,3,true,,true
+RUN-0026,scout,Source accounts for a segment,2026-09,2026-09-06,done,239,2165,0.06,5,true,,true
+RUN-0027,scout,Source accounts for a segment,2026-09,2026-09-12,done,80,10400,0.04,6,true,,true
+RUN-0028,scout,Source accounts for a segment,2026-09,2026-09-24,done,174,9808,0.08,4,true,,true
+RUN-0029,scout,Source accounts for a segment,2026-09,2026-09-12,done,122,2799,0.07,3,true,,true
+RUN-0030,hunter,Qualify accounts & contacts,2026-09,2026-09-10,done,240,2135,0.04,3,true,,true
+RUN-0031,hunter,Qualify accounts & contacts,2026-09,2026-09-11,done,220,7403,0.05,2,true,,true
+RUN-0032,hunter,Qualify accounts & contacts,2026-09,2026-09-27,done,58,9743,0.05,1,false,,true
+RUN-0033,hunter,Qualify accounts & contacts,2026-09,2026-09-12,error,84,5160,0.04,0,false,validator_rejected_unsupported_number,true
+RUN-0034,hunter,Qualify accounts & contacts,2026-09,2026-09-10,done,231,6377,0.06,1,true,,true
+RUN-0035,hunter,Qualify accounts & contacts,2026-09,2026-09-14,done,104,4706,0.07,4,true,,true
+RUN-0036,hunter,Qualify accounts & contacts,2026-09,2026-09-23,done,174,10618,0.07,2,true,,true
+RUN-0037,hunter,Qualify accounts & contacts,2026-09,2026-09-10,done,119,6752,0.05,1,true,,true
+RUN-0038,hunter,Qualify accounts & contacts,2026-09,2026-09-02,done,222,9731,0.05,5,true,,true
+RUN-0039,hunter,Qualify accounts & contacts,2026-09,2026-09-25,done,63,2119,0.03,4,true,,true
+RUN-0040,hunter,Qualify accounts & contacts,2026-09,2026-09-12,error,105,2983,0.04,0,false,validator_rejected_unsupported_number,true
+RUN-0041,hunter,Qualify accounts & contacts,2026-09,2026-09-10,done,39,4620,0.04,4,true,,true
+RUN-0042,hunter,Qualify accounts & contacts,2026-09,2026-09-12,done,73,7137,0.07,2,true,,true
+RUN-0043,hunter,Qualify accounts & contacts,2026-09,2026-09-14,done,42,8793,0.06,5,true,,true
+RUN-0044,hunter,Qualify accounts & contacts,2026-09,2026-09-24,done,247,6949,0.04,5,true,,true
+RUN-0045,hunter,Qualify accounts & contacts,2026-09,2026-09-27,done,257,6287,0.03,6,true,,true
+RUN-0046,hunter,Qualify accounts & contacts,2026-09,2026-09-27,done,78,4096,0.03,2,true,,true
+RUN-0047,hunter,Qualify accounts & contacts,2026-09,2026-09-14,done,69,8424,0.07,3,true,,true
+RUN-0048,hunter,Qualify accounts & contacts,2026-09,2026-09-19,done,36,5511,0.04,6,true,,true
+RUN-0049,hunter,Qualify accounts & contacts,2026-09,2026-09-20,done,101,9000,0.05,3,true,,true
+RUN-0050,hunter,Qualify accounts & contacts,2026-09,2026-09-14,done,253,10089,0.06,3,true,,true
+RUN-0051,hunter,Qualify accounts & contacts,2026-09,2026-09-17,done,45,7492,0.06,1,true,,true
+RUN-0052,hunter,Qualify accounts & contacts,2026-09,2026-09-16,done,21,2596,0.03,6,true,,true
+RUN-0053,hunter,Qualify accounts & contacts,2026-09,2026-09-04,done,187,6261,0.03,1,true,,true
+RUN-0054,hunter,Qualify accounts & contacts,2026-09,2026-09-18,done,41,9751,0.05,2,true,,true
+RUN-0055,echo,Draft sequence variants,2026-09,2026-09-27,error,53,9601,0.07,0,false,source_data_missing,true
+RUN-0056,echo,Draft sequence variants,2026-09,2026-09-20,done,90,10195,0.07,1,true,,true
+RUN-0057,echo,Draft sequence variants,2026-09,2026-09-04,done,246,4651,0.08,1,true,,true
+RUN-0058,echo,Draft sequence variants,2026-09,2026-09-25,done,178,5646,0.1,3,true,,true
+RUN-0059,echo,Draft sequence variants,2026-09,2026-09-24,done,132,10223,0.1,5,true,,true
+RUN-0060,echo,Draft sequence variants,2026-09,2026-09-13,done,126,2188,0.07,5,true,,true
+RUN-0061,echo,Draft sequence variants,2026-09,2026-09-21,done,95,7173,0.1,6,true,,true
+RUN-0062,echo,Draft sequence variants,2026-09,2026-09-08,error,97,4473,0.1,0,false,validator_rejected_unsupported_number,true
+RUN-0063,echo,Draft sequence variants,2026-09,2026-09-26,needs_approval,218,5150,0.07,3,false,,true
+RUN-0064,echo,Draft sequence variants,2026-09,2026-09-01,needs_approval,59,6205,0.09,5,false,,true
+RUN-0065,echo,Draft sequence variants,2026-09,2026-09-13,done,113,8673,0.08,3,true,,true
+RUN-0066,echo,Draft sequence variants,2026-09,2026-09-22,done,127,7949,0.12,1,true,,true
+RUN-0067,echo,Draft sequence variants,2026-09,2026-09-10,done,161,5976,0.08,4,true,,true
+RUN-0068,echo,Draft sequence variants,2026-09,2026-09-01,needs_approval,152,8178,0.07,5,false,,true
+RUN-0069,echo,Draft sequence variants,2026-09,2026-09-14,done,151,6304,0.07,6,true,,true
+RUN-0070,echo,Draft sequence variants,2026-09,2026-09-04,needs_approval,133,9622,0.09,2,false,,true
+RUN-0071,echo,Draft sequence variants,2026-09,2026-09-12,done,172,9172,0.06,5,true,,true
+RUN-0072,echo,Draft sequence variants,2026-09,2026-09-16,done,153,2823,0.07,3,true,,true
+RUN-0073,echo,Draft sequence variants,2026-09,2026-09-06,done,148,2830,0.07,2,true,,true
+RUN-0074,echo,Draft sequence variants,2026-09,2026-09-25,needs_approval,178,4892,0.07,1,false,,true
+RUN-0075,echo,Draft sequence variants,2026-09,2026-09-26,done,100,10438,0.12,5,false,,true
+RUN-0076,echo,Draft sequence variants,2026-09,2026-09-05,done,199,3120,0.11,3,true,,true
+RUN-0077,echo,Draft sequence variants,2026-09,2026-09-02,error,114,2317,0.09,0,false,validator_rejected_unsupported_number,true
+RUN-0078,echo,Draft sequence variants,2026-09,2026-09-24,done,67,3786,0.11,5,true,,true
+RUN-0079,echo,Draft sequence variants,2026-09,2026-09-21,done,111,9584,0.06,2,true,,true
+RUN-0080,echo,Draft sequence variants,2026-09,2026-09-08,done,90,4869,0.09,1,true,,true
+RUN-0081,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-21,done,25,3142,0.05,3,true,,true
+RUN-0082,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-03,done,184,7514,0.08,3,true,,true
+RUN-0083,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-27,done,150,5657,0.07,3,true,,true
+RUN-0084,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-07,done,114,6532,0.06,5,true,,true
+RUN-0085,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-25,done,189,8493,0.08,5,true,,true
+RUN-0086,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-13,done,83,8548,0.05,3,true,,true
+RUN-0087,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-21,done,30,3892,0.07,5,true,,true
+RUN-0088,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-02,done,195,4760,0.05,4,true,,true
+RUN-0089,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-17,done,129,5175,0.08,2,true,,true
+RUN-0090,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-10,done,261,5096,0.08,4,true,,true
+RUN-0091,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-06,done,223,3780,0.05,1,true,,true
+RUN-0092,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-14,done,21,2976,0.08,4,true,,true
+RUN-0093,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-23,done,46,4940,0.05,6,true,,true
+RUN-0094,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-02,needs_approval,166,3676,0.1,5,false,,true
+RUN-0095,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-04,done,139,4924,0.04,3,true,,true
+RUN-0096,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-13,needs_approval,277,7842,0.09,1,false,,true
+RUN-0097,pulse,CRM hygiene & lifecycle review,2026-09,2026-09-07,done,75,10521,0.08,1,true,,true
+RUN-0098,pixel,Brief content from keyword gaps,2026-09,2026-09-05,done,54,3764,0.14,4,true,,true
+RUN-0099,pixel,Brief content from keyword gaps,2026-09,2026-09-08,error,186,7795,0.23,0,false,validator_rejected_unsupported_number,true
+RUN-0100,pixel,Brief content from keyword gaps,2026-09,2026-09-09,done,222,5434,0.2,4,true,,true
+RUN-0101,pixel,Brief content from keyword gaps,2026-09,2026-09-27,done,244,6548,0.19,2,true,,true
+RUN-0102,pixel,Brief content from keyword gaps,2026-09,2026-09-27,done,200,8439,0.18,5,true,,true
+RUN-0103,pixel,Brief content from keyword gaps,2026-09,2026-09-15,done,215,9625,0.24,1,true,,true
+RUN-0104,pixel,Brief content from keyword gaps,2026-09,2026-09-21,done,83,7689,0.2,6,true,,true
+RUN-0105,nova,Read out experiments,2026-09,2026-09-18,done,257,3796,0.1,3,true,,true
+RUN-0106,nova,Read out experiments,2026-09,2026-09-05,done,186,3443,0.11,6,true,,true
+RUN-0107,nova,Read out experiments,2026-09,2026-09-22,done,231,6856,0.13,4,true,,true
+RUN-0108,nova,Read out experiments,2026-09,2026-09-10,done,164,9993,0.13,2,true,,true
+RUN-0109,nova,Read out experiments,2026-09,2026-09-22,done,141,3394,0.08,1,true,,true
+RUN-0110,nova,Read out experiments,2026-09,2026-09-23,done,82,2360,0.15,6,false,,true
+RUN-0111,orbit,Score playbook transfer,2026-09,2026-09-19,done,22,4295,0.1,3,true,,true
+RUN-0112,orbit,Score playbook transfer,2026-09,2026-09-27,done,27,6980,0.11,4,true,,true
+RUN-0113,orbit,Score playbook transfer,2026-09,2026-09-25,done,94,6432,0.13,4,true,,true
+RUN-0114,orbit,Score playbook transfer,2026-09,2026-09-12,done,171,7194,0.11,5,true,,true
+RUN-0115,orbit,Score playbook transfer,2026-09,2026-09-06,done,260,8891,0.18,6,true,,true
+RUN-0116,ledger,Reconcile marketing costs,2026-09,2026-09-25,done,240,10587,0.05,6,true,,true
+RUN-0117,ledger,Reconcile marketing costs,2026-09,2026-09-22,done,99,6308,0.05,5,true,,true
+RUN-0118,ledger,Reconcile marketing costs,2026-09,2026-09-19,needs_approval,136,2427,0.04,6,false,,true
+RUN-0119,ledger,Reconcile marketing costs,2026-09,2026-09-07,done,129,2579,0.03,6,true,,true
+RUN-0120,ledger,Reconcile marketing costs,2026-09,2026-09-22,done,57,3077,0.04,2,true,,true
+RUN-0121,ledger,Reconcile marketing costs,2026-09,2026-09-11,error,211,9838,0.04,0,false,source_data_missing,true
+RUN-0122,ledger,Reconcile marketing costs,2026-09,2026-09-07,done,153,2961,0.03,1,true,,true
+RUN-0123,ledger,Reconcile marketing costs,2026-09,2026-09-22,done,71,3426,0.04,4,true,,true
+RUN-0124,ledger,Reconcile marketing costs,2026-09,2026-09-14,done,83,2424,0.03,1,true,,true
+RUN-0125,vision,Draft executive report,2026-09,2026-09-12,done,121,10587,0.28,1,true,,true
+RUN-0126,vision,Draft executive report,2026-09,2026-09-25,needs_approval,213,4817,0.35,3,false,,true
+RUN-0127,vision,Draft executive report,2026-09,2026-09-14,done,106,10234,0.43,1,true,,true
+RUN-0128,vision,Draft executive report,2026-09,2026-09-25,error,45,4714,0.19,0,false,validator_rejected_unsupported_number,true
+RUN-0129,atlas,Refresh market scores,2026-10,2026-10-10,done,242,3816,0.19,5,true,,true
+RUN-0130,atlas,Refresh market scores,2026-10,2026-10-16,done,65,7048,0.23,6,true,,true
+RUN-0131,atlas,Refresh market scores,2026-10,2026-10-14,done,109,2257,0.25,6,true,,true
+RUN-0132,scout,Source accounts for a segment,2026-10,2026-10-09,done,221,6674,0.05,1,true,,true
+RUN-0133,scout,Source accounts for a segment,2026-10,2026-10-03,done,185,7071,0.07,3,true,,true
+RUN-0134,scout,Source accounts for a segment,2026-10,2026-10-22,done,178,8216,0.05,5,true,,true
+RUN-0135,scout,Source accounts for a segment,2026-10,2026-10-24,done,70,3373,0.08,1,true,,true
+RUN-0136,scout,Source accounts for a segment,2026-10,2026-10-06,done,231,4189,0.06,3,true,,true
+RUN-0137,scout,Source accounts for a segment,2026-10,2026-10-08,done,44,10976,0.06,6,true,,true
+RUN-0138,scout,Source accounts for a segment,2026-10,2026-10-25,done,113,3631,0.08,3,true,,true
+RUN-0139,scout,Source accounts for a segment,2026-10,2026-10-14,done,97,3174,0.07,6,false,,true
+RUN-0140,scout,Source accounts for a segment,2026-10,2026-10-20,done,213,7762,0.05,2,true,,true
+RUN-0141,scout,Source accounts for a segment,2026-10,2026-10-14,done,110,2866,0.04,1,true,,true
+RUN-0142,scout,Source accounts for a segment,2026-10,2026-10-02,done,168,2949,0.08,2,false,,true
+RUN-0143,scout,Source accounts for a segment,2026-10,2026-10-14,done,155,3419,0.04,5,true,,true
+RUN-0144,scout,Source accounts for a segment,2026-10,2026-10-21,done,134,7978,0.05,4,true,,true
+RUN-0145,scout,Source accounts for a segment,2026-10,2026-10-07,done,74,2454,0.05,1,true,,true
+RUN-0146,scout,Source accounts for a segment,2026-10,2026-10-12,done,105,3799,0.04,5,true,,true
+RUN-0147,scout,Source accounts for a segment,2026-10,2026-10-09,done,153,4679,0.05,3,true,,true
+RUN-0148,scout,Source accounts for a segment,2026-10,2026-10-17,done,213,6078,0.04,6,true,,true
+RUN-0149,scout,Source accounts for a segment,2026-10,2026-10-25,done,234,10151,0.07,4,true,,true
+RUN-0150,scout,Source accounts for a segment,2026-10,2026-10-09,needs_approval,222,10199,0.06,6,false,,true
+RUN-0151,scout,Source accounts for a segment,2026-10,2026-10-20,done,124,7432,0.08,2,true,,true
+RUN-0152,scout,Source accounts for a segment,2026-10,2026-10-16,done,35,7224,0.04,1,true,,true
+RUN-0153,scout,Source accounts for a segment,2026-10,2026-10-11,done,245,7295,0.06,4,true,,true
+RUN-0154,hunter,Qualify accounts & contacts,2026-10,2026-10-10,done,198,8277,0.06,6,true,,true
+RUN-0155,hunter,Qualify accounts & contacts,2026-10,2026-10-06,done,108,7985,0.04,1,true,,true
+RUN-0156,hunter,Qualify accounts & contacts,2026-10,2026-10-09,done,152,5030,0.06,3,true,,true
+RUN-0157,hunter,Qualify accounts & contacts,2026-10,2026-10-05,done,59,7670,0.05,4,true,,true
+RUN-0158,hunter,Qualify accounts & contacts,2026-10,2026-10-18,done,268,6190,0.03,2,true,,true
+RUN-0159,hunter,Qualify accounts & contacts,2026-10,2026-10-01,done,116,2203,0.05,6,true,,true
+RUN-0160,hunter,Qualify accounts & contacts,2026-10,2026-10-21,needs_approval,156,2788,0.03,3,false,,true
+RUN-0161,hunter,Qualify accounts & contacts,2026-10,2026-10-23,done,94,2871,0.05,4,false,,true
+RUN-0162,hunter,Qualify accounts & contacts,2026-10,2026-10-13,needs_approval,55,7999,0.06,1,false,,true
+RUN-0163,hunter,Qualify accounts & contacts,2026-10,2026-10-21,done,109,5198,0.06,3,true,,true
+RUN-0164,hunter,Qualify accounts & contacts,2026-10,2026-10-15,done,21,5156,0.04,5,true,,true
+RUN-0165,hunter,Qualify accounts & contacts,2026-10,2026-10-04,done,143,7851,0.05,1,false,,true
+RUN-0166,hunter,Qualify accounts & contacts,2026-10,2026-10-20,done,147,7803,0.06,2,true,,true
+RUN-0167,hunter,Qualify accounts & contacts,2026-10,2026-10-26,needs_approval,134,8769,0.04,5,false,,true
+RUN-0168,hunter,Qualify accounts & contacts,2026-10,2026-10-04,done,142,9548,0.06,2,true,,true
+RUN-0169,hunter,Qualify accounts & contacts,2026-10,2026-10-05,done,206,4279,0.07,5,true,,true
+RUN-0170,hunter,Qualify accounts & contacts,2026-10,2026-10-16,done,259,10870,0.04,6,true,,true
+RUN-0171,hunter,Qualify accounts & contacts,2026-10,2026-10-14,done,178,5884,0.05,5,true,,true
+RUN-0172,hunter,Qualify accounts & contacts,2026-10,2026-10-06,done,48,3298,0.06,3,true,,true
+RUN-0173,hunter,Qualify accounts & contacts,2026-10,2026-10-04,done,254,4799,0.05,2,true,,true
+RUN-0174,hunter,Qualify accounts & contacts,2026-10,2026-10-06,done,60,8304,0.07,4,true,,true
+RUN-0175,hunter,Qualify accounts & contacts,2026-10,2026-10-23,needs_approval,37,10663,0.05,4,false,,true
+RUN-0176,hunter,Qualify accounts & contacts,2026-10,2026-10-09,done,114,6765,0.06,4,true,,true
+RUN-0177,hunter,Qualify accounts & contacts,2026-10,2026-10-17,error,115,6002,0.04,0,false,validator_rejected_unsupported_number,true
+RUN-0178,echo,Draft sequence variants,2026-10,2026-10-09,error,154,10931,0.09,0,false,source_data_missing,true
+RUN-0179,echo,Draft sequence variants,2026-10,2026-10-06,done,233,5352,0.12,3,true,,true
+RUN-0180,echo,Draft sequence variants,2026-10,2026-10-05,done,39,10138,0.06,6,true,,true
+RUN-0181,echo,Draft sequence variants,2026-10,2026-10-17,needs_approval,77,10194,0.06,6,false,,true
+RUN-0182,echo,Draft sequence variants,2026-10,2026-10-04,done,266,2425,0.12,4,false,,true
+RUN-0183,echo,Draft sequence variants,2026-10,2026-10-15,done,266,8478,0.1,6,true,,true
+RUN-0184,echo,Draft sequence variants,2026-10,2026-10-22,done,76,10986,0.07,1,true,,true
+RUN-0185,echo,Draft sequence variants,2026-10,2026-10-01,done,77,4549,0.12,6,true,,true
+RUN-0186,echo,Draft sequence variants,2026-10,2026-10-05,done,158,2121,0.06,5,true,,true
+RUN-0187,echo,Draft sequence variants,2026-10,2026-10-11,done,237,4091,0.1,5,true,,true
+RUN-0188,echo,Draft sequence variants,2026-10,2026-10-13,done,130,8563,0.11,3,true,,true
+RUN-0189,echo,Draft sequence variants,2026-10,2026-10-16,done,205,7356,0.08,1,true,,true
+RUN-0190,echo,Draft sequence variants,2026-10,2026-10-21,done,103,3598,0.12,3,true,,true
+RUN-0191,echo,Draft sequence variants,2026-10,2026-10-26,done,168,10071,0.08,6,true,,true
+RUN-0192,echo,Draft sequence variants,2026-10,2026-10-20,done,34,3380,0.1,5,true,,true
+RUN-0193,echo,Draft sequence variants,2026-10,2026-10-09,done,202,6385,0.11,1,false,,true
+RUN-0194,echo,Draft sequence variants,2026-10,2026-10-17,needs_approval,168,9502,0.07,1,false,,true
+RUN-0195,echo,Draft sequence variants,2026-10,2026-10-14,done,31,5717,0.12,1,true,,true
+RUN-0196,echo,Draft sequence variants,2026-10,2026-10-25,done,247,3448,0.12,2,true,,true
+RUN-0197,echo,Draft sequence variants,2026-10,2026-10-16,done,261,8770,0.1,4,true,,true
+RUN-0198,echo,Draft sequence variants,2026-10,2026-10-19,done,252,2346,0.13,6,true,,true
+RUN-0199,echo,Draft sequence variants,2026-10,2026-10-02,done,21,10616,0.09,6,true,,true
+RUN-0200,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-26,done,28,10671,0.04,3,true,,true
+RUN-0201,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-01,done,92,8631,0.1,6,true,,true
+RUN-0202,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-05,done,167,8276,0.09,6,true,,true
+RUN-0203,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-27,done,241,4555,0.09,4,true,,true
+RUN-0204,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-07,error,67,8290,0.06,0,false,source_data_missing,true
+RUN-0205,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-01,done,263,7879,0.09,5,true,,true
+RUN-0206,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-24,done,109,7640,0.04,4,true,,true
+RUN-0207,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-24,done,252,7546,0.07,1,true,,true
+RUN-0208,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-03,done,167,4348,0.08,4,true,,true
+RUN-0209,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-04,done,160,7328,0.05,3,true,,true
+RUN-0210,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-14,done,64,5003,0.09,6,true,,true
+RUN-0211,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-09,done,22,3400,0.08,6,true,,true
+RUN-0212,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-24,done,271,6561,0.05,3,true,,true
+RUN-0213,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-06,done,74,8553,0.1,1,true,,true
+RUN-0214,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-02,done,265,7084,0.07,5,true,,true
+RUN-0215,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-17,done,220,4209,0.09,5,true,,true
+RUN-0216,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-09,done,266,4329,0.09,4,true,,true
+RUN-0217,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-26,done,186,6369,0.07,5,true,,true
+RUN-0218,pulse,CRM hygiene & lifecycle review,2026-10,2026-10-15,done,71,8791,0.07,4,true,,true
+RUN-0219,pixel,Brief content from keyword gaps,2026-10,2026-10-02,done,95,3943,0.28,4,true,,true
+RUN-0220,pixel,Brief content from keyword gaps,2026-10,2026-10-17,done,73,9584,0.21,4,true,,true
+RUN-0221,pixel,Brief content from keyword gaps,2026-10,2026-10-27,done,129,2326,0.16,1,true,,true
+RUN-0222,pixel,Brief content from keyword gaps,2026-10,2026-10-04,needs_approval,112,6133,0.17,6,false,,true
+RUN-0223,pixel,Brief content from keyword gaps,2026-10,2026-10-05,done,63,7828,0.19,3,true,,true
+RUN-0224,pixel,Brief content from keyword gaps,2026-10,2026-10-08,done,191,2160,0.25,4,true,,true
+RUN-0225,nova,Read out experiments,2026-10,2026-10-02,done,113,2510,0.07,3,true,,true
+RUN-0226,nova,Read out experiments,2026-10,2026-10-10,done,195,10900,0.12,1,true,,true
+RUN-0227,nova,Read out experiments,2026-10,2026-10-04,done,143,9438,0.08,6,true,,true
+RUN-0228,nova,Read out experiments,2026-10,2026-10-21,done,169,4248,0.15,6,true,,true
+RUN-0229,nova,Read out experiments,2026-10,2026-10-22,done,274,3226,0.15,1,true,,true
+RUN-0230,nova,Read out experiments,2026-10,2026-10-19,done,150,5796,0.09,3,true,,true
+RUN-0231,orbit,Score playbook transfer,2026-10,2026-10-08,done,36,6555,0.13,1,true,,true
+RUN-0232,orbit,Score playbook transfer,2026-10,2026-10-03,done,121,9688,0.13,4,true,,true
+RUN-0233,orbit,Score playbook transfer,2026-10,2026-10-21,done,229,9170,0.14,2,true,,true
+RUN-0234,orbit,Score playbook transfer,2026-10,2026-10-10,done,234,9659,0.12,4,true,,true
+RUN-0235,ledger,Reconcile marketing costs,2026-10,2026-10-27,done,237,7375,0.03,3,true,,true
+RUN-0236,ledger,Reconcile marketing costs,2026-10,2026-10-08,done,193,6754,0.05,4,true,,true
+RUN-0237,ledger,Reconcile marketing costs,2026-10,2026-10-03,done,42,9668,0.05,4,true,,true
+RUN-0238,ledger,Reconcile marketing costs,2026-10,2026-10-02,done,47,7719,0.04,6,true,,true
+RUN-0239,ledger,Reconcile marketing costs,2026-10,2026-10-23,done,228,8890,0.05,2,false,,true
+RUN-0240,ledger,Reconcile marketing costs,2026-10,2026-10-03,done,86,10384,0.05,6,true,,true
+RUN-0241,ledger,Reconcile marketing costs,2026-10,2026-10-04,done,242,7274,0.04,5,true,,true
+RUN-0242,ledger,Reconcile marketing costs,2026-10,2026-10-07,done,72,10484,0.04,3,true,,true
+RUN-0243,ledger,Reconcile marketing costs,2026-10,2026-10-19,done,77,3986,0.03,5,true,,true
+RUN-0244,ledger,Reconcile marketing costs,2026-10,2026-10-02,needs_approval,254,10811,0.05,4,false,,true
+RUN-0245,ledger,Reconcile marketing costs,2026-10,2026-10-12,done,76,4329,0.04,5,true,,true
+RUN-0246,ledger,Reconcile marketing costs,2026-10,2026-10-26,done,184,10734,0.06,4,true,,true
+RUN-0247,vision,Draft executive report,2026-10,2026-10-07,done,143,6467,0.28,4,true,,true
+RUN-0248,vision,Draft executive report,2026-10,2026-10-13,done,211,9675,0.39,6,true,,true
+RUN-0249,vision,Draft executive report,2026-10,2026-10-06,done,183,8663,0.24,1,true,,true
+RUN-0250,vision,Draft executive report,2026-10,2026-10-18,needs_approval,25,10450,0.28,3,false,,true
+RUN-0251,atlas,Refresh market scores,2026-11,2026-11-15,done,64,5474,0.24,6,true,,true
+RUN-0252,atlas,Refresh market scores,2026-11,2026-11-03,done,130,6121,0.12,3,true,,true
+RUN-0253,atlas,Refresh market scores,2026-11,2026-11-03,done,116,9884,0.22,1,true,,true
+RUN-0254,atlas,Refresh market scores,2026-11,2026-11-11,done,278,5353,0.19,3,true,,true
+RUN-0255,scout,Source accounts for a segment,2026-11,2026-11-03,done,89,6293,0.04,2,true,,true
+RUN-0256,scout,Source accounts for a segment,2026-11,2026-11-17,done,269,6866,0.04,2,true,,true
+RUN-0257,scout,Source accounts for a segment,2026-11,2026-11-17,needs_approval,169,8542,0.07,5,false,,true
+RUN-0258,scout,Source accounts for a segment,2026-11,2026-11-12,done,196,8490,0.06,3,true,,true
+RUN-0259,scout,Source accounts for a segment,2026-11,2026-11-24,done,172,7965,0.05,4,true,,true
+RUN-0260,scout,Source accounts for a segment,2026-11,2026-11-25,done,260,7816,0.06,5,true,,true
+RUN-0261,scout,Source accounts for a segment,2026-11,2026-11-03,done,271,4447,0.07,1,true,,true
+RUN-0262,scout,Source accounts for a segment,2026-11,2026-11-14,done,85,7777,0.06,4,true,,true
+RUN-0263,scout,Source accounts for a segment,2026-11,2026-11-17,done,199,7404,0.08,1,true,,true
+RUN-0264,scout,Source accounts for a segment,2026-11,2026-11-21,done,145,2526,0.05,6,true,,true
+RUN-0265,scout,Source accounts for a segment,2026-11,2026-11-07,done,45,3511,0.04,6,true,,true
+RUN-0266,scout,Source accounts for a segment,2026-11,2026-11-21,done,162,8657,0.05,6,true,,true
+RUN-0267,scout,Source accounts for a segment,2026-11,2026-11-09,done,253,5529,0.07,6,true,,true
+RUN-0268,scout,Source accounts for a segment,2026-11,2026-11-19,done,245,7894,0.04,2,true,,true
+RUN-0269,scout,Source accounts for a segment,2026-11,2026-11-10,done,92,5737,0.04,2,true,,true
+RUN-0270,scout,Source accounts for a segment,2026-11,2026-11-27,pending,,0,0,0,false,,true
+RUN-0271,scout,Source accounts for a segment,2026-11,2026-11-15,done,240,10722,0.05,6,true,,true
+RUN-0272,scout,Source accounts for a segment,2026-11,2026-11-25,done,196,8246,0.05,5,true,,true
+RUN-0273,scout,Source accounts for a segment,2026-11,2026-11-09,done,278,9007,0.05,6,true,,true
+RUN-0274,scout,Source accounts for a segment,2026-11,2026-11-09,done,107,6271,0.07,2,true,,true
+RUN-0275,scout,Source accounts for a segment,2026-11,2026-11-21,done,265,6165,0.08,4,true,,true
+RUN-0276,scout,Source accounts for a segment,2026-11,2026-11-22,done,201,8213,0.05,4,true,,true
+RUN-0277,scout,Source accounts for a segment,2026-11,2026-11-22,done,139,2984,0.06,2,true,,true
+RUN-0278,scout,Source accounts for a segment,2026-11,2026-11-08,error,142,2281,0.05,0,false,validator_rejected_unsupported_number,true
+RUN-0279,scout,Source accounts for a segment,2026-11,2026-11-10,done,254,3712,0.07,1,true,,true
+RUN-0280,scout,Source accounts for a segment,2026-11,2026-11-19,done,249,8801,0.05,2,true,,true
+RUN-0281,hunter,Qualify accounts & contacts,2026-11,2026-11-03,done,21,4378,0.06,1,true,,true
+RUN-0282,hunter,Qualify accounts & contacts,2026-11,2026-11-13,done,39,3468,0.05,6,true,,true
+RUN-0283,hunter,Qualify accounts & contacts,2026-11,2026-11-08,done,196,3080,0.05,4,true,,true
+RUN-0284,hunter,Qualify accounts & contacts,2026-11,2026-11-01,error,78,4284,0.06,0,false,source_data_missing,true
+RUN-0285,hunter,Qualify accounts & contacts,2026-11,2026-11-12,done,113,8910,0.04,5,true,,true
+RUN-0286,hunter,Qualify accounts & contacts,2026-11,2026-11-12,needs_approval,261,9790,0.04,4,false,,true
+RUN-0287,hunter,Qualify accounts & contacts,2026-11,2026-11-26,done,110,10524,0.05,4,true,,true
+RUN-0288,hunter,Qualify accounts & contacts,2026-11,2026-11-24,done,79,2089,0.07,5,true,,true
+RUN-0289,hunter,Qualify accounts & contacts,2026-11,2026-11-09,done,235,9498,0.06,3,true,,true
+RUN-0290,hunter,Qualify accounts & contacts,2026-11,2026-11-15,done,255,7077,0.04,5,true,,true
+RUN-0291,hunter,Qualify accounts & contacts,2026-11,2026-11-07,done,44,9428,0.05,1,true,,true
+RUN-0292,hunter,Qualify accounts & contacts,2026-11,2026-11-25,done,163,10693,0.03,1,true,,true
+RUN-0293,hunter,Qualify accounts & contacts,2026-11,2026-11-24,needs_approval,99,5980,0.04,4,false,,true
+RUN-0294,hunter,Qualify accounts & contacts,2026-11,2026-11-19,done,34,2101,0.04,3,true,,true
+RUN-0295,hunter,Qualify accounts & contacts,2026-11,2026-11-20,done,64,6950,0.04,2,true,,true
+RUN-0296,hunter,Qualify accounts & contacts,2026-11,2026-11-18,done,41,2964,0.05,6,true,,true
+RUN-0297,hunter,Qualify accounts & contacts,2026-11,2026-11-24,needs_approval,133,5683,0.07,3,false,,true
+RUN-0298,hunter,Qualify accounts & contacts,2026-11,2026-11-14,done,145,6094,0.03,2,true,,true
+RUN-0299,hunter,Qualify accounts & contacts,2026-11,2026-11-08,done,253,3614,0.06,2,true,,true
+RUN-0300,hunter,Qualify accounts & contacts,2026-11,2026-11-01,done,238,9229,0.05,1,true,,true
+RUN-0301,hunter,Qualify accounts & contacts,2026-11,2026-11-11,error,233,2071,0.06,0,false,validator_rejected_unsupported_number,true
+RUN-0302,hunter,Qualify accounts & contacts,2026-11,2026-11-21,done,106,6382,0.03,3,true,,true
+RUN-0303,hunter,Qualify accounts & contacts,2026-11,2026-11-27,pending,,0,0,0,false,,true
+RUN-0304,hunter,Qualify accounts & contacts,2026-11,2026-11-23,done,136,7233,0.05,5,true,,true
+RUN-0305,hunter,Qualify accounts & contacts,2026-11,2026-11-10,done,272,6494,0.04,6,true,,true
+RUN-0306,echo,Draft sequence variants,2026-11,2026-11-23,done,66,2017,0.1,2,true,,true
+RUN-0307,echo,Draft sequence variants,2026-11,2026-11-04,done,269,3784,0.07,4,true,,true
+RUN-0308,echo,Draft sequence variants,2026-11,2026-11-06,error,132,8874,0.07,0,false,validator_rejected_unsupported_number,true
+RUN-0309,echo,Draft sequence variants,2026-11,2026-11-06,done,182,6493,0.1,6,true,,true
+RUN-0310,echo,Draft sequence variants,2026-11,2026-11-03,error,215,8853,0.12,0,false,validator_rejected_unsupported_number,true
+RUN-0311,echo,Draft sequence variants,2026-11,2026-11-11,done,193,3769,0.1,4,false,,true
+RUN-0312,echo,Draft sequence variants,2026-11,2026-11-07,needs_approval,154,3694,0.1,6,false,,true
+RUN-0313,echo,Draft sequence variants,2026-11,2026-11-11,done,61,7350,0.07,3,true,,true
+RUN-0314,echo,Draft sequence variants,2026-11,2026-11-03,done,26,8124,0.1,3,true,,true
+RUN-0315,echo,Draft sequence variants,2026-11,2026-11-07,done,127,10111,0.08,2,true,,true
+RUN-0316,echo,Draft sequence variants,2026-11,2026-11-05,done,272,6765,0.06,2,true,,true
+RUN-0317,echo,Draft sequence variants,2026-11,2026-11-21,done,200,10491,0.09,6,true,,true
+RUN-0318,echo,Draft sequence variants,2026-11,2026-11-16,done,75,10151,0.1,3,true,,true
+RUN-0319,echo,Draft sequence variants,2026-11,2026-11-03,done,74,2219,0.11,6,true,,true
+RUN-0320,echo,Draft sequence variants,2026-11,2026-11-25,done,141,2674,0.11,5,true,,true
+RUN-0321,echo,Draft sequence variants,2026-11,2026-11-21,done,117,10059,0.06,5,true,,true
+RUN-0322,echo,Draft sequence variants,2026-11,2026-11-12,done,243,7993,0.12,1,true,,true
+RUN-0323,echo,Draft sequence variants,2026-11,2026-11-10,done,197,6725,0.1,1,true,,true
+RUN-0324,echo,Draft sequence variants,2026-11,2026-11-15,done,116,2442,0.12,4,true,,true
+RUN-0325,echo,Draft sequence variants,2026-11,2026-11-09,done,250,9050,0.09,5,true,,true
+RUN-0326,echo,Draft sequence variants,2026-11,2026-11-26,needs_approval,152,6762,0.06,3,false,,true
+RUN-0327,echo,Draft sequence variants,2026-11,2026-11-03,done,24,3288,0.1,3,true,,true
+RUN-0328,echo,Draft sequence variants,2026-11,2026-11-08,error,143,8790,0.09,0,false,validator_rejected_unsupported_number,true
+RUN-0329,echo,Draft sequence variants,2026-11,2026-11-10,done,75,6825,0.12,6,true,,true
+RUN-0330,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-26,done,238,7568,0.06,3,true,,true
+RUN-0331,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-02,done,56,7150,0.09,5,true,,true
+RUN-0332,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-21,done,198,7505,0.06,1,true,,true
+RUN-0333,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-13,done,146,4553,0.09,1,true,,true
+RUN-0334,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-20,done,219,3164,0.04,5,true,,true
+RUN-0335,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-01,done,152,4935,0.06,6,true,,true
+RUN-0336,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-08,done,237,5201,0.05,3,true,,true
+RUN-0337,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-27,pending,,0,0,0,false,,true
+RUN-0338,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-01,done,45,9915,0.08,2,true,,true
+RUN-0339,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-11,done,154,10952,0.04,3,true,,true
+RUN-0340,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-10,done,247,7429,0.05,1,true,,true
+RUN-0341,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-26,done,258,4672,0.05,4,true,,true
+RUN-0342,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-10,done,99,6323,0.04,2,true,,true
+RUN-0343,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-18,error,174,5161,0.07,0,false,source_data_missing,true
+RUN-0344,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-12,needs_approval,103,5264,0.05,1,false,,true
+RUN-0345,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-09,needs_approval,155,4538,0.05,5,false,,true
+RUN-0346,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-03,done,240,10912,0.05,2,true,,true
+RUN-0347,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-03,done,249,7811,0.07,6,true,,true
+RUN-0348,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-25,needs_approval,55,2953,0.07,2,false,,true
+RUN-0349,pulse,CRM hygiene & lifecycle review,2026-11,2026-11-06,done,262,10201,0.06,5,true,,true
+RUN-0350,pixel,Brief content from keyword gaps,2026-11,2026-11-27,pending,,0,0,0,false,,true
+RUN-0351,pixel,Brief content from keyword gaps,2026-11,2026-11-11,done,119,9722,0.27,6,true,,true
+RUN-0352,pixel,Brief content from keyword gaps,2026-11,2026-11-22,done,238,6304,0.28,1,true,,true
+RUN-0353,pixel,Brief content from keyword gaps,2026-11,2026-11-18,done,227,10802,0.24,2,true,,true
+RUN-0354,pixel,Brief content from keyword gaps,2026-11,2026-11-25,done,273,3360,0.21,5,true,,true
+RUN-0355,pixel,Brief content from keyword gaps,2026-11,2026-11-20,done,71,3296,0.18,3,true,,true
+RUN-0356,pixel,Brief content from keyword gaps,2026-11,2026-11-10,done,123,2578,0.28,4,true,,true
+RUN-0357,nova,Read out experiments,2026-11,2026-11-24,done,62,2547,0.14,3,false,,true
+RUN-0358,nova,Read out experiments,2026-11,2026-11-11,done,143,3184,0.08,1,true,,true
+RUN-0359,nova,Read out experiments,2026-11,2026-11-17,done,51,2100,0.12,3,true,,true
+RUN-0360,nova,Read out experiments,2026-11,2026-11-25,done,175,2303,0.08,2,true,,true
+RUN-0361,nova,Read out experiments,2026-11,2026-11-03,done,60,10941,0.13,3,true,,true
+RUN-0362,nova,Read out experiments,2026-11,2026-11-05,done,256,8798,0.13,4,true,,true
+RUN-0363,orbit,Score playbook transfer,2026-11,2026-11-22,done,125,9658,0.18,3,true,,true
+RUN-0364,orbit,Score playbook transfer,2026-11,2026-11-17,needs_approval,32,7393,0.11,2,false,,true
+RUN-0365,orbit,Score playbook transfer,2026-11,2026-11-26,done,195,8687,0.17,1,true,,true
+RUN-0366,orbit,Score playbook transfer,2026-11,2026-11-04,done,233,8353,0.17,5,true,,true
+RUN-0367,orbit,Score playbook transfer,2026-11,2026-11-23,done,48,5792,0.16,6,true,,true
+RUN-0368,ledger,Reconcile marketing costs,2026-11,2026-11-22,needs_approval,92,2606,0.06,1,false,,true
+RUN-0369,ledger,Reconcile marketing costs,2026-11,2026-11-18,done,262,5641,0.04,6,true,,true
+RUN-0370,ledger,Reconcile marketing costs,2026-11,2026-11-14,needs_approval,229,10683,0.04,2,false,,true
+RUN-0371,ledger,Reconcile marketing costs,2026-11,2026-11-23,done,115,2198,0.03,6,true,,true
+RUN-0372,ledger,Reconcile marketing costs,2026-11,2026-11-08,done,45,2172,0.03,6,true,,true
+RUN-0373,ledger,Reconcile marketing costs,2026-11,2026-11-18,needs_approval,148,8449,0.03,2,false,,true
+RUN-0374,ledger,Reconcile marketing costs,2026-11,2026-11-09,done,70,4031,0.04,6,true,,true
+RUN-0375,ledger,Reconcile marketing costs,2026-11,2026-11-17,done,141,9882,0.03,3,true,,true
+RUN-0376,ledger,Reconcile marketing costs,2026-11,2026-11-08,done,120,5239,0.04,6,false,,true
+RUN-0377,vision,Draft executive report,2026-11,2026-11-01,done,186,3719,0.41,3,true,,true
+RUN-0378,vision,Draft executive report,2026-11,2026-11-11,error,122,10945,0.23,0,false,validator_rejected_unsupported_number,true
+RUN-0379,vision,Draft executive report,2026-11,2026-11-01,done,185,8032,0.42,6,true,,true
+RUN-0380,vision,Draft executive report,2026-11,2026-11-14,done,94,10026,0.27,6,true,,true
+RUN-0381,vision,Draft executive report,2026-11,2026-11-15,done,29,7568,0.29,5,true,,true

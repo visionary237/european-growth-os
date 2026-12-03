@@ -23,7 +23,7 @@ Audit performed on 2026-12-02 before any code was written.
 
 ## Shared fictional company
 
-RUBICON's demo workspace is *Northbay Group (fictional)*, a facility-services seller. Growth OS uses the same fictional group, extended into a European staffing and B2B services company with three business units (Temporary Staffing, Permanent Placement, Facility & Business Services). The RUBICON outbound lane therefore plugs into the Facility & Business Services unit without any renaming.
+V1 reused RUBICON's fictional *Northbay* name. Since V2, the case-study company is the fictional *VELTRION Workforce Europe*, with three business units: Temporary Staffing, Permanent Placement, and Facility & Business Services. RUBICON still runs on its own reference demo workspace (Northbay), which is labelled as such in the UI.
 
 ## Constraints carried into the sprint
 

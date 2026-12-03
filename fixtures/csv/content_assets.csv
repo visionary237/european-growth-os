@@ -1,0 +1,12 @@
+id,title,type,country,language,funnel,keyword,intent,status,published_month,owner,production_cost_eur
+CT-01,Guide: temporary staffing costs explained,guide,FR,fr,client,temp staffing cost,commercial,published,2025-12,Pixel (briefs) · content studio (production),
+CT-02,Checklist: onboarding temporary workers safely,lead_magnet,FR,fr,client,onboarding temporary workers,informational,published,2026-01,Pixel (briefs) · content studio (production),
+CT-03,Landing: warehouse staffing in 48 hours,landing_page,FR,fr,client,warehouse staffing agency,transactional,published,2025-12,Pixel (briefs) · content studio (production),
+CT-04,Article: peak-season workforce planning,article,FR,fr,client,seasonal workforce planning,informational,published,2026-03,Pixel (briefs) · content studio (production),
+CT-05,Landing: facility services for multi-site companies,landing_page,FR,fr,client,multi-site facility services,transactional,published,2026-04,Pixel (briefs) · content studio (production),
+CT-06,Webinar replay: temporary work compliance basics,webinar_replay,FR,fr,client,temporary work compliance,informational,published,2026-05,Pixel (briefs) · content studio (production),
+CT-07,Calculator: cost of an unfilled shift,lead_magnet,FR,fr,client,cost of unfilled shift,commercial,published,2026-07,Pixel (briefs) · content studio (production),
+CT-08,Article: permanent vs temporary hiring,article,FR,fr,client,permanent vs temporary hiring,informational,published,2026-09,Pixel (briefs) · content studio (production),
+CT-09,Landing: staffing in Flanders (NL),landing_page,BE,nl,client,uitzendbureau logistiek,transactional,production,,Pixel (briefs) · content studio (production),
+CT-10,Guide: Arbeitnehmerüberlassung basics for clients,guide,DE,de,client,Arbeitnehmerüberlassung Kosten,commercial,backlog,,Pixel (briefs) · content studio (production),
+CT-11,Article: shift workers retention,article,FR,fr,client,retention shift workers,informational,backlog,,Pixel (briefs) · content studio (production),

@@ -12,4 +12,12 @@ module.exports = {
   modules: require('./modules.cjs'),
   agents: require('./agents.cjs'),
   rubicon: require('./rubicon-bridge.cjs'),
+  // V2 extensions
+  finops: require('./finops.cjs'),
+  outbound: require('./outbound.cjs'),
+  channels: require('./channels.cjs'),
+  playbooks: require('./playbooks.cjs'),
+  workforce: require('./workforce.cjs'),
+  executive: require('./executive.cjs'),
+  v2: require('./v2.cjs'),
 };

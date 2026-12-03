@@ -13,7 +13,7 @@ All workflows are **inactive** on import and have no credentials and no HTTP nod
 
 Edit the first line of the `01 · Mode & data` node:
 
-- `fixture` (default): embedded synthetic dataset (row-level leads omitted to keep the files light; lead reconciliation is reported as "not loaded").
+- `fixture` (default): embedded synthetic dataset. Row-level leads and the V2-only entities (cost ledger, outbound funnel, playbooks, etc.) are omitted to keep the files light, and lead reconciliation is reported as "not loaded". The workflows run the 10 V1 modules. V2 extensions run in the CLI and the browser (see ARCHITECTURE).
 - `replay`: place nodes before it that output `{ D }` with one array per entity (e.g. *Read/Write Files from Disk* → *Extract from File (CSV)* → a Code node that groups the rows by entity). The engine node validates `D` against the data model and stops on any error.
 - `live`: the node throws `LIVE_MODE_NOT_AVAILABLE`. No live connector exists yet (see INTEGRATION_PLAN.md).
 

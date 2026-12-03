@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/sequences.schema.json",
+  "title": "Email sequence (simulation & drafts only)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "live",
+        "draft_awaiting_approval",
+        "paused"
+      ]
+    },
+    "icp": {
+      "type": "string"
+    },
+    "persona": {
+      "type": "string"
+    },
+    "offer": {
+      "type": "string"
+    },
+    "personalization": {
+      "type": "string"
+    },
+    "steps": {
+      "type": "object"
+    },
+    "variants": {
+      "type": "object"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "simulation_and_drafts",
+        "drafts_only"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "country",
+    "language",
+    "status",
+    "icp",
+    "persona",
+    "offer",
+    "personalization",
+    "steps",
+    "variants",
+    "owner",
+    "mode"
+  ],
+  "additionalProperties": true
+}

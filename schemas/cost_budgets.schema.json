@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/cost_budgets.schema.json",
+  "title": "Cost budget (plan per month × category)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "paid_media",
+        "data_sourcing",
+        "contact_enrichment",
+        "email_verification",
+        "email_sending",
+        "domains_mailboxes",
+        "crm_subscriptions",
+        "saas_licenses",
+        "ai_tokens",
+        "ai_agent_executions",
+        "api_consumption",
+        "compute",
+        "n8n_orchestration",
+        "data_storage",
+        "backups",
+        "human_resources",
+        "freelancers",
+        "content_production",
+        "translation",
+        "events",
+        "partnerships"
+      ]
+    },
+    "planned_eur": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "month",
+    "category",
+    "planned_eur"
+  ],
+  "additionalProperties": true
+}

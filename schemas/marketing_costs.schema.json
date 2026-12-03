@@ -77,6 +77,17 @@
           "type": "null"
         }
       ]
+    },
+    "ledger_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Reference to cost_ledger.id"
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "required": [

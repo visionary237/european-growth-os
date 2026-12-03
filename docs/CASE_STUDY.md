@@ -1,45 +1,73 @@
 # Case study: European Growth OS
 
-*Portfolio project for a Growth & Acquisition Manager role. All figures below come from a **simulated** run on a **fictional** company. They show what the system computes, not results it achieved.*
+*Portfolio project for a Head of Marketing Europe role. All figures come from a **simulated** run on an **entirely fictional** company (VELTRION Workforce Europe). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
 
 ## Context
 
-A European staffing and B2B services group (fictional *Northbay Group*: FR, BE, NL, DE, ES active; IT and PL as candidates) ran its marketing through a freelancer. The contract ends on 30 November, with two weeks of paid support. The company wants to internalise the function: recover every asset, understand what the last 12 months really produced, and decide where the next euro goes, across two funnels (client companies and candidates).
+VELTRION is a European multi-site staffing and talent-services group, active in FR, BE, NL, DE and ES, with IT and PL as candidate markets. Its marketing was run by a freelancer until 30 November, with two weeks of paid support. The company wants to:
+
+- internalise the function and recover every asset;
+- harmonise fragmented data;
+- grow two funnels that must never be mixed: B2B clients and candidates;
+- decide where the next euro goes, country by country.
 
 ## Problem
 
-1. **Ownership risk.** Ad accounts, tag containers, landing pages and automations sat in the freelancer's accounts. If access is lost, campaigns and tracking stop silently.
-2. **Average metrics hide saturation.** A channel with a good average CAC can have a terrible *marginal* CAC. Scaling it burns money.
-3. **Sales capacity is the real ceiling.** In a staffing business, leads that no sales rep can work are pure cost.
-4. **AI summaries invent numbers.** A management report built by an LLM must not contain a single figure that the data does not support.
+1. **Ownership risk.** 8 critical assets (ad accounts, tag container, landing pages, automations) sit in the freelancer's accounts.
+2. **Average metrics hide saturation.** Media CAC is €2,622, but the **marginal** CAC is €7,132. Adding budget to the current mix buys expensive clients.
+3. **The real ceiling is sales capacity.** France runs at 97% of its SQL capacity, so more French leads would not be worked.
+4. **Hidden costs.** Media is only part of the cost. The fully loaded marketing CAC is €3,082, and including sales it is €4,814.
+5. **AI without control is a liability.** Agents must never invent a number or act without approval.
 
-## Approach
+## What the system does
 
-- **Handover first** (Module 1): 23 assets across 13 categories, scored by rule. The run found **8 critical risks**, 8 rupture scenarios ("landing pages go offline: paid clicks land on dead pages") and a securing checklist ordered to finish before support ends (12 days left).
-- **Audit with explicit nulls** (Module 2): 30+ KPIs, each a number with its formula or a `null` with its reason. LTV, for example, stays `null` per campaign until at least 5 churn events exist, instead of assuming a churn rate.
-- **Average vs marginal** (Module 6): a power-law response curve per campaign. On the simulated portfolio, the average client CAC is about €2.6k while the marginal CAC is about €7.1k (2.7×). The LinkedIn FR campaign, ramped up during the year, shows a marginal cost about 2.1× its average.
-- **Rule-based decisions**: 22 campaigns → 2 SCALE, 11 OPTIMIZE, 3 TEST, 3 HOLD (France is at 97% of sales capacity), 3 STOP. Each decision lists its reasons and evidence, with `autoApply:false`.
-- **Allocation under constraints**: greedy marginal allocation with an exploration reserve, ±30% bounds and country SQL capacity. Result: about €6k of the €57.6k monthly client budget **cannot be placed efficiently**. The system reports this as unallocated budget instead of pushing it into saturated lines.
-- **International transfer** (Module 8): scored transfers with blockers (no sales capacity in IT and PL) and the adaptations each pilot needs (native copy, currency, bid recalibration, a regulatory review to confirm with counsel).
-- **Validated AI agents**: 10 agents, each with a skill file, a JSON contract and a validator. A test feeds a "lying" LLM draft ("CAC fell to €950 thanks to our 4 new enterprise clients"). The validator rejects it and the deterministic output is used instead.
+**RUN**
+- Handover center: risks, rupture scenarios and a securing plan.
+- Outbound operations: 14 stages, with costs, capacity and blockers at each stage.
+- Email sequences: simulation and drafts only.
+- Paid, inbound and CRM views, with the client and candidate funnels kept apart.
+- Brand and events.
+- FinOps: one ledger, 21 categories, shared costs counted once, 6 reconciliation checks.
+
+**BUILD**
+- Market intelligence, ICP & personas, experimentation lab.
+- Playbook factory: lifecycle from idea to retire; results recomputed from data; duplication to a new market with the required adaptations.
+- AI workforce: 10 roles mapped to existing agents and RUBICON skills, with mission control and an approval center.
+- Growth stack registry: redundancies, critical dependencies, tools with unproven value.
+
+**SCALE**
+- Country performance.
+- Multichannel engine: 8 channel families, marginal return vs a hurdle, unallocated reserve.
+- Outbound scale simulator, campaign-level budget allocation, marginal economics and capacity, transferability and localization, expansion roadmap.
+
+**GOVERN**
+- Executive command center: objectives vs results, full costs, contribution, risks, opportunities, decisions; every tile drills down.
+- Executive report generated from the engine, 30/60/90-day roadmap, role coverage matrix.
+
+## Key findings of the simulated run
+
+- **Reallocate before adding.** Campaign decisions: 2 SCALE, 11 OPTIMIZE, 3 TEST, 3 HOLD, 3 STOP. About €6k of the €57.6k monthly client budget cannot be placed efficiently under current constraints.
+- **Outbound is cheap but bounded by sales.** In FR it costs €274 per opportunity and €150 per meeting. The binding constraint is French sales capacity, not mailboxes or data.
+- **More budget is not the answer yet.** At +25% budget the multichannel engine keeps €13k unallocated: no channel clears the €1.5 GM-per-€ hurdle within its constraints.
+- **Playbooks travel with conditions.** The facility outbound playbook scores 88 for Germany, but its draft lists the adaptations first: native copy, AÜG review, bid recalibration, data coverage.
 
 ## Engineering choices
 
-- One pure engine (no dependency, no I/O), bundled once and run identically by the CLI, the tests, 11 n8n workflows and the browser demo (parity is tested).
-- Three execution modes: fixture (offline, deterministic), replay (CSV exports validated against 16 schemas) and live (refuses to run until a connector is implemented *and* tested).
-- Reuse over rebuild: outbound qualification, rep allocation and CRM post-call hygiene come from [RUBICON](https://github.com/visionary237/rubicon-gtm-engine), vendored unmodified.
-- 74 automated tests, including hand-computed KPI cases, statistical references (z-test, sample size), every decision rule, network-disabled fixture runs and n8n workflow execution in a Code-node harness.
+- One pure engine (no dependency), run identically by the CLI, the tests, 11 n8n workflows and the browser.
+- V2 extends V1 without modifying its 10 modules. All 74 V1 tests pass unchanged, plus 26 V2 tests on costs, the outbound funnel, scaling decisions, playbooks and the workforce.
+- Honest labels: synthetic data, assumed economics and synthetic agent history are flagged where they appear. Nothing is sent, written or spent.
+- RUBICON is reused, not rebuilt.
 
-## What I would do in the first 90 days on the real data
+## First 90 days in the role
 
 | Days | Focus |
 |---|---|
-| 1–30 | Secure every critical asset; freeze the tracking plan; write the lifecycle definitions with sales; run in replay mode on real exports; propose the STOP list |
-| 31–60 | Reallocate within constraints; run the three highest-ICE tests; build the business case for sales capacity where it binds |
-| 61–90 | Pilot the best transferable campaign in a new market with its local adaptations; hold a quarterly decision review (decision vs outcome) |
+| 1–30 | Secure the critical assets; freeze the tracking plan; write lifecycle definitions with sales; run in replay mode on real exports; propose the STOP list |
+| 31–60 | Reallocate within constraints; run the three highest-ICE tests; build the business case for sales capacity where it binds; approve or reject the outbound pilots |
+| 61–90 | Pilot the best transferable playbook with its local adaptations; quarterly review of decisions against outcomes |
 
 ## Limits (stated, not hidden)
 
-- Simulated data and synthetic market indices; targets are demo assumptions.
-- Response curves are fitted on 12 monthly points per campaign: useful for ranking, not for precise forecasts.
-- No live connector, and the n8n workflows were verified in a harness, not yet on a live instance.
+- The data, market indices and targets are synthetic or illustrative.
+- Response curves are fitted on 12 monthly points. They are useful for ranking, not for precise forecasts.
+- No live connector or LLM is connected. The n8n workflows were verified in a harness, not yet on a live instance.

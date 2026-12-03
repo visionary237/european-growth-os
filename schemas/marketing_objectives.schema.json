@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/marketing_objectives.schema.json",
+  "title": "Marketing objective (demo target)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "period": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "description": "Reference to countries.id"
+    },
+    "new_clients_target": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pipeline_target_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "placements_target": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cac_cap_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "period",
+    "country",
+    "new_clients_target",
+    "pipeline_target_eur",
+    "placements_target",
+    "cac_cap_eur",
+    "source"
+  ],
+  "additionalProperties": true
+}

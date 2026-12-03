@@ -152,6 +152,7 @@ CREATE TABLE IF NOT EXISTS marketing_costs (
   funnel TEXT,
   amount_eur REAL NOT NULL,
   vendor_type TEXT,
+  ledger_id TEXT REFERENCES cost_ledger(id),
   PRIMARY KEY (id)
 );
 
@@ -238,5 +239,244 @@ CREATE TABLE IF NOT EXISTS events (
   won_gross_margin_eur REAL,
   placements INTEGER,
   note TEXT,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS cost_ledger (
+  id TEXT NOT NULL,
+  date TEXT NOT NULL,
+  month TEXT NOT NULL,
+  vendor TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('paid_media','data_sourcing','contact_enrichment','email_verification','email_sending','domains_mailboxes','crm_subscriptions','saas_licenses','ai_tokens','ai_agent_executions','api_consumption','compute','n8n_orchestration','data_storage','backups','human_resources','freelancers','content_production','translation','events','partnerships')),
+  quantity REAL,
+  unit TEXT,
+  unit_cost REAL,
+  currency TEXT NOT NULL,
+  total_eur REAL NOT NULL,
+  country TEXT,
+  campaign_id TEXT,
+  channel TEXT,
+  agent TEXT,
+  workflow TEXT,
+  tool_id TEXT REFERENCES growth_stack(id),
+  program TEXT,
+  cost_center TEXT NOT NULL CHECK (cost_center IN ('marketing','sales','shared')),
+  fixed_or_variable TEXT NOT NULL CHECK (fixed_or_variable IN ('fixed','variable','step')),
+  status TEXT NOT NULL CHECK (status IN ('actual','estimated','simulated')),
+  allocation TEXT NOT NULL,
+  allocation_method TEXT NOT NULL,
+  pricing TEXT,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS cost_budgets (
+  id TEXT NOT NULL,
+  month TEXT NOT NULL,
+  category TEXT NOT NULL CHECK (category IN ('paid_media','data_sourcing','contact_enrichment','email_verification','email_sending','domains_mailboxes','crm_subscriptions','saas_licenses','ai_tokens','ai_agent_executions','api_consumption','compute','n8n_orchestration','data_storage','backups','human_resources','freelancers','content_production','translation','events','partnerships')),
+  planned_eur REAL NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS outbound_funnel_monthly (
+  month TEXT NOT NULL,
+  country TEXT NOT NULL REFERENCES countries(id),
+  status TEXT NOT NULL CHECK (status IN ('live','pilot_awaiting_approval')),
+  campaign_id TEXT REFERENCES campaigns(id),
+  icp TEXT NOT NULL,
+  persona TEXT NOT NULL,
+  offer TEXT NOT NULL,
+  provider TEXT NOT NULL,
+  sequence_id TEXT NOT NULL REFERENCES sequences(id),
+  tam_accounts INTEGER NOT NULL,
+  sourced INTEGER NOT NULL,
+  deduplicated INTEGER NOT NULL,
+  qualified INTEGER NOT NULL,
+  contacts_identified INTEGER NOT NULL,
+  contacts_verified INTEGER NOT NULL,
+  offer_matched INTEGER NOT NULL,
+  outreach_prepared INTEGER NOT NULL,
+  sequenced INTEGER NOT NULL,
+  replies INTEGER NOT NULL,
+  positive_replies INTEGER NOT NULL,
+  meetings INTEGER NOT NULL,
+  opportunities INTEGER NOT NULL,
+  customers INTEGER NOT NULL,
+  PRIMARY KEY (month, country, icp, persona, offer, provider, sequence_id)
+);
+
+CREATE TABLE IF NOT EXISTS sequences (
+  id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  country TEXT NOT NULL,
+  language TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('live','draft_awaiting_approval','paused')),
+  icp TEXT NOT NULL,
+  persona TEXT NOT NULL,
+  offer TEXT NOT NULL,
+  personalization TEXT NOT NULL,
+  steps TEXT NOT NULL,
+  variants TEXT NOT NULL,
+  owner TEXT NOT NULL,
+  mode TEXT NOT NULL CHECK (mode IN ('simulation_and_drafts','drafts_only')),
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS sequence_step_stats (
+  id TEXT NOT NULL,
+  month TEXT NOT NULL,
+  sequence_id TEXT NOT NULL REFERENCES sequences(id),
+  step INTEGER NOT NULL,
+  channel TEXT NOT NULL,
+  variant TEXT NOT NULL,
+  contacts_reached INTEGER NOT NULL,
+  sent INTEGER NOT NULL,
+  delivered INTEGER NOT NULL,
+  bounced INTEGER NOT NULL,
+  calls_made INTEGER NOT NULL,
+  replies INTEGER NOT NULL,
+  replies_positive INTEGER NOT NULL,
+  replies_neutral INTEGER NOT NULL,
+  replies_objection INTEGER NOT NULL,
+  replies_not_now INTEGER NOT NULL,
+  replies_unsubscribe INTEGER NOT NULL,
+  replies_out_of_office INTEGER NOT NULL,
+  meetings INTEGER NOT NULL,
+  opportunities INTEGER NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS agent_runs (
+  id TEXT NOT NULL,
+  agent TEXT NOT NULL,
+  mission TEXT NOT NULL,
+  month TEXT NOT NULL,
+  date TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('pending','running','done','needs_approval','error')),
+  duration_s INTEGER,
+  tokens INTEGER NOT NULL,
+  cost_eur REAL NOT NULL,
+  outputs INTEGER NOT NULL,
+  validated INTEGER NOT NULL,
+  error TEXT,
+  synthetic INTEGER NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS playbooks (
+  id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  lifecycle_stage TEXT NOT NULL CHECK (lifecycle_stage IN ('idea','hypothesis','build','test','measure','validate','stack','scale','monitor','retire')),
+  version TEXT NOT NULL,
+  owner TEXT NOT NULL,
+  objective TEXT NOT NULL,
+  icp TEXT NOT NULL,
+  persona TEXT NOT NULL,
+  offer TEXT NOT NULL,
+  channel TEXT NOT NULL,
+  countries TEXT NOT NULL,
+  hypothesis TEXT NOT NULL,
+  workflow TEXT NOT NULL,
+  agents TEXT,
+  stack TEXT,
+  human_resources TEXT NOT NULL,
+  protocol TEXT NOT NULL,
+  limits TEXT NOT NULL,
+  success_criteria TEXT NOT NULL,
+  replication_conditions TEXT,
+  linked_campaigns TEXT,
+  linked_experiments TEXT,
+  linked_events TEXT,
+  parent_id TEXT,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS growth_stack (
+  id TEXT NOT NULL,
+  name TEXT NOT NULL,
+  function TEXT NOT NULL,
+  vendor TEXT NOT NULL,
+  owner TEXT NOT NULL CHECK (owner IN ('company','freelancer','agency','unknown')),
+  users INTEGER NOT NULL,
+  dependencies TEXT,
+  countries TEXT NOT NULL,
+  status TEXT NOT NULL CHECK (status IN ('active','trial','planned','to_migrate','to_retire')),
+  usage_level REAL NOT NULL,
+  data_processed TEXT,
+  risks TEXT,
+  alternatives TEXT,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS content_assets (
+  id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  type TEXT NOT NULL,
+  country TEXT NOT NULL,
+  language TEXT NOT NULL,
+  funnel TEXT NOT NULL CHECK (funnel IN ('client','candidate')),
+  keyword TEXT NOT NULL,
+  intent TEXT NOT NULL CHECK (intent IN ('informational','commercial','transactional')),
+  status TEXT NOT NULL CHECK (status IN ('backlog','production','published','retired')),
+  published_month TEXT,
+  owner TEXT NOT NULL,
+  production_cost_eur REAL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS content_performance_monthly (
+  id TEXT NOT NULL,
+  asset_id TEXT NOT NULL REFERENCES content_assets(id),
+  month TEXT NOT NULL,
+  sessions INTEGER NOT NULL,
+  leads INTEGER NOT NULL,
+  qualified_leads INTEGER NOT NULL,
+  sqls INTEGER NOT NULL,
+  production_and_update_cost_eur REAL NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS keyword_opportunities (
+  id TEXT NOT NULL,
+  keyword TEXT NOT NULL,
+  country TEXT NOT NULL,
+  intent TEXT NOT NULL,
+  monthly_volume_index REAL NOT NULL,
+  difficulty_index REAL NOT NULL,
+  current_position REAL,
+  target_asset_id TEXT REFERENCES content_assets(id),
+  synthetic INTEGER NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS channel_assumptions (
+  id TEXT NOT NULL,
+  channel_family TEXT NOT NULL,
+  country TEXT NOT NULL,
+  fixed_cost_month REAL NOT NULL,
+  variable_cost_per_unit REAL NOT NULL,
+  unit TEXT NOT NULL,
+  current_units_month REAL NOT NULL,
+  capacity_units_month REAL NOT NULL,
+  unit_to_customer_rate REAL NOT NULL,
+  lag_days REAL NOT NULL,
+  tam_units REAL,
+  human_hours_per_unit REAL NOT NULL,
+  human_hours_available_month REAL NOT NULL,
+  data_quality REAL NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('observed','assumed')),
+  uncertainty TEXT NOT NULL CHECK (uncertainty IN ('low','medium','high')),
+  note TEXT,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS marketing_objectives (
+  id TEXT NOT NULL,
+  period TEXT NOT NULL,
+  country TEXT NOT NULL REFERENCES countries(id),
+  new_clients_target REAL NOT NULL,
+  pipeline_target_eur REAL NOT NULL,
+  placements_target REAL NOT NULL,
+  cac_cap_eur REAL NOT NULL,
+  source TEXT NOT NULL,
   PRIMARY KEY (id)
 );

@@ -21,7 +21,7 @@ function outboundLane(input) {
     actions: { planned: o.metrics.plannedActions, promisedFollowUpsPlaced: o.metrics.promisedFollowUpsPlaced, escalated: o.metrics.promisedFollowUpsEscalated, byRep: o.repLoad },
     enrichment: { pendingQuotes: o.quotes.length, pendingQuoteMaxCents: o.metrics.pendingQuoteMaxCents, actualSpendCents: o.metrics.actualSpendCents },
     guarantees: o.guarantees,
-    note: 'RUBICON demo workspace (Northbay FR, facility services, fictional). Process metrics only — no RUBICON conversion performance has been measured.',
+    note: 'Real RUBICON engine run on its own reference demo workspace ("Northbay", fictional, FR facility services) — kept as shipped by RUBICON, distinct from the VELTRION case-study data. Process metrics only; no RUBICON conversion performance has been measured.',
   };
 }
 

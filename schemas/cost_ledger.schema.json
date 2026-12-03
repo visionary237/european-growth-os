@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/cost_ledger.schema.json",
+  "title": "Cost ledger entry (single source of marketing & growth costs)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "paid_media",
+        "data_sourcing",
+        "contact_enrichment",
+        "email_verification",
+        "email_sending",
+        "domains_mailboxes",
+        "crm_subscriptions",
+        "saas_licenses",
+        "ai_tokens",
+        "ai_agent_executions",
+        "api_consumption",
+        "compute",
+        "n8n_orchestration",
+        "data_storage",
+        "backups",
+        "human_resources",
+        "freelancers",
+        "content_production",
+        "translation",
+        "events",
+        "partnerships"
+      ]
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit_cost": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "currency": {
+      "type": "string"
+    },
+    "total_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "country": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "campaign_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "channel": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "agent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workflow": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tool_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Reference to growth_stack.id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "program": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cost_center": {
+      "type": "string",
+      "enum": [
+        "marketing",
+        "sales",
+        "shared"
+      ]
+    },
+    "fixed_or_variable": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "variable",
+        "step"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "actual",
+        "estimated",
+        "simulated"
+      ]
+    },
+    "allocation": {
+      "type": "object"
+    },
+    "allocation_method": {
+      "type": "string"
+    },
+    "pricing": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "date",
+    "month",
+    "vendor",
+    "category",
+    "currency",
+    "total_eur",
+    "cost_center",
+    "fixed_or_variable",
+    "status",
+    "allocation",
+    "allocation_method"
+  ],
+  "additionalProperties": true
+}

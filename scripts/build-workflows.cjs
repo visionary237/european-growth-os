@@ -14,8 +14,9 @@ const ROOT = path.join(__dirname, '..');
 
 const BUNDLE = fs.readFileSync(path.join(ROOT, 'dist', 'growth-os.bundle.js'), 'utf8').replace(/\nif \(typeof module !== 'undefined'[^\n]*\n?$/, '\n');
 const FIX = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures', 'fixture.json'), 'utf8'));
-const { leads, ...CORE } = FIX; // row-level leads omitted from workflows (aggregates carry the funnel); see docs/N8N.md
-void leads;
+// Workflows run the 10 V1 modules: row-level leads and V2-only entities are omitted to keep files light (see docs/N8N.md).
+const V2_ONLY = ['costLedger', 'costBudgets', 'outboundFunnel', 'outboundDims', 'sequences', 'sequenceStats', 'agentRuns', 'playbooks', 'stackTools', 'contentAssets', 'contentPerformance', 'keywordOpportunities', 'channelAssumptions', 'objectives'];
+const CORE = Object.fromEntries(Object.entries(FIX).filter(([k]) => k !== 'leads' && !V2_ONLY.includes(k)));
 
 const CODE = 'n8n-nodes-base.code', TRIGGER = 'n8n-nodes-base.manualTrigger', NOOP = 'n8n-nodes-base.noOp', STICKY = 'n8n-nodes-base.stickyNote';
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

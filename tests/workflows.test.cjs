@@ -36,7 +36,8 @@ function execute(wf) {
   return { items, trace, staticData };
 }
 
-const CORE = (() => { const { leads, ...rest } = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/fixture.json'), 'utf8')); void leads; return rest; })();
+const V2_ONLY = ['costLedger', 'costBudgets', 'outboundFunnel', 'outboundDims', 'sequences', 'sequenceStats', 'agentRuns', 'playbooks', 'stackTools', 'contentAssets', 'contentPerformance', 'keywordOpportunities', 'channelAssumptions', 'objectives'];
+const CORE = (() => { const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/fixture.json'), 'utf8')); return Object.fromEntries(Object.entries(all).filter(([k]) => k !== 'leads' && !V2_ONLY.includes(k))); })();
 const REF = runAll(CORE).modules;
 
 test('11 workflows generated: orchestrator + 10 modules, inactive, no credentials, no HTTP node', () => {

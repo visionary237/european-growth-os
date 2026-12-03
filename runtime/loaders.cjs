@@ -26,7 +26,7 @@ function coerce(type, raw) {
     case 'integer': return /^-?\d+$/.test(raw) ? Number(raw) : raw;
     case 'number': return /^-?\d+(\.\d+)?(e-?\d+)?$/i.test(raw) ? Number(raw) : raw;
     case 'boolean': return raw === 'true' ? true : raw === 'false' ? false : raw;
-    case 'string[]': return raw.split('|');
+    case 'string[]': if (raw.startsWith('[')) { try { return JSON.parse(raw); } catch { /* fall through */ } } return raw.split('|');
     case 'object': try { return JSON.parse(raw); } catch { return raw; }
     default: return raw;
   }

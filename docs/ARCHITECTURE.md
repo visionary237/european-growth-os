@@ -70,3 +70,24 @@ Entities: countries, business units, marketing channels, audiences, campaigns, c
 3. Simulated data is labelled in the data (`meta.simulated`), the UI banner, the reports and the workflows.
 4. Rules are versioned in code (`scale.DEFAULTS`, exposed in `budget.rules`). Changing a threshold is a code change with tests, never a silent runtime edit.
 5. A connector is never presented as operational unless tested.
+
+## V2 layer
+
+```mermaid
+flowchart LR
+  V1[10 V1 modules<br/>engine/modules.cjs] --> V2[engine/v2.cjs]
+  L[(cost_ledger)] --> F[finops.cjs]
+  O[(outbound_funnel · sequences)] --> OB[outbound.cjs]
+  F --> CH[channels.cjs<br/>8 families]
+  OB --> CH
+  PB[(playbooks)] --> P[playbooks.cjs]
+  W[workforce.cjs<br/>10 roles → V1 agents + RUBICON] --> V2
+  F --> V2
+  OB --> V2
+  CH --> V2
+  P --> V2
+  V2 --> EX[executive.cjs<br/>command center · risks · approvals · report · coverage]
+  V2 --> UI[app/shell.js<br/>RUN · BUILD · SCALE · GOVERN]
+```
+
+V2 never changes the 10 modules. It reads the same dataset and the V1 outputs. Filters and simulators in the UI call the same functions (`GOS.outbound.funnel`, `GOS.channels.allocateBudget`, `GOS.outbound.simulate`, `GOS.playbooks.duplicate`, `GOS.workforce.runLocalMission`) through the browser bundle.

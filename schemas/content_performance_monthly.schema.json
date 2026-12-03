@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/content_performance_monthly.schema.json",
+  "title": "Content performance (monthly)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "asset_id": {
+      "type": "string",
+      "description": "Reference to content_assets.id"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "sessions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "leads": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "qualified_leads": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sqls": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "production_and_update_cost_eur": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "asset_id",
+    "month",
+    "sessions",
+    "leads",
+    "qualified_leads",
+    "sqls",
+    "production_and_update_cost_eur"
+  ],
+  "additionalProperties": true
+}

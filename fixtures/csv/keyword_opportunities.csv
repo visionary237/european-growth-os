@@ -1,0 +1,9 @@
+id,keyword,country,intent,monthly_volume_index,difficulty_index,current_position,target_asset_id,synthetic
+KW-01,temp staffing agency logistics,FR,transactional,68,20,,CT-03,true
+KW-02,interim entrepôt,FR,transactional,20,40,,,true
+KW-03,multi-site cleaning contract,FR,commercial,39,63,,CT-05,true
+KW-04,uitzendbureau logistiek,BE,transactional,41,85,,CT-09,true
+KW-05,Zeitarbeit Lager,DE,transactional,28,72,,,true
+KW-06,Arbeitnehmerüberlassung Kosten,DE,commercial,51,85,24,CT-10,true
+KW-07,shift scheduling template,FR,informational,26,68,,,true
+KW-08,ETT logística,ES,transactional,61,46,,,true

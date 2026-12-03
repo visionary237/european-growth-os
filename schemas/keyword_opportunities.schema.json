@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/keyword_opportunities.schema.json",
+  "title": "Keyword opportunity (synthetic indices)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "keyword": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "monthly_volume_index": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "difficulty_index": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "current_position": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "target_asset_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Reference to content_assets.id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "keyword",
+    "country",
+    "intent",
+    "monthly_volume_index",
+    "difficulty_index",
+    "synthetic"
+  ],
+  "additionalProperties": true
+}

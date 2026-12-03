@@ -2,9 +2,9 @@
 /*
  * Deterministic fixture generator — European Growth OS.
  *
- * Produces SYNTHETIC data for a FICTIONAL company (Northbay Group, the same
- * fictional group used by RUBICON's demo). Every number below is invented for
- * demonstration and must never be presented as a commercial result.
+ * Produces SYNTHETIC data for a FICTIONAL company (VELTRION Workforce Europe).
+ * Every number below is invented for demonstration and must never be presented
+ * as a commercial result.
  *
  *   node scripts/generate-fixtures.cjs        → fixtures/fixture.json + fixtures/csv/*.csv
  *
@@ -15,6 +15,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
+const { buildV2 } = require('./generate-v2.cjs');
 const SEED = 20261202;
 
 // ── deterministic PRNG (mulberry32) ──
@@ -35,8 +36,8 @@ function build(seed = SEED) {
   const r2 = (x) => Math.round(x * 100) / 100;
 
   const company = {
-    id: 'northbay', name: 'Northbay Group (fictional)', hq: 'FR', sector: 'Staffing & B2B services',
-    description: 'Fictional European staffing and B2B services group used for demonstration only. Shares its name with the RUBICON demo workspace.',
+    id: 'veltrion', name: 'VELTRION Workforce Europe (fictional)', hq: 'FR', sector: 'B2B staffing, recruitment & workforce services',
+    description: 'Entirely fictional European multi-site staffing and talent-services company used for demonstration only. It is not the hiring company and not any real company. Working name, checked for obvious conflicts on 2026-12-03 (no staffing company of that name found; trademark search still recommended before publication).',
     simulated: true,
   };
 
@@ -266,7 +267,10 @@ function build(seed = SEED) {
     handover: { freelance_contract_end: '2026-11-30', paid_support_until: '2026-12-14', target_sales_cac_note: 'Targets are management assumptions set for the demo.' },
     disclaimer: 'SIMULATED DATA — fictional company, synthetic figures generated for demonstration. Not commercial results.',
   };
-  return { meta, countries, businessUnits, channels, audiences, campaigns, performance, leads, opportunities, customers, revenue, marketingCosts, budgets, experiments, growthDecisions, marketingAssets, events };
+  const v1 = { meta, countries, businessUnits, channels, audiences, campaigns, performance, leads, opportunities, customers, revenue, marketingCosts, budgets, experiments, growthDecisions, marketingAssets, events };
+  // V2 layer: own PRNG stream (V1 figures unchanged); marketingCosts is re-derived from the cost ledger.
+  void marketingCosts;
+  return { ...v1, ...buildV2(v1, seed) };
 }
 
 function toCsv(rows) {
@@ -274,13 +278,13 @@ function toCsv(rows) {
   const cols = [...rows.reduce((s, r) => { Object.keys(r).forEach((k) => s.add(k)); return s; }, new Set())];
   const cell = (v) => {
     if (v === null || v === undefined) return '';
-    const s = Array.isArray(v) ? v.join('|') : typeof v === 'object' ? JSON.stringify(v) : String(v);
+    const s = Array.isArray(v) && v.length && v.every((x) => typeof x !== 'object') ? v.join('|') : typeof v === 'object' ? JSON.stringify(v) : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n') + '\n';
 }
 
-const CSV_FILES = { countries: 'countries', businessUnits: 'business_units', channels: 'marketing_channels', audiences: 'audiences', campaigns: 'campaigns', performance: 'campaign_performance_monthly', leads: 'leads', opportunities: 'opportunities', customers: 'customers', revenue: 'revenue', marketingCosts: 'marketing_costs', budgets: 'budget_allocations', experiments: 'experiments', growthDecisions: 'growth_decisions', marketingAssets: 'marketing_assets', events: 'events' };
+const CSV_FILES = { countries: 'countries', businessUnits: 'business_units', channels: 'marketing_channels', audiences: 'audiences', campaigns: 'campaigns', performance: 'campaign_performance_monthly', leads: 'leads', opportunities: 'opportunities', customers: 'customers', revenue: 'revenue', marketingCosts: 'marketing_costs', budgets: 'budget_allocations', experiments: 'experiments', growthDecisions: 'growth_decisions', marketingAssets: 'marketing_assets', events: 'events', costLedger: 'cost_ledger', costBudgets: 'cost_budgets', outboundFunnel: 'outbound_funnel_monthly', sequences: 'sequences', sequenceStats: 'sequence_step_stats', agentRuns: 'agent_runs', playbooks: 'playbooks', stackTools: 'growth_stack', contentAssets: 'content_assets', contentPerformance: 'content_performance_monthly', keywordOpportunities: 'keyword_opportunities', channelAssumptions: 'channel_assumptions', objectives: 'marketing_objectives' };
 
 function write(outDir = path.join(ROOT, 'fixtures'), seed = SEED) {
   const f = build(seed);

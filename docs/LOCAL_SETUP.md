@@ -11,12 +11,12 @@
 ```bash
 git clone https://github.com/visionary237/european-growth-os.git
 cd european-growth-os
-npm test               # 74 tests, ~10 s
+npm test               # 100 tests, ~10 s
 npm run demo           # fixture run: outputs/fixture/{report.json, executive-summary.md, checkpoints/}
 npm run serve          # open http://localhost:8080
 ```
 
-Expected CLI line: `mode=fixture modules=10 agents=10 invalidAgents=0 resumed=0 in ~150 ms`.
+Expected CLI line: `mode=fixture modules=10 agents=10 invalidAgents=0 resumed=0 v2=2.0.0 reconciliation=ok in ~250 ms`. The standalone demo is `dist/demo.html` (also copied to `site/index.html` for GitHub Pages).
 
 ## Useful commands
 

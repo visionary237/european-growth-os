@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/playbooks.schema.json",
+  "title": "Growth playbook",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "lifecycle_stage": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "hypothesis",
+        "build",
+        "test",
+        "measure",
+        "validate",
+        "stack",
+        "scale",
+        "monitor",
+        "retire"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "icp": {
+      "type": "string"
+    },
+    "persona": {
+      "type": "string"
+    },
+    "offer": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "workflow": {
+      "type": "string"
+    },
+    "agents": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "stack": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "human_resources": {
+      "type": "string"
+    },
+    "protocol": {
+      "type": "string"
+    },
+    "limits": {
+      "type": "string"
+    },
+    "success_criteria": {
+      "type": "object"
+    },
+    "replication_conditions": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_campaigns": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_experiments": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linked_events": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "lifecycle_stage",
+    "version",
+    "owner",
+    "objective",
+    "icp",
+    "persona",
+    "offer",
+    "channel",
+    "countries",
+    "hypothesis",
+    "workflow",
+    "human_resources",
+    "protocol",
+    "limits",
+    "success_criteria"
+  ],
+  "additionalProperties": true
+}

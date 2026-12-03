@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/sequence_step_stats.schema.json",
+  "title": "Sequence step × variant statistics (monthly)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "sequence_id": {
+      "type": "string",
+      "description": "Reference to sequences.id"
+    },
+    "step": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "channel": {
+      "type": "string"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "contacts_reached": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "sent": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "delivered": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bounced": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "calls_made": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_positive": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_neutral": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_objection": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_not_now": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_unsubscribe": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "replies_out_of_office": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "meetings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opportunities": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "month",
+    "sequence_id",
+    "step",
+    "channel",
+    "variant",
+    "contacts_reached",
+    "sent",
+    "delivered",
+    "bounced",
+    "calls_made",
+    "replies",
+    "replies_positive",
+    "replies_neutral",
+    "replies_objection",
+    "replies_not_now",
+    "replies_unsubscribe",
+    "replies_out_of_office",
+    "meetings",
+    "opportunities"
+  ],
+  "additionalProperties": true
+}

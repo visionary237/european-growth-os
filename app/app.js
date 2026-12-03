@@ -1,4 +1,4 @@
-/* European Growth OS — demo UI (vanilla JS, no dependency). All data is SIMULATED. */
+/* European Growth OS — V1 views and UI helpers (vanilla JS, no dependency). All data is SIMULATED. Loaded before app/shell.js. */
 (function () {
   'use strict';
   const R = window.GOS_REPORT, D0 = window.GOS_FIXTURE, GOS = window.GOS;
@@ -333,23 +333,11 @@
       h('div', { style: 'margin-top:12px' }, agentPanel('comms-events-agent'))];
   }
 
-  const VIEWS = [['overview', 'Executive Overview', overview], ['handover', 'Marketing Handover', handoverView], ['market', 'European Market Map', marketView], ['acquisition', 'Acquisition Performance', acquisitionView], ['conversion', 'Conversion Funnel', conversionView], ['budget', 'Budget Simulator', budgetView], ['experiments', 'Experimentation Board', experimentsView], ['scale', 'Scale Recommendations', scaleView], ['roadmap', '30/60/90-Day Roadmap', roadmapView]];
-  const nav = document.getElementById('nav');
-  function render() {
-    const id = (location.hash || '#overview').slice(1);
-    const v = VIEWS.find((x) => x[0] === id) || VIEWS[0];
-    nav.replaceChildren(...VIEWS.map(([vid, label], i) => h('a', { href: `#${vid}`, 'aria-current': vid === v[0] ? 'page' : null }, h('span', { class: 'num' }, i + 1), label)));
-    const y = window.scrollY;
-    main.replaceChildren(...v[2]().flat());
-    document.title = `${v[1]} · European Growth OS (simulated data)`;
-    if (render.last === v[0]) window.scrollTo(0, y); else { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
-    render.last = v[0];
-  }
-  document.getElementById('engine-meta').textContent = `Engine ${R.engineVersion} · ${R.mode} mode · agents ${Object.values(AG).every((a) => a.validation.valid) ? 'validated' : 'INVALID'}`;
-  const themeBtn = document.getElementById('theme-toggle');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  document.documentElement.dataset.theme = (() => { try { return localStorage.getItem('gos-theme'); } catch { return null; } })() || (prefersDark ? 'dark' : 'light');
-  themeBtn.addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('gos-theme', t); } catch { /* storage unavailable */ } render(); });
-  window.addEventListener('hashchange', render);
-  render();
+  // V2: the shell (router, navigation, home, tour, new views) lives in app/shell.js.
+  // V1 views and UI helpers are exported unchanged so every V1 screen is reused.
+  function render() { return window.GOSUI.render(); }
+  window.GOSUI = Object.assign(window.GOSUI || {}, {
+    R, D0, GOS, M, AG, state, h, s, isNum, eur, eurK, num, pct, fmtKpi, css, showTip, hideTip, card, badge, decisionBadge, stat, table, legend, tableToggle, niceMax, lineChart, hBars, costDots, agentPanel, head, seg,
+    v1: { overview, handoverView, marketView, acquisitionView, conversionView, budgetView, experimentsView, scaleView, roadmapView },
+  });
 })();

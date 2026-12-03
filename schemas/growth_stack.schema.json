@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/growth_stack.schema.json",
+  "title": "Growth stack tool",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "function": {
+      "type": "string"
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "enum": [
+        "company",
+        "freelancer",
+        "agency",
+        "unknown"
+      ]
+    },
+    "users": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "dependencies": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "trial",
+        "planned",
+        "to_migrate",
+        "to_retire"
+      ]
+    },
+    "usage_level": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "data_processed": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "risks": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "alternatives": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "function",
+    "vendor",
+    "owner",
+    "users",
+    "countries",
+    "status",
+    "usage_level"
+  ],
+  "additionalProperties": true
+}

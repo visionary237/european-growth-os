@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/agent_runs.schema.json",
+  "title": "Agent mission run (synthetic history)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "agent": {
+      "type": "string"
+    },
+    "mission": {
+      "type": "string"
+    },
+    "month": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "running",
+        "done",
+        "needs_approval",
+        "error"
+      ]
+    },
+    "duration_s": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cost_eur": {
+      "type": "number",
+      "minimum": 0
+    },
+    "outputs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "validated": {
+      "type": "boolean"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "synthetic": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "agent",
+    "mission",
+    "month",
+    "date",
+    "status",
+    "tokens",
+    "cost_eur",
+    "outputs",
+    "validated",
+    "synthetic"
+  ],
+  "additionalProperties": true
+}

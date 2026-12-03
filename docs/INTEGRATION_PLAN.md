@@ -4,7 +4,7 @@ Nothing below is implemented or tested. This is the ordered plan for moving from
 
 ## Phase 0: identify the company (prerequisite)
 
-- Replace *Northbay Group (fictional)* with the real entity. Confirm the business units, the targets (CAC, payback, cost per placement) and the sales capacity per country. **These targets are management decisions, not data.**
+- Replace *VELTRION Workforce Europe (fictional)* with the real entity. Confirm the business units, the targets (CAC, payback, cost per placement) and the sales capacity per country. **These targets are management decisions, not data.**
 - Exit: `businessUnits` and `countries` filled in and validated, with the targets signed off.
 
 ## Phase 1: handover (weeks 1–2, before the freelance support ends)

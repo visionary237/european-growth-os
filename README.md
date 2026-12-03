@@ -1,93 +1,98 @@
 # European Growth OS
 
-> **Internalise marketing without losing a single asset, then spend the next euro where it earns the most.**
+> **An AI-augmented marketing operating system for a Head of Marketing Europe:** take back an outsourced marketing function, run it, build new acquisition engines, replicate what works across European markets, and show general management the full cost of growth.
 
-European Growth OS is a marketing and acquisition operating system for a European company that takes back a marketing function previously run by a freelancer. It covers ten modules, from the handover inventory to the executive report. Its KPI engine and decision engine are deterministic and tested. Ten AI agents have validated contracts, and the engine also ships as n8n workflows and as a management demo app.
+**[▶ Live demo (GitHub Pages)](https://visionary237.github.io/european-growth-os/)** · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/ARCHITECTURE.md)
 
-**Status: V1 portfolio prototype.** Every figure in this repository is **SIMULATED**: the company (*Northbay Group*) is fictional and the data is synthetic. No result in this repository is a commercial performance. No live connector is implemented or tested.
+> **Every figure is SIMULATED.** *VELTRION Workforce Europe* is an entirely fictional staffing group. It is not the hiring company and not any real company. The data is synthetic. No live connector, external AI model or real prospecting is used.
 
-![Demo: Executive Overview](docs/screenshots/overview.png)
+![Executive Command Center](docs/screenshots/v2-command-center.png)
 
-## 60-second tour
+## What a recruiter sees in 90 seconds
 
-1. **Run it:** `npm test && npm run demo && npm run serve`, then open http://localhost:8080. (Opening `app/index.html` directly also works.)
-2. **The decision:** open *Scale Recommendations*. Every campaign gets SCALE, OPTIMIZE, TEST, HOLD or STOP with its reasons. The verdict compares average cost with **marginal** cost, so a campaign with a good average can still be told not to scale.
-3. **The simulator:** open *Budget Simulator* and move the sliders. The real engine runs again in your browser. Budget that cannot be placed efficiently shows up as **unallocated**, because adding spend past saturation is a signal, not a goal.
-4. **The handover:** open *Marketing Handover* to see the assets the company cannot administer and what breaks when the freelancer's access ends.
-5. **The brain:** [`engine/`](engine/) is pure JavaScript with no dependencies. The CLI, the tests, the 11 n8n workflows and the browser all run this same code.
+Open the demo and press **▶ 90-second tour**. It walks through:
 
-## The ten modules
+1. **Executive Command Center:** objectives vs results by country, the fully loaded cost of marketing, contribution, risks and the decisions to approve. Every tile drills down to its operational data.
+2. **Handover Center:** 8 critical assets still owned by the freelancer, what breaks when the contract ends, and the plan to secure them.
+3. **Outbound Operations:** a 14-stage revenue funnel built on RUBICON. Filters re-run the engine live in the browser. Nothing is ever sent.
+4. **AI Workforce:** ten agent roles with original avatars, mapped to existing capabilities. You can run a mission, and the real engine executes in your browser with zero external calls.
+5. **Multichannel Scale:** eight channel families compared on marginal return, saturation and capacity. Budget that clears no profitability hurdle stays unallocated.
+6. **Marketing FinOps:** one cost ledger with shared costs counted once. CAC runs from media cost to fully loaded including sales, and every reconciliation check passes.
 
-| # | Module | What it produces | Code |
-|---|---|---|---|
-| 1 | Marketing Handover & Asset Inventory | Risk per asset across 13 categories, rupture risks, a securing checklist and data gaps | `engine/handover.cjs` |
-| 2 | Historical Growth Audit | Company, country and channel KPIs, monthly trends, data-quality checks, 3 attribution models | `engine/modules.cjs → audit` |
-| 3 | European Market Intelligence | Transparent attractiveness score per market, with performance and capacity overlaid | `→ market` |
-| 4 | Multichannel Acquisition | KPIs and response-curve status per campaign, channel mix, and the **outbound lane powered by RUBICON** | `→ acquisition` |
-| 5 | Conversion & CRM Lifecycle | Client and candidate funnels, leak detection, pipeline and retention, and RUBICON post-call hygiene | `→ conversion` |
-| 6 | Budget Allocation & Marketing Economics | Decisions, a greedy marginal allocation, 4 scenarios, pacing and overhead | `engine/scale.cjs` |
-| 7 | Experimentation Engine | z-test read-outs with power checks and an ICE-ranked hypothesis backlog | `engine/experiments.cjs` |
-| 8 | International Scale Engine | Transfer scores between countries, blockers and local adaptations | `engine/scale.cjs → transferability` |
-| 9 | Communication & Event Management | Event return (with null reasons) and a calendar with preparation checklists | `→ commsEvents` |
-| 10 | Executive Reporting | Headlines that each cite their evidence, and a 30/60/90-day roadmap | `→ reporting` |
+The **Role coverage matrix** then maps each responsibility of the role to the screens and engine functions that support it.
 
-**Double funnel (staffing):** every KPI exists for **client acquisition** (companies) and **candidate acquisition** (applicants → placements). The engine never computes a ROAS for candidate campaigns. They are judged on cost per placement.
+## Four workspaces
 
-## What makes it trustworthy
+| Space | Purpose | Main screens |
+|---|---|---|
+| **RUN** · Marketing operations | Run what exists | Overview · Handover center · Outbound operations · Email sequences · Paid acquisition · Inbound, content & SEO · CRM & lifecycle · Brand, comms & events · Marketing FinOps · Tasks, calendar & infra |
+| **BUILD** · Growth engineering | Build the next engines | Growth backlog · Market intelligence · ICP & personas · Experimentation lab · Playbook factory · AI workforce · Mission control · Approval center · Growth stack registry |
+| **SCALE** · European expansion | Industrialise & replicate | Country performance · Multichannel scale · Outbound scale simulator · Budget allocation · Marginal economics & capacity · Transferability & localization · Expansion roadmap |
+| **GOVERN** · Executive command | Decide | Executive command center · Executive report · Risks & dependencies · 30/60/90-day roadmap · Role coverage matrix |
 
-- **Null, never invented.** Every KPI is either a number with its formula and inputs, or `null` with a reason code and an explanation. Examples: `division_by_zero`, `insufficient_churn_observations`, `no_spend_variation`, `not_applicable_candidate_funnel`. Partial data is marked `partial`, with its coverage.
-- **Average vs marginal.** A response curve fitted on each campaign's own history gives the marginal CAC. The engine separates saturation (OPTIMIZE) from scalable cells (SCALE), and sales capacity can block scaling (HOLD).
-- **Never touches a real budget.** Every decision and allocation carries `autoApply: false` and `status: proposal_requires_approval`. Every workflow ends on a *STOP: approval required* node.
-- **Agents cannot hallucinate numbers.** Every agent claim cites evidence paths that must resolve in the module output. Any number in the text must appear in that evidence, otherwise the output is rejected (tested with a lying mock LLM).
-- **Fixture mode is truly offline.** A test runs the whole pipeline with `fetch` and sockets disabled and no credentials.
+## Simulated headline results
 
-## Quick start
+These come from one engine run on synthetic data (`npm run demo`):
+
+- 224 new B2B clients over 12 months.
+  - Media CAC €2,622, fully loaded marketing CAC €3,082, full CAC including sales €4,814.
+  - **Marginal CAC €7,132:** the next euro costs 2.7× the average one, so the plan reallocates before it adds budget.
+- €984k fully loaded marketing investment, €122k marketing contribution (12.4% observed ROI).
+- Outbound (FR): €1.08 per sourced account, €150 per meeting, €274 per opportunity. The BE/NL/DE pilots are prepared and waiting for approval, and nothing has been sent.
+- Decisions: 2 SCALE, 11 OPTIMIZE, 3 TEST, 3 HOLD, 3 STOP. Every one is a proposal that requires approval.
+
+## What makes it credible
+
+- **One data model, one engine.** Every view, workflow and simulation reads the same dataset and calls the same tested functions. KPIs are never re-coded inside UI components.
+- **Null, never invented.** An undefined KPI returns `null` with a reason code and an explanation.
+- **No double counting.** Each cost sits once in the ledger. Shared costs carry an explicit allocation split, and the KPI-engine costs are derived from the ledger. Six reconciliation checks run on every build.
+- **Agents cannot invent numbers.** Each claim cites evidence paths, and any number missing from that evidence invalidates the output. This is tested with a lying mock LLM.
+- **Nothing is applied automatically.** No budget change, no send, no CRM write. There is an Approval Center, and every n8n workflow ends on an approval stop.
+- **Honest labels.** Synthetic execution history, assumed channel economics and market indices are flagged where they appear.
+
+## Run it
 
 ```bash
-node --version        # ≥ 20, no npm install needed (zero dependencies)
-npm test              # 74 tests: KPIs, stats, scale rules, modules, agents, runtime, n8n workflows
-npm run demo          # fixture run → outputs/fixture/report.json + executive-summary.md + app data
-npm run serve         # http://localhost:8080 (or open app/index.html directly)
-npm run replay        # replay mode on CSV exports (here: the fixture CSVs)
-npm run status        # modes, AI providers and live connectors with their honest status
-npm run build         # regenerate fixtures, schemas, agents, bundle, workflows and demo data
+node --version        # ≥ 20 — zero dependencies, no npm install
+npm test              # 100 tests (74 V1 + 26 V2)
+npm run demo          # engine run → outputs/fixture/{report.json, executive-summary.md, executive-report.md}
+npm run serve         # http://localhost:8080  (or open dist/demo.html: one self-contained file)
+npm run build         # regenerate fixtures, schemas, agents, bundle, workflows, demo, site/
 ```
-
-## Execution modes
-
-| Mode | Data | AI agents | Network | Status |
-|---|---|---|---|---|
-| `fixture` | `fixtures/fixture.json` (seeded, reproducible) | deterministic | none | **operational, tested** |
-| `replay` | one CSV per entity (`schemas/`), validated before use | deterministic | none | **operational, tested** on fixture CSVs; never run on real exports |
-| `live` | Google Ads, Meta, LinkedIn, GA4, Search Console, CRM, job boards, finance | LLM drafts, validated | yes | **not implemented**: refuses to run (`LIVE_MODE_NOT_AVAILABLE`) |
-
-The AI provider adapters (Anthropic Messages API, any OpenAI-compatible endpoint) are written and unit-tested against a mock `fetch` only. They are marked **untested**.
 
 ## Repository map
 
 ```
-engine/        pure decision engine (no I/O): schema, kpi, curves, stats, scale, handover, experiments, modules, agents, rubicon-bridge
-runtime/       Node runtime: modes, providers, cache, retry, rate limiter, checkpoints, CSV loaders, agent runner, CLI
-agents/        10 × { SKILL.md, contract.json }
-schemas/       16 JSON Schemas (generated)          sql/schema.sql (generated)
-fixtures/      fixture.json + csv/ (generated, seeded)
-workflows/     00-orchestrator + 10 module workflows (generated, importable in n8n)
-app/           demo UI (vanilla HTML/CSS/JS, runs the engine bundle in the browser)
-vendor/rubicon RUBICON engine, pinned and unmodified (MIT)
-docs/          architecture, KPI definitions, n8n, launch guide, integration plan, case study, audit
+engine/        pure engine (no I/O). V1: schema, kpi, curves, stats, scale, handover, experiments, modules (10), agents, rubicon-bridge
+               V2: finops, outbound, channels, playbooks, workforce, executive, v2
+runtime/       fixture · replay · live modes, cache, retries, rate limiting, checkpoints, CLI
+agents/        10 × { SKILL.md, contract.json }        docs/AGENTS.md maps them to the 10 workforce roles
+schemas/       29 JSON Schemas (generated) · sql/schema.sql
+fixtures/      seeded synthetic dataset (JSON + 29 CSV)
+workflows/     n8n: orchestrator + 10 module workflows (generated)
+app/           demo UI (vanilla JS) · dist/demo.html (standalone) · site/ (GitHub Pages)
+vendor/rubicon RUBICON engine, pinned & unmodified (MIT)
 tests/         node:test suites
 ```
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md) · [KPI definitions](docs/KPI_DEFINITIONS.md) · [Scale engine rules](docs/SCALE_ENGINE.md)
-- [n8n workflows](docs/N8N.md) · [Local launch guide](docs/LOCAL_SETUP.md) · [Real integration plan](docs/INTEGRATION_PLAN.md)
-- [Portfolio case study](docs/CASE_STUDY.md) · [Repository audit (day 0)](docs/AUDIT.md)
+[Architecture](docs/ARCHITECTURE.md) · [Data model](docs/DATA_MODEL.md) · [KPI definitions](docs/KPI_DEFINITIONS.md) · [FinOps model](docs/FINOPS.md) · [Scaling methodology](docs/SCALE_ENGINE.md) · [Agents & workforce](docs/AGENTS.md) · [n8n workflows](docs/N8N.md) · [Local setup](docs/LOCAL_SETUP.md) · [Publishing](docs/PUBLISHING.md) · [Integration plan](docs/INTEGRATION_PLAN.md) · [Case study](docs/CASE_STUDY.md) · [V1 → V2 audit](docs/V2_AUDIT.md)
+
+## Status
+
+| Area | Status |
+|---|---|
+| Fixture mode (offline, deterministic) | operational, tested |
+| Replay mode (CSV exports validated against the schemas) | operational on fixture CSVs; never run on real exports |
+| Live connectors (Ads, CRM, emailing, analytics) | **not implemented**: live mode refuses to run |
+| AI providers (Anthropic, OpenAI-compatible) | adapters written and tested against a mock only (**untested**) |
+| n8n workflows | executed in a Code-node harness; not yet imported on a live n8n instance |
 
 ## Relationship with RUBICON
 
-[RUBICON](https://github.com/visionary237/rubicon-gtm-engine) is the GTM engineering engine for outbound: ICP qualification, rep allocation, the 8 a.m. roadmap and post-call sync. Growth OS **does not rebuild it**. It vendors the engine at commit `fb96b0d`, unmodified, calls `RUBICON.runDaily` and `RUBICON.postCallSync`, and maps the results into its acquisition and lifecycle modules.
+[RUBICON](https://github.com/visionary237/rubicon-gtm-engine) (MIT) is the outbound GTM engine. It is vendored unmodified at commit `fb96b0d` and called for qualification, daily planning and post-call sync. Its run uses RUBICON's own reference demo workspace, which is kept separate from the VELTRION case-study data.
 
 ## License
 
-MIT. `vendor/rubicon/` is MIT (see its LICENSE).
+MIT (see LICENSE). `vendor/rubicon/` is MIT with its own LICENSE file. There are no other third-party components.

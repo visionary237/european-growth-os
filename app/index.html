@@ -3,26 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="European Growth OS — an AI-augmented marketing operating system for a Head of Marketing Europe. Interactive demo on simulated data.">
 <title>European Growth OS · Demo (simulated data)</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="sim-banner" role="note"><strong>SIMULATED DATA</strong> · Fictional company (Northbay Group) · Synthetic figures generated for demonstration — not commercial results.</div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sim-banner" role="note"><strong>SIMULATED DATA</strong> · Fictional company (VELTRION Workforce Europe) · Synthetic figures for demonstration — not commercial results, not the hiring company.</div>
 <div class="shell">
-  <aside class="nav" aria-label="Sections">
-    <div class="brand"><span class="logo" aria-hidden="true">◆</span><div><div class="brand-name">European Growth OS</div><div class="brand-sub" id="brand-sub">V1 · fixture mode</div></div></div>
+  <aside class="nav" id="sidebar" aria-label="Navigation">
+    <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M7 9.5l10 5M17 9.5l-10 5" stroke="currentColor" stroke-width="1.4"/></svg><div><div class="brand-name">European Growth OS</div><div class="brand-sub">V2 · fixture mode</div></div></div>
     <nav id="nav"></nav>
-    <div class="nav-foot">
-      <button class="ghost" id="theme-toggle" type="button">Toggle theme</button>
-      <div class="muted small" id="engine-meta"></div>
-    </div>
+    <div class="nav-foot"><div class="muted small" id="engine-meta"></div></div>
   </aside>
-  <main id="main" tabindex="-1"></main>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="top-actions">
+        <button class="btn" id="tour-start" type="button">▶ <span class="long">90-second </span>tour</button>
+        <button class="btn ghost" id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
 </div>
+<div id="tour" class="tour" role="dialog" aria-label="Guided tour" hidden></div>
 <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="data/report.js"></script>
 <script src="data/fixture.js"></script>
 <script src="vendor/growth-os.bundle.js"></script>
 <script src="app.js"></script>
+<script src="shell.js"></script>
 </body>
 </html>

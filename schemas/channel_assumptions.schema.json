@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://european-growth-os.local/schemas/channel_assumptions.schema.json",
+  "title": "Channel economics assumption (used only where data is not observable)",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "channel_family": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "fixed_cost_month": {
+      "type": "number",
+      "minimum": 0
+    },
+    "variable_cost_per_unit": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit": {
+      "type": "string"
+    },
+    "current_units_month": {
+      "type": "number",
+      "minimum": 0
+    },
+    "capacity_units_month": {
+      "type": "number",
+      "minimum": 0
+    },
+    "unit_to_customer_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "lag_days": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tam_units": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "human_hours_per_unit": {
+      "type": "number",
+      "minimum": 0
+    },
+    "human_hours_available_month": {
+      "type": "number",
+      "minimum": 0
+    },
+    "data_quality": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "assumed"
+      ]
+    },
+    "uncertainty": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "channel_family",
+    "country",
+    "fixed_cost_month",
+    "variable_cost_per_unit",
+    "unit",
+    "current_units_month",
+    "capacity_units_month",
+    "unit_to_customer_rate",
+    "lag_days",
+    "human_hours_per_unit",
+    "human_hours_available_month",
+    "data_quality",
+    "source",
+    "uncertainty"
+  ],
+  "additionalProperties": true
+}
