@@ -472,8 +472,8 @@
       ['app', '02', 'Manipuler le logiciel', 'Démonstration complète', 'Les 31 écrans du logiciel : passation, acquisition, FinOps, playbooks, agents IA, scaling européen. Les filtres relancent le moteur en direct.'],
     ];
     return [h('section', { class: 'landing' },
-      h('div', { class: 'pill', style: 'display:inline-block' }, `Un projet de ${AUTHOR} · Candidature Responsable Growth Marketing Europe`),
-      h('h1', {}, 'Ma vision du poste de Responsable Growth Marketing Europe, matérialisée sous forme de logiciel.'),
+      h('div', { class: 'pill', style: 'display:inline-block' }, `Un projet de ${AUTHOR} · Candidature Growth Marketing Manager Europe`),
+      h('h1', {}, 'Ma vision du poste de Growth Marketing Manager Europe, matérialisée sous forme de logiciel.'),
       h('p', { class: 'lede' }, 'European Growth OS montre comment je reprendrais en main le marketing d’une entreprise européenne, comment je piloterais sa marque et sa croissance dans cinq pays, et comment je rendrais compte à la direction du coût complet de chaque décision.'),
       h('div', { class: 'paths' }, paths.map(([v, n, t, sub, d]) => h('a', { href: `#${v}`, class: `path-card${v === 'strategy' ? ' primary' : ''}` }, h('span', { class: 'n' }, n), h('b', {}, t), h('span', { class: 'sub' }, sub), h('span', { class: 'muted' }, d), h('span', { class: 'go' }, 'Commencer →')))),
       h('div', { class: 'landing-foot muted small' }, `Cas d’étude : ${D0.meta.company.name.replace(' (fictional)', '')}, éditeur SaaS B2B fictif (logiciel RH et paie pour PME). Toutes les données sont simulées : ce ne sont ni des résultats commerciaux, ni des données de l’entreprise qui recrute. Résultat clé simulé : ${num(k.new_clients.value)} nouveaux clients en 12 mois pour un coût complet de ${eur(k.full_cac.value)} par client, ventes incluses.`))];

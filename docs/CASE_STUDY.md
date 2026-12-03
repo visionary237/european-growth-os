@@ -1,6 +1,6 @@
 # Case study: European Growth OS
 
-*Portfolio project by **Resnick Njeke** — a vision of the Head of Growth Marketing Europe role, turned into software. All figures come from a **simulated** run on an **entirely fictional** company (QUORVELL People Cloud). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
+*Portfolio project by **Resnick Njeke** — a vision of the Growth Marketing Manager Europe role, turned into software. All figures come from a **simulated** run on an **entirely fictional** company (QUORVELL People Cloud). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
 
 ## Context
 

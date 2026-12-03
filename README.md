@@ -1,6 +1,6 @@
 # European Growth OS
 
-**by Resnick Njeke** · A vision of the *Head of Growth Marketing Europe* (Responsable Growth Marketing Europe) role, turned into working software.
+**by Resnick Njeke** · A vision of the *Growth Marketing Manager Europe* role, turned into working software.
 
 > European Growth OS shows how I would take back an outsourced marketing function, run brand and growth across five European markets, coordinate local teams, vendors and AI agents, and report the full cost of every decision to general management.
 
