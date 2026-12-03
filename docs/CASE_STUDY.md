@@ -1,6 +1,6 @@
 # Case study: European Growth OS
 
-*Portfolio project by **Resnick Njeke** — a vision of the Head of Marketing Europe role, turned into software. All figures come from a **simulated** run on an **entirely fictional** company (QUORVELL People Cloud). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
+*Portfolio project by **Resnick Njeke** — a vision of the Head of Growth Marketing Europe role, turned into software. All figures come from a **simulated** run on an **entirely fictional** company (QUORVELL People Cloud). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
 
 ## Context
 
@@ -42,7 +42,7 @@ QUORVELL is a European B2B SaaS company selling HR and payroll software to SMEs 
 
 **GOVERN**
 - Executive command center: objectives vs results, full costs, contribution, risks, opportunities, decisions; every tile drills down.
-- Executive report generated from the engine, 30/60/90-day roadmap, role coverage matrix.
+- Executive report generated from the engine, role coverage matrix.
 
 ## Key findings of the simulated run
 
@@ -58,13 +58,6 @@ QUORVELL is a European B2B SaaS company selling HR and payroll software to SMEs 
 - Honest labels: synthetic data, assumed economics and synthetic agent history are flagged where they appear. Nothing is sent, written or spent.
 - RUBICON is reused, not rebuilt.
 
-## First 90 days in the role
-
-| Days | Focus |
-|---|---|
-| 1–30 | Secure the critical assets; freeze the tracking plan; write lifecycle definitions with sales; run in replay mode on real exports; propose the STOP list |
-| 31–60 | Reallocate within constraints; run the three highest-ICE tests; build the business case for sales capacity where it binds; approve or reject the outbound pilots |
-| 61–90 | Pilot the best transferable playbook with its local adaptations; quarterly review of decisions against outcomes |
 
 ## Limits (stated, not hidden)
 

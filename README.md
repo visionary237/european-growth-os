@@ -1,6 +1,6 @@
 # European Growth OS
 
-**by Resnick Njeke** · A vision of the *Head of Marketing Europe* (Responsable Marketing Europe) role, turned into working software.
+**by Resnick Njeke** · A vision of the *Head of Growth Marketing Europe* (Responsable Growth Marketing Europe) role, turned into working software.
 
 > European Growth OS shows how I would take back an outsourced marketing function, run brand and growth across five European markets, coordinate local teams, vendors and AI agents, and report the full cost of every decision to general management.
 
@@ -12,13 +12,12 @@
 
 > **Interface language: French.** The demo UI is fully translated to French through a runtime dictionary (`app/i18n-fr.js`); the engine, tests and documentation remain in English, so every figure is identical in both.
 
-## Three entry paths
+## Two entry paths
 
-The demo opens on three paths, with the technical navigation hidden until you choose the third one:
+The demo opens on two paths, with the technical navigation hidden until you choose the second one:
 
-1. **Découvrir ma vision — 90 s.** Nine short chapters: the role as I see it, taking back the function, brand strategy, awareness and European communication, events, local-team coordination and harmonised practices, where the next euro goes (marginal CAC, sales saturation, budget trade-offs), the full cost of growth, supervising vendors and AI agents, and the 30/60/90-day plan with the value for the organisation. Each chapter states whether the capability is operational in the demo, partial, or not modelled yet.
-2. **Explorer la stratégie — Direction générale.** An executive summary: five strategic indicators, three major decisions, the next actions, model projections clearly labelled as projections, and one-minute explanations of the key concepts. Every tile opens its detailed screen.
-3. **Manipuler le logiciel — Démonstration complète.** The full software (32 screens, RUN / BUILD / SCALE / GOVERN) with the original 90-second tour.
+1. **Explorer la stratégie — Direction générale.** An executive summary: five strategic indicators, three major decisions, the next actions, model projections clearly labelled as projections, and one-minute explanations of the key concepts. Every tile opens its detailed screen.
+2. **Manipuler le logiciel — Démonstration complète.** The full software (31 screens, RUN / BUILD / SCALE / GOVERN) with the original 90-second tour.
 
 Campaign codes are shown as business labels in the interface (e.g. `FR-GS-CORE-SL` → *Search · RH Core · FR*); the codes remain in the data, exports and evidence paths.
 
@@ -42,7 +41,7 @@ The **Role coverage matrix** then maps each responsibility of the role to the sc
 | **RUN** · Marketing operations | Run what exists | Overview · Handover center · Outbound operations · Email sequences · Paid acquisition · Inbound, content & SEO · CRM & lifecycle · Brand, comms & events · Marketing FinOps · Tasks, calendar & infra |
 | **BUILD** · Growth engineering | Build the next engines | Growth backlog · Market intelligence · ICP & personas · Experimentation lab · Playbook factory · AI workforce · Mission control · Approval center · Growth stack registry |
 | **SCALE** · European expansion | Industrialise & replicate | Country performance · Multichannel scale · Outbound scale simulator · Budget allocation · Marginal economics & capacity · Transferability & localization · Expansion roadmap |
-| **GOVERN** · Executive command | Decide | Executive command center · Executive report · Risks & dependencies · 30/60/90-day roadmap · Role coverage matrix |
+| **GOVERN** · Executive command | Decide | Executive command center · Executive report · Risks & dependencies · Role coverage matrix |
 
 ## Simulated headline results
 
