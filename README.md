@@ -1,16 +1,28 @@
 # European Growth OS
 
-> **An AI-augmented marketing operating system for a Head of Marketing Europe:** take back an outsourced marketing function, run it, build new acquisition engines, replicate what works across European markets, and show general management the full cost of growth.
+**by Resnick Njeke** · A vision of the *Head of Marketing Europe* (Responsable Marketing Europe) role, turned into working software.
+
+> European Growth OS shows how I would take back an outsourced marketing function, run brand and growth across five European markets, coordinate local teams, vendors and AI agents, and report the full cost of every decision to general management.
 
 **[▶ Live demo (GitHub Pages)](https://visionary237.github.io/european-growth-os/)** · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/ARCHITECTURE.md)
 
-> **Every figure is SIMULATED.** *QUORVELL People Cloud* is an entirely fictional B2B SaaS company (HR & payroll software for SMEs), with a sales-led motion (demo → opportunity → annual contract) and a self-serve motion (free trial → activation → PQL → paid subscription). It is not the hiring company and not any real company. The data is synthetic. No live connector, external AI model or real prospecting is used.
+> **Every figure is SIMULATED.** *QUORVELL People Cloud* is an entirely fictional B2B SaaS company (HR & payroll software for SMEs), with a sales-led motion (demo → opportunity → annual contract) and a self-serve motion (free trial → activation → PQL → paid subscription). It is not the hiring company and not any real company. No live connector, external AI model or real prospecting is used.
 
-![Executive Command Center](docs/screenshots/v2-command-center.png)
+![Executive summary](docs/screenshots/v2-strategy.png)
 
 > **Interface language: French.** The demo UI is fully translated to French through a runtime dictionary (`app/i18n-fr.js`); the engine, tests and documentation remain in English, so every figure is identical in both.
 
-## What a recruiter sees in 90 seconds
+## Three entry paths
+
+The demo opens on three paths, with the technical navigation hidden until you choose the third one:
+
+1. **Découvrir ma vision — 90 s.** Nine short chapters: the role as I see it, taking back the function, brand strategy, awareness and European communication, events, local-team coordination and harmonised practices, where the next euro goes (marginal CAC, sales saturation, budget trade-offs), the full cost of growth, supervising vendors and AI agents, and the 30/60/90-day plan with the value for the organisation. Each chapter states whether the capability is operational in the demo, partial, or not modelled yet.
+2. **Explorer la stratégie — Direction générale.** An executive summary: five strategic indicators, three major decisions, the next actions, model projections clearly labelled as projections, and one-minute explanations of the key concepts. Every tile opens its detailed screen.
+3. **Manipuler le logiciel — Démonstration complète.** The full software (32 screens, RUN / BUILD / SCALE / GOVERN) with the original 90-second tour.
+
+Campaign codes are shown as business labels in the interface (e.g. `FR-GS-CORE-SL` → *Search · RH Core · FR*); the codes remain in the data, exports and evidence paths.
+
+## The software tour (path 3)
 
 Open the demo and press **▶ 90-second tour**. It walks through:
 

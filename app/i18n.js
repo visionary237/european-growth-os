@@ -57,7 +57,7 @@
       const sentences = core.split(/(?<=[.!?])\s+(?=[A-Z\[(])/);
       if (sentences.length > 1) return lead + sentences.map((x) => trCore(x, depth + 1)).join(' ') + trail;
       const c = core.match(/^([^:]{1,70}):\s+(.+)$/);
-      if (c && !/^https?$/.test(c[1])) return lead + trCore(c[1], depth + 1) + '\u00a0: ' + trCore(c[2], depth + 1) + trail;
+      if (c && !/^https?$/.test(c[1])) return lead + trCore(c[1].replace(/\s+$/, ''), depth + 1) + '\u00a0: ' + trCore(c[2], depth + 1) + trail;
       const arrow = core.split(' → ');
       if (arrow.length > 1) return lead + arrow.map((x) => trCore(x, depth + 1)).join(' → ') + trail;
     }
@@ -65,10 +65,24 @@
     return lead + fallback(core) + trail;
   }
 
+  // Business labels for campaign codes (FR-GS-CORE-SL → « Search · RH Core · FR (démos) »). Display only.
+  const CH = { google_search: 'Search', linkedin_ads: 'LinkedIn', meta_ads: 'Meta', seo: 'SEO', outbound: 'Outbound', review_sites: 'Sites d’avis' };
+  const BU = { core: 'RH Core', pay: 'Paie', multi: 'Multi' };
+  let LABELS = null;
+  const CAMP = /\b(?:FR|BE|NL|DE|ES|IT|PL)-(?:GS|LI|META|SEO|OUT|RV)-[A-Z]+-S[LS]\b/g;
+  function relabel(str) {
+    if (!LABELS) {
+      const F = window.GOS_FIXTURE; if (!F) return str;
+      LABELS = Object.fromEntries((F.campaigns || []).map((c) => [c.id, `${CH[c.channel] || c.channel} · ${BU[c.business_unit] || c.business_unit} · ${c.country}${c.funnel === 'client' ? '' : ' · essais'}`]));
+    }
+    return str.replace(CAMP, (m) => LABELS[m] || m);
+  }
+
   function tr(str) {
     if (typeof str !== 'string' || !/[A-Za-z]/.test(str)) return str;
     if (cache.has(str)) return cache.get(str);
-    const out = trCore(str, 0);
+    let out = trCore(str, 0);
+    if (!(TECH.test(str) && /[._\[/]/.test(str))) out = relabel(out);
     cache.set(str, out);
     return out;
   }
