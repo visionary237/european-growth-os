@@ -8,6 +8,8 @@
 
 ![Executive Command Center](docs/screenshots/v2-command-center.png)
 
+> **Interface language: French.** The demo UI is fully translated to French through a runtime dictionary (`app/i18n-fr.js`); the engine, tests and documentation remain in English, so every figure is identical in both.
+
 ## What a recruiter sees in 90 seconds
 
 Open the demo and press **▶ 90-second tour**. It walks through:

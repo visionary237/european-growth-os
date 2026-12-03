@@ -6,6 +6,7 @@
 - Every decision or allocation is a proposal (`autoApply:false`). Nothing changes a real budget, sends or writes.
 - Agents: claims cite evidence paths; numbers must be backed by evidence; `validateAgentOutput` is the gate in every mode.
 - Live connectors stay `implemented:false, tested:false` until a recorded-response test exists.
-- Data is SIMULATED (fictional Northbay Group). Never present it as commercial results.
+- Data is SIMULATED (fictional VELTRION Workforce Europe; RUBICON keeps its own "Northbay" reference workspace). Never present it as commercial results.
 - `vendor/rubicon/` is pinned (rubicon-gtm-engine@fb96b0d, MIT): update by copying a new release, never by editing.
 - Run `npm test` before every commit.
+- UI language is French via a runtime dictionary (app/i18n.js + app/i18n-fr.js). Engine, tests and docs stay English. New UI strings: add the English template to app/i18n-fr.js (numbers become {0}); check leftovers with `?i18n-record`.

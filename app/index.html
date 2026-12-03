@@ -1,36 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="European Growth OS — an AI-augmented marketing operating system for a Head of Marketing Europe. Interactive demo on simulated data.">
-<title>European Growth OS · Demo (simulated data)</title>
+<meta name="description" content="European Growth OS — un système d’exploitation marketing augmenté par l’IA pour un Responsable Marketing Europe. Démonstration interactive sur données simulées.">
+<title>European Growth OS · Démonstration (données simulées)</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="sim-banner" role="note"><strong>SIMULATED DATA</strong> · Fictional company (VELTRION Workforce Europe) · Synthetic figures for demonstration — not commercial results, not the hiring company.</div>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="sim-banner" role="note"><strong>DONNÉES SIMULÉES</strong> · Entreprise fictive (VELTRION Workforce Europe) · Chiffres synthétiques de démonstration — pas des résultats commerciaux, pas l’entreprise qui recrute.</div>
 <div class="shell">
-  <aside class="nav" id="sidebar" aria-label="Navigation">
-    <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M7 9.5l10 5M17 9.5l-10 5" stroke="currentColor" stroke-width="1.4"/></svg><div><div class="brand-name">European Growth OS</div><div class="brand-sub">V2 · fixture mode</div></div></div>
+  <aside class="nav" id="sidebar" aria-label="Navigation principale">
+    <div class="brand"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v10l-10 5L2 17V7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M7 9.5l10 5M17 9.5l-10 5" stroke="currentColor" stroke-width="1.4"/></svg><div><div class="brand-name">European Growth OS</div><div class="brand-sub">V2 · mode fixture</div></div></div>
     <nav id="nav"></nav>
     <div class="nav-foot"><div class="muted small" id="engine-meta"></div></div>
   </aside>
   <div class="workspace">
     <header class="topbar">
-      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">☰</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Ouvrir la navigation">☰</button>
       <div class="crumbs" id="crumbs"></div>
       <div class="top-actions">
-        <button class="btn" id="tour-start" type="button">▶ <span class="long">90-second </span>tour</button>
-        <button class="btn ghost" id="theme-toggle" type="button" aria-label="Toggle light or dark theme">◐</button>
+        <button class="btn" id="tour-start" type="button">▶ <span class="long">Visite guidée </span>90 s</button>
+        <button class="btn ghost" id="theme-toggle" type="button" aria-label="Basculer entre thème clair et sombre">◐</button>
       </div>
     </header>
     <main id="main" tabindex="-1"></main>
   </div>
 </div>
-<div id="tour" class="tour" role="dialog" aria-label="Guided tour" hidden></div>
+<div id="tour" class="tour" role="dialog" aria-label="Visite guidée" hidden></div>
 <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="i18n-fr.js"></script>
+<script src="i18n.js"></script>
 <script src="data/report.js"></script>
 <script src="data/fixture.js"></script>
 <script src="vendor/growth-os.bundle.js"></script>

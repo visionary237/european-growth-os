@@ -7,24 +7,26 @@
   const tip = document.getElementById('tooltip');
 
   // ── DOM helpers (text via textContent only) ──
+  const tr = (window.GOS_I18N && window.GOS_I18N.tr) || ((x) => x);
+  const TR_ATTR = ['title', 'aria-label', 'placeholder'];
   function h(tag, props, ...kids) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
       if (v == null || v === false) continue;
       if (k === 'class') el.className = v; else if (k === 'style') el.style.cssText = v;
-      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : TR_ATTR.includes(k) ? tr(String(v)) : v);
     }
-    for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; el.append(c instanceof Node ? c : document.createTextNode(String(c))); }
+    for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; el.append(c instanceof Node ? c : document.createTextNode(tr(String(c)))); }
     return el;
   }
   const NS = 'http://www.w3.org/2000/svg';
-  function s(tag, attrs, ...kids) { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v); for (const c of kids.flat()) if (c != null) el.append(c instanceof Node ? c : document.createTextNode(String(c))); return el; }
+  function s(tag, attrs, ...kids) { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, TR_ATTR.includes(k) ? tr(String(v)) : v); for (const c of kids.flat()) if (c != null) el.append(c instanceof Node ? c : document.createTextNode(tr(String(c)))); return el; }
   const isNum = (x) => typeof x === 'number' && isFinite(x);
-  const eur = (v, d = 0) => (isNum(v) ? (v < 0 ? '−€' + (-v).toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: d }) : '€' + v.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: d })) : '—');
-  const eurK = (v) => (!isNum(v) ? '—' : v < 0 ? '−' + eurK(-v) : Math.abs(v) >= 1e6 ? '€' + (v / 1e6).toFixed(2) + 'M' : Math.abs(v) >= 1e4 ? '€' + (v / 1e3).toFixed(0) + 'k' : eur(v));
-  const num = (v, d = 0) => (isNum(v) ? v.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: d }) : '—');
-  const pct = (v, d = 1) => (isNum(v) ? (v * 100).toFixed(d) + '%' : '—');
-  const fmtKpi = (k) => { if (!k || k.value === null) return '—'; return k.unit === 'EUR' ? eur(k.value, Math.abs(k.value) < 100 ? 2 : 0) : k.unit === 'ratio' ? (k.value < 2 && /rate|mql|sql|customer|ctr|consumption|vs|roi|_to_/.test(k.id) ? pct(k.value) : num(k.value, 2) + '×') : k.unit === 'months' ? num(k.value, 1) + ' mo' : num(k.value); };
+  const eur = (v, d = 0) => (isNum(v) ? (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }) + '\u202f€' : '—');
+  const eurK = (v) => (!isNum(v) ? '—' : v < 0 ? '−' + eurK(-v) : Math.abs(v) >= 1e6 ? (v / 1e6).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u202fM€' : Math.abs(v) >= 1e4 ? Math.round(v / 1e3).toLocaleString('fr-FR') + '\u202fk€' : eur(v));
+  const num = (v, d = 0) => (isNum(v) ? v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }) : '—');
+  const pct = (v, d = 1) => (isNum(v) ? (v * 100).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d }) + '\u00a0%' : '—');
+  const fmtKpi = (k) => { if (!k || k.value === null) return '—'; return k.unit === 'EUR' ? eur(k.value, Math.abs(k.value) < 100 ? 2 : 0) : k.unit === 'ratio' ? (k.value < 2 && /rate|mql|sql|customer|ctr|consumption|vs|roi|_to_/.test(k.id) ? pct(k.value) : num(k.value, 2) + '×') : k.unit === 'months' ? num(k.value, 1) + ' mois' : num(k.value); };
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
   // ── tooltip ──

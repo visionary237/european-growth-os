@@ -15,7 +15,7 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } } };
   const approvals = store.get('gos-approvals', {});
 
-  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); };
+  const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = window.GOS_I18N.tr(msg); t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 2600); };
   const go = (view, patch) => { if (patch) Object.assign(state, patch); if (location.hash === `#${view}`) render(); else location.hash = view; };
   const link = (view, label, patch) => h('button', { type: 'button', class: 'chip-link', onclick: () => go(view, patch) }, label);
   const months = R.modules.audit.months;
@@ -83,7 +83,8 @@
     return out;
   }
   function reportView() {
-    const copy = () => { const p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(V2.executiveReport) : Promise.reject(); p.then(() => toast('Executive report copied as Markdown'), () => toast('Clipboard unavailable here: select the text instead')); };
+    const copy = () => { const frReport = V2.executiveReport.split('\n').map((l) => { const m = l.match(/^(\s*(?:#+|-|>)\s*)(.*)$/); return m ? m[1] + window.GOS_I18N.tr(m[2].replace(/\*\*/g, '')) : window.GOS_I18N.tr(l); }).join('\n');
+    const p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(frReport) : Promise.reject(); p.then(() => toast('Executive report copied as Markdown'), () => toast('Clipboard unavailable here: select the text instead')); };
     return [head('Executive Report', 'Generated from the engine outputs (same numbers as every view). Reproducible with npm run demo.', h('button', { class: 'btn primary', type: 'button', onclick: copy }, 'Copy as Markdown')), card(null, null, mdToNodes(V2.executiveReport))];
   }
 
@@ -482,13 +483,13 @@
     document.getElementById('crumbs').replaceChildren(...(v[0] === 'HOME' ? [h('b', {}, 'Welcome')] : [h('span', { class: 'space-tag', style: `background:color-mix(in srgb, var(--space-${v[0]}) 18%, transparent);color:var(--text-primary)` }, v[0]), h('b', {}, v[1])]), h('span', { class: 'pill' }, 'simulated data'));
     const y = window.scrollY;
     main.replaceChildren(...v[2]().flat(Infinity).filter(Boolean));
-    document.title = `${v[1]} · European Growth OS (simulated data)`;
+    document.title = window.GOS_I18N.tr(`${v[1]} · European Growth OS (simulated data)`);
     if (render.last === id) window.scrollTo(0, y); else { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
     render.last = id;
   }
   U.render = render;
 
-  document.getElementById('engine-meta').textContent = `Engine V1 ${R.engineVersion} · V2 ${V2.version} · ${R.mode} mode · ${Object.values(AG).every((a) => a.validation.valid) ? 'agents validated' : 'AGENTS INVALID'} · ${V2.finops.reconciliation.every((c) => c.ok) ? 'costs reconciled' : 'RECONCILIATION FAILED'}`;
+  document.getElementById('engine-meta').textContent = window.GOS_I18N.tr(`Engine V1 ${R.engineVersion} · V2 ${V2.version} · ${R.mode} mode · ${Object.values(AG).every((a) => a.validation.valid) ? 'agents validated' : 'AGENTS INVALID'} · ${V2.finops.reconciliation.every((c) => c.ok) ? 'costs reconciled' : 'RECONCILIATION FAILED'}`);
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = store.get('gos-theme', null) || (prefersDark ? 'dark' : 'light');
   document.getElementById('theme-toggle').addEventListener('click', () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('gos-theme', t); render(); });
