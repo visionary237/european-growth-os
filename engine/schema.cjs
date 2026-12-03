@@ -25,7 +25,7 @@ const ENTITIES = {
   businessUnits: { table: 'business_units', key: 'id', title: 'Business unit', fields: {
     id: ['string', true], name: ['string', true], gross_margin_rate: ['number', true, { min: 0, max: 1 }],
     target_cac_eur: ['number', false, { min: 0 }], target_payback_months: ['number', false, { min: 0 }],
-    target_cost_per_placement_eur: ['number', false, { min: 0 }], monthly_churn_assumption: ['number', false, { min: 0, max: 1 }], funnels: ['string[]', true] } },
+    primary: ['boolean', false], target_cost_per_placement_eur: ['number', false, { min: 0 }], monthly_churn_assumption: ['number', false, { min: 0, max: 1 }], funnels: ['string[]', true] } },
   channels: { table: 'marketing_channels', key: 'id', title: 'Marketing channel', fields: {
     id: ['string', true], name: ['string', true], type: ['string', true, { enum: ['paid', 'owned', 'earned'] }], funnels: ['string[]', true],
     min_test_budget_eur: ['number', true, { min: 0 }], has_impressions: ['boolean', true] } },

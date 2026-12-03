@@ -75,7 +75,7 @@ test('finops: budget variance totals = Σ rows with a plan; unbudgeted categorie
 // ── Outbound ──
 test('outbound: FR live funnel ends exactly on the V1 FR-OUT campaign', () => {
   const f = outbound.funnel(D, { country: 'FR' });
-  const v1 = D.performance.filter((p) => p.campaign_id === 'FR-OUT-FS-CLI');
+  const v1 = D.performance.filter((p) => p.campaign_id === 'FR-OUT-MULTI-SL');
   const s = (k) => v1.reduce((a, r) => a + r[k], 0);
   const st = Object.fromEntries(f.stages.map((x) => [x.key, x.volume]));
   assert.equal(st.positive_replies, s('leads'));
@@ -94,7 +94,7 @@ test('outbound: stage volumes are monotonic within units, costs add up to the le
 });
 
 test('outbound: filters recompute results (persona, provider, country) and flag pro-rata cost allocation', () => {
-  const all = outbound.funnel(D, {}), fm = outbound.funnel(D, { persona: 'facility_manager' }), b = outbound.funnel(D, { provider: 'PROV-B' });
+  const all = outbound.funnel(D, {}), fm = outbound.funnel(D, { persona: 'hr_director' }), b = outbound.funnel(D, { provider: 'PROV-B' });
   const pr = (f) => f.stages.find((s) => s.key === 'positive_replies').volume;
   assert.ok(pr(fm) < pr(all) && pr(b) < pr(all));
   assert.ok(fm.totalCost < all.totalCost);
@@ -174,7 +174,7 @@ test('playbooks: duplicate to a new market creates a draft with adaptations; blo
   assert.equal(d.draft.lifecycle_stage, 'hypothesis');
   assert.equal(d.draft.parent_id, 'PB-02');
   assert.equal(d.autoApply, false);
-  assert.ok(d.adaptations.some((a) => /AÜG/.test(a)));
+  assert.ok(d.adaptations.some((a) => /Betriebsrat/.test(a)));
   assert.equal(playbooks.duplicate(D, pb, 'FR').ok, false);
   assert.equal(playbooks.transferScore(D, pb, 'PL').level, 'blocked');
   const parts = playbooks.transferScore(D, pb, 'BE').parts;
@@ -235,7 +235,7 @@ test('content reconciles with the V1 SEO campaign; stack flags redundancy and ex
 });
 
 test('company name is fictional and flagged everywhere it is defined', () => {
-  assert.match(D.meta.company.name, /VELTRION.*fictional/);
+  assert.match(D.meta.company.name, /QUORVELL.*fictional/);
   assert.match(D.meta.company.description, /not the hiring company/);
 });
 

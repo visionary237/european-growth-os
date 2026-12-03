@@ -37,6 +37,16 @@
         }
       ]
     },
+    "primary": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "target_cost_per_placement_eur": {
       "anyOf": [
         {

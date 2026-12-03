@@ -4,7 +4,7 @@
 
 **[▶ Live demo (GitHub Pages)](https://visionary237.github.io/european-growth-os/)** · [Case study](docs/CASE_STUDY.md) · [Architecture](docs/ARCHITECTURE.md)
 
-> **Every figure is SIMULATED.** *VELTRION Workforce Europe* is an entirely fictional staffing group. It is not the hiring company and not any real company. The data is synthetic. No live connector, external AI model or real prospecting is used.
+> **Every figure is SIMULATED.** *QUORVELL People Cloud* is an entirely fictional B2B SaaS company (HR & payroll software for SMEs), with a sales-led motion (demo → opportunity → annual contract) and a self-serve motion (free trial → activation → PQL → paid subscription). It is not the hiring company and not any real company. The data is synthetic. No live connector, external AI model or real prospecting is used.
 
 ![Executive Command Center](docs/screenshots/v2-command-center.png)
 
@@ -36,12 +36,13 @@ The **Role coverage matrix** then maps each responsibility of the role to the sc
 
 These come from one engine run on synthetic data (`npm run demo`):
 
-- 224 new B2B clients over 12 months.
-  - Media CAC €2,622, fully loaded marketing CAC €3,082, full CAC including sales €4,814.
-  - **Marginal CAC €7,132:** the next euro costs 2.7× the average one, so the plan reallocates before it adds budget.
-- €984k fully loaded marketing investment, €122k marketing contribution (12.4% observed ROI).
-- Outbound (FR): €1.08 per sourced account, €150 per meeting, €274 per opportunity. The BE/NL/DE pilots are prepared and waiting for approval, and nothing has been sent.
-- Decisions: 2 SCALE, 11 OPTIMIZE, 3 TEST, 3 HOLD, 3 STOP. Every one is a proposal that requires approval.
+- Sales-led: 214 new B2B customers over 12 months, €3.67M ARR run-rate, 1.2% monthly logo churn.
+  - Media CAC €2,770, fully loaded marketing CAC €3,253, full CAC including sales €5,066.
+  - **Marginal CAC €6,961:** the next euro costs 2.5× the average one, so the plan reallocates before it adds budget.
+- Self-serve: 1,953 paid subscriptions at a self-serve CAC of €128 (target €150).
+- €991k fully loaded marketing investment, €347k marketing contribution (35% observed ROI, conservative: self-serve subscription revenue is not attributed in this release).
+- Outbound (FR): €166 per qualified meeting, €336 per opportunity. The BE/NL/DE pilots are prepared and waiting for approval, and nothing has been sent.
+- Decisions: 3 SCALE, 12 OPTIMIZE, 3 TEST, 0 HOLD, 4 STOP. Every one is a proposal that requires approval.
 
 ## What makes it credible
 

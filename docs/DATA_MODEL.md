@@ -14,11 +14,11 @@ The single source is `engine/schema.cjs`. Generated artefacts: `schemas/*.schema
 
 ## Double funnel
 
-`funnel ∈ {client, candidate}` runs through campaigns, performance, leads, budgets, content and events. Candidate campaigns are judged on cost per placement and never mixed into client CAC or revenue.
+`funnel ∈ {client, candidate}` runs through campaigns, performance, leads, budgets, content and events. In the SaaS case `client` is the **sales-led** motion (lead → MQL → SQL → customer) and `candidate` is the **self-serve** motion (trial sign-up → activated → PQL → paid subscription). The internal ids are kept for backward compatibility. Self-serve campaigns are judged on self-serve CAC (`cost_per_placement` internally: cost per paid subscription) and never mixed into sales-led CAC or revenue.
 
 ## Consistency rules (tested)
 
-- FR outbound funnel rows end exactly on the V1 campaign `FR-OUT-FS-CLI`: positive replies = leads, meetings = MQLs, opportunities = SQLs, customers = customers.
+- FR outbound funnel rows end exactly on the V1 campaign `FR-OUT-MULTI-SL`: positive replies = leads, meetings = MQLs, opportunities = SQLs, customers = customers.
 - Sequence statistics sum to the funnel's replies, and reply classes sum to replies.
 - Content leads sum to the V1 SEO campaign's leads.
 - Agent-run costs sum to the ledger's agent execution rows.

@@ -95,18 +95,18 @@ function unitEconomics(D, filter = {}) {
   for (const k of Object.values(out)) k.scope = 'outbound (fully loaded: sourcing, enrichment, verification, AI drafting, sending, mailboxes)';
 
   const v1 = computeKpis(D, { funnel: 'client' }).kpis;
-  put({ ...v1.cac, id: 'media_cac', label: 'Media CAC', scope: 'client funnel · campaign costs only' });
-  put({ ...v1.cac_fully_loaded, id: 'marketing_cac_fully_loaded', label: 'Marketing CAC (fully loaded)', scope: 'client funnel · all marketing-allocated costs (KPI engine, same calculation)' });
-  put({ ...v1.marginal_cac, id: 'marginal_cac', scope: 'client funnel · response curve' });
+  put({ ...v1.cac, id: 'media_cac', label: 'Media CAC', scope: 'sales-led funnel · campaign costs only' });
+  put({ ...v1.cac_fully_loaded, id: 'marketing_cac_fully_loaded', label: 'Marketing CAC (fully loaded)', scope: 'sales-led funnel · all marketing-allocated costs (KPI engine, same calculation)' });
+  put({ ...v1.marginal_cac, id: 'marginal_cac', scope: 'sales-led funnel · response curve' });
   const salesCost = sum(allocate(D.costLedger || []), (r) => r.sales_eur);
-  put(ratio('full_cac_incl_sales', 'Full CAC incl. sales costs', 'EUR', '(marketing fully loaded cost for client funnel + sales-allocated costs) / new clients', isNum(v1.fully_loaded_cost.value) ? v1.fully_loaded_cost.value + salesCost : null, v1.customers.value, { inputs: { salesCost: round(salesCost, 0) } }));
+  put(ratio('full_cac_incl_sales', 'Full CAC incl. sales costs', 'EUR', '(marketing fully loaded cost for sales-led funnel + sales-allocated costs) / new clients', isNum(v1.fully_loaded_cost.value) ? v1.fully_loaded_cost.value + salesCost : null, v1.customers.value, { inputs: { salesCost: round(salesCost, 0) } }));
   const runs = D.agentRuns || [];
   const agentCost = sum(runs, (r) => r.cost_eur), billed = runs.filter((r) => r.cost_eur > 0).length, validatedOutputs = sum(runs.filter((r) => r.validated), (r) => r.outputs);
   put(ratio('cost_per_agent_mission', 'Cost per agent mission', 'EUR', 'agent execution cost / billed missions', agentCost, billed, { digits: 3 }));
   put(ratio('cost_per_validated_output', 'Cost per validated agent output', 'EUR', 'agent execution cost / validated outputs', agentCost, validatedOutputs, { digits: 3 }));
   // Company-level contribution (client GM − ALL marketing-allocated costs, client + candidate)
   const gm = sum(D.revenue, (r) => r.gross_margin_eur), mkt = sum(allocate(D.costLedger || []), (r) => r.marketing_eur);
-  put(kpi('marketing_contribution', 'Marketing contribution (company, observed)', 'EUR', 'observed client gross margin − all marketing-allocated costs', round(gm - mkt, 0), { gm: round(gm, 0), marketingCosts: round(mkt, 0) }, { warning: 'Gross margin observed inside the 12-month window; candidate-funnel costs included, their value sits in client margin.' }));
+  put(kpi('marketing_contribution', 'Marketing contribution (company, observed)', 'EUR', 'observed client gross margin − all marketing-allocated costs', round(gm - mkt, 0), { gm: round(gm, 0), marketingCosts: round(mkt, 0) }, { warning: 'Gross margin observed inside the 12-month window (sales-led customers). Self-serve funnel costs are included but self-serve subscription revenue is not attributed in this release, so contribution is conservative.' }));
   put(ratio('marketing_roi', 'Marketing ROI (company, observed)', 'ratio', '(GM − marketing costs) / marketing costs', gm - mkt, mkt, { digits: 3 }));
   return out;
 }

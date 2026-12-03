@@ -61,7 +61,7 @@ function decideCampaign(D, camp, ctx, cfg = DEFAULTS) {
   const reasons = [];
   let decision;
 
-  if (!isNum(target)) { decision = 'HOLD'; reasons.push({ code: 'no_target_defined', text: `No cost target defined for ${bu.name} (${funnel} funnel): the engine cannot judge efficiency.` }); }
+  if (!isNum(target)) { decision = 'HOLD'; reasons.push({ code: 'no_target_defined', text: `No cost target defined for ${bu.name} (${funnel === 'candidate' ? 'self-serve' : 'sales-led'} funnel): the engine cannot judge efficiency.` }); }
   else if (months < cfg.minMonths || customers < minC) {
     if (months >= cfg.minMonths && spend >= cfg.stopCostMultiple * target && (!isNum(cac) || cac > 2 * target)) {
       decision = 'STOP'; reasons.push({ code: 'expensive_without_evidence', text: `${months} months and €${eurTxt(spend)} spent (≥ ${cfg.stopCostMultiple}× target) with ${customers} result(s): average cost ${isNum(cac) ? '€' + eurTxt(cac) : 'undefined'} vs target €${eurTxt(target)}.` });
@@ -194,11 +194,11 @@ function scenarios(D, decisionList, funnel = 'client', cfg = DEFAULTS) {
 
 // ── Transferability between countries ──
 const LOCAL_NOTES = {
-  DE: ['Temporary agency work is governed by the Arbeitnehmerüberlassungsgesetz (AÜG): have ad copy and offer terms reviewed by local counsel.'],
+  DE: ['Works councils (Betriebsrat) often co-decide on HR software: plan a data-protection (DSGVO) pack and German hosting answer before demos.'],
   BE: ['Bilingual market: plan FR and NL creative and landing pages.'],
-  PL: ['Validate local temporary-work regulations with counsel before launch.'],
-  IT: ['Validate local temporary-work regulations with counsel before launch.'],
-  ES: ['Validate local temporary-work regulations with counsel before launch.'],
+  PL: ['Localise payroll rules (ZUS) and invoicing in PLN before launch.'],
+  IT: ['Localise payroll rules and e-invoicing (SdI) before launch.'],
+  ES: ['Localise payroll rules (Seguridad Social) before launch.'],
 };
 
 /** Market similarity between two countries on the synthetic indices (0–1). */
@@ -245,7 +245,7 @@ function transferability(D, decisionList) {
       if (cap.status === 'no_sales_capacity') blockers.push('No sales capacity in this market: leads would not be worked.');
       if (existing) continue; // already running there: judged on its own data, not transferred
       adaptations.push(...localAdaptations(src, t));
-      adaptations.push(`Rebuild audience ${camp.audience_id ? camp.audience_id.replace(src.id, t.id) : ''} with local keywords/job titles; do not reuse ${src.id} lists.`.replace('  ', ' '));
+      adaptations.push(`Rebuild audience ${camp.audience_id ? camp.audience_id.replace(src.id, t.id) : ''} with local keywords and job titles; do not reuse ${src.id} lists.`.replace('  ', ' '));
       const level = blockers.length ? 'blocked' : score >= 70 ? 'pilot' : score >= 55 ? 'prepare' : 'not_now';
       out.push({ source_campaign_id: s.campaign_id, sourceCountry: s.country, targetCountry: t.id, channel: s.channel, business_unit: s.business_unit, score, parts, level, blockers, adaptations, suggestedPilotBudget: (D.channels.find((c) => c.id === s.channel) || {}).min_test_budget_eur || null, sourceEvidence: { avgCac: s.evidence.avgCost, customers: s.evidence.customers, confidence: s.confidence } });
     }

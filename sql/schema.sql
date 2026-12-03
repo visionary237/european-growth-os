@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS business_units (
   gross_margin_rate REAL NOT NULL,
   target_cac_eur REAL,
   target_payback_months REAL,
+  primary INTEGER,
   target_cost_per_placement_eur REAL,
   monthly_churn_assumption REAL,
   funnels TEXT NOT NULL,

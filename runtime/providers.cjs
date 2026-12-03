@@ -82,7 +82,7 @@ const LIVE_CONNECTORS = {
   ga4: { entities: ['performance'], env: ['GA4_PROPERTY_ID', 'GOOGLE_SERVICE_ACCOUNT_JSON'], n8nNode: 'Google Analytics node' },
   search_console: { entities: ['performance'], env: ['GSC_SITE_URL', 'GOOGLE_SERVICE_ACCOUNT_JSON'], n8nNode: 'HTTP Request (Search Analytics API)' },
   crm: { entities: ['leads', 'opportunities', 'customers', 'revenue'], env: ['CRM_API_TOKEN'], n8nNode: 'HubSpot / Pipedrive / Notion node depending on the CRM chosen' },
-  job_boards: { entities: ['campaigns', 'performance'], env: ['JOB_BOARD_API_KEY'], n8nNode: 'HTTP Request (provider-specific)' },
+  review_sites: { entities: ['campaigns', 'performance'], env: ['REVIEW_SITE_API_KEY'], n8nNode: 'HTTP Request (provider-specific)' },
   finance: { entities: ['marketingCosts', 'budgets'], env: ['FINANCE_EXPORT_PATH'], n8nNode: 'Read/Write Files from Disk + Spreadsheet File' },
 };
 function connectorStatus(env = process.env) {

@@ -1,4 +1,4 @@
 id,channel_family,country,fixed_cost_month,variable_cost_per_unit,unit,current_units_month,capacity_units_month,unit_to_customer_rate,lag_days,tam_units,human_hours_per_unit,human_hours_available_month,data_quality,source,uncertainty,note
 CA-CALL-FR,outbound_calling,FR,0,4.2,connected call,150,240,0.004,60,9000,0.12,30,0.78,assumed,high,Call tasks are steps of the FR sequences; outcomes not tracked separately yet.
-CA-REACT-ALL,crm_reactivation,ALL,150,2.5,dormant account worked,0,60,0.08,30,,0.5,20,0.9,assumed,medium,TAM = churned customers observed in CRM (computed by the engine).
+CA-REACT-ALL,crm_reactivation,ALL,150,2.5,churned account worked,0,60,0.08,30,,0.5,20,0.9,assumed,medium,TAM = churned customers observed in CRM (computed by the engine).
 CA-PART-FR,partnerships,FR,500,0,introduction,3,6,0.12,75,40,3,20,0.6,assumed,high,Started 2026-09; no customer observed yet.

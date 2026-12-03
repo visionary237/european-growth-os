@@ -2,7 +2,7 @@
 /*
  * Deterministic fixture generator — European Growth OS.
  *
- * Produces SYNTHETIC data for a FICTIONAL company (VELTRION Workforce Europe).
+ * Produces SYNTHETIC data for a FICTIONAL company (QUORVELL People Cloud, B2B HR & payroll SaaS for SMEs).
  * Every number below is invented for demonstration and must never be presented
  * as a commercial result.
  *
@@ -36,8 +36,8 @@ function build(seed = SEED) {
   const r2 = (x) => Math.round(x * 100) / 100;
 
   const company = {
-    id: 'veltrion', name: 'VELTRION Workforce Europe (fictional)', hq: 'FR', sector: 'B2B staffing, recruitment & workforce services',
-    description: 'Entirely fictional European multi-site staffing and talent-services company used for demonstration only. It is not the hiring company and not any real company. Working name, checked for obvious conflicts on 2026-12-03 (no staffing company of that name found; trademark search still recommended before publication).',
+    id: 'quorvell', name: 'QUORVELL People Cloud (fictional)', hq: 'FR', sector: 'B2B SaaS · HR & payroll software for SMEs (50–500 employees)',
+    description: 'Entirely fictional European B2B SaaS company (HR core, payroll and multi-entity plans for SMEs) used for demonstration only. Two acquisition motions: sales-led (demo request → opportunity → annual contract) and self-serve (free trial → activation → paid subscription). It is not the hiring company and not any real company. Working name, checked for obvious conflicts on 2026-12-03 (no software company of that name found; trademark search still recommended before publication).',
     simulated: true,
   };
 
@@ -53,16 +53,16 @@ function build(seed = SEED) {
   for (const c of countries) c.indices_note = 'Synthetic indices (0–100) for demonstration. Replace with sourced market data in replay/live mode.';
 
   const businessUnits = [
-    { id: 'temp', name: 'Temporary Staffing', gross_margin_rate: 0.18, target_cac_eur: 3000, target_payback_months: 6, target_cost_per_placement_eur: 150, monthly_churn_assumption: null, funnels: ['client', 'candidate'] },
-    { id: 'perm', name: 'Permanent Placement', gross_margin_rate: 0.85, target_cac_eur: 2500, target_payback_months: 4, target_cost_per_placement_eur: 400, monthly_churn_assumption: null, funnels: ['client', 'candidate'] },
-    { id: 'fs', name: 'Facility & Business Services', gross_margin_rate: 0.30, target_cac_eur: 3500, target_payback_months: 9, target_cost_per_placement_eur: null, monthly_churn_assumption: null, funnels: ['client'] },
+    { id: 'core', name: 'HR Core suite', primary: true, gross_margin_rate: 0.80, target_cac_eur: 3000, target_payback_months: 6, target_cost_per_placement_eur: 150, monthly_churn_assumption: null, funnels: ['client', 'candidate'] },
+    { id: 'pay', name: 'Payroll module', gross_margin_rate: 0.72, target_cac_eur: 2500, target_payback_months: 6, target_cost_per_placement_eur: 400, monthly_churn_assumption: null, funnels: ['client', 'candidate'] },
+    { id: 'multi', name: 'Multi-entity plan (mid-market)', gross_margin_rate: 0.78, target_cac_eur: 3500, target_payback_months: 9, target_cost_per_placement_eur: null, monthly_churn_assumption: null, funnels: ['client'] },
   ];
 
   const channels = [
     { id: 'google_search', name: 'Google Search', type: 'paid', funnels: ['client', 'candidate'], min_test_budget_eur: 1500, has_impressions: true },
     { id: 'linkedin_ads', name: 'LinkedIn Ads', type: 'paid', funnels: ['client', 'candidate'], min_test_budget_eur: 2000, has_impressions: true },
     { id: 'meta_ads', name: 'Meta Ads', type: 'paid', funnels: ['client', 'candidate'], min_test_budget_eur: 1000, has_impressions: true },
-    { id: 'job_boards', name: 'Job boards (Indeed-type)', type: 'paid', funnels: ['candidate'], min_test_budget_eur: 1000, has_impressions: true },
+    { id: 'review_sites', name: 'Software review sites & marketplaces', type: 'paid', funnels: ['candidate'], min_test_budget_eur: 1000, has_impressions: true },
     { id: 'seo', name: 'SEO & content', type: 'owned', funnels: ['client', 'candidate'], min_test_budget_eur: 1500, has_impressions: false },
     { id: 'outbound', name: 'Outbound (RUBICON lane)', type: 'owned', funnels: ['client'], min_test_budget_eur: 800, has_impressions: false },
     { id: 'events', name: 'Events & webinars', type: 'earned', funnels: ['client', 'candidate'], min_test_budget_eur: 2000, has_impressions: false },
@@ -74,58 +74,61 @@ function build(seed = SEED) {
   const C = (id, name, country, bu, channel, funnel, audience, start, spendRef, leadsRef, b, conv, gm, opts = {}) =>
     ({ id, name, country, bu, channel, funnel, audience_id: audience, start, spendRef, leadsRef, b, conv, gm, ...opts });
   const P = [
-    C('FR-GS-TEMP-CLI', 'Google Search · Temp staffing · FR clients', 'FR', 'temp', 'google_search', 'client', 'AUD-FR-OPS', 0, 9000, 70, 0.72, [0.55, 0.45, 0.30], 1100, { ctr: 0.052, lpcvr: 0.062 }),
-    C('FR-LI-TEMP-CLI', 'LinkedIn Ads · HR & Ops directors · FR', 'FR', 'temp', 'linkedin_ads', 'client', 'AUD-FR-HRD', 0, 7000, 30, 0.34, [0.65, 0.50, 0.32], 1250, { ctr: 0.0065, lpcvr: 0.11, ramp: [0.55, 1.65] }),
-    C('FR-LI-PERM-CLI', 'LinkedIn Ads · Hiring managers · FR perm', 'FR', 'perm', 'linkedin_ads', 'client', 'AUD-FR-HM', 0, 4000, 18, 0.6, [0.60, 0.50, 0.35], 1500, { ctr: 0.0058, lpcvr: 0.10 }),
-    C('FR-META-TEMP-CLI', 'Meta Ads · SME owners · FR', 'FR', 'temp', 'meta_ads', 'client', 'AUD-FR-SME', 0, 3000, 22, 0.55, [0.35, 0.28, 0.16], 650, { ctr: 0.011, lpcvr: 0.045 }),
-    C('FR-GS-FS-CLI', 'Google Search · Facility services · FR', 'FR', 'fs', 'google_search', 'client', 'AUD-FR-FM', 0, 4000, 30, 0.7, [0.50, 0.45, 0.30], 1150, { ctr: 0.048, lpcvr: 0.058 }),
-    C('FR-SEO-ALL-CLI', 'SEO content hub · FR clients', 'FR', 'temp', 'seo', 'client', null, 0, 2500, 35, 0.6, [0.45, 0.40, 0.28], 1000, { fixedSpend: true }),
-    C('FR-OUT-FS-CLI', 'Outbound · Facility services · FR (RUBICON lane)', 'FR', 'fs', 'outbound', 'client', 'AUD-FR-FM', 3, 1200, 12, 0.5, [0.70, 0.55, 0.30], 1200, {}),
-    C('FR-JB-TEMP-CAN', 'Job boards · Warehouse operators · FR', 'FR', 'temp', 'job_boards', 'candidate', 'AUD-FR-WH', 0, 6000, 900, 0.8, [0.35, 0.40, 0.45], 0, { ctr: 0.021, lpcvr: 0.16 }),
-    C('FR-META-TEMP-CAN', 'Meta Ads · Logistics candidates · FR', 'FR', 'temp', 'meta_ads', 'candidate', 'AUD-FR-LOG', 0, 3500, 700, 0.6, [0.25, 0.35, 0.40], 0, { ctr: 0.014, lpcvr: 0.12 }),
-    C('FR-GS-PERM-CAN', 'Google Search · Engineers · FR perm candidates', 'FR', 'perm', 'google_search', 'candidate', 'AUD-FR-ENG', 0, 2000, 120, 0.7, [0.40, 0.45, 0.30], 0, { ctr: 0.041, lpcvr: 0.09 }),
-    C('BE-GS-TEMP-CLI', 'Google Search · Temp staffing · BE clients', 'BE', 'temp', 'google_search', 'client', 'AUD-BE-OPS', 0, 3500, 26, 0.80, [0.55, 0.45, 0.30], 1050, { ctr: 0.055, lpcvr: 0.065 }),
-    C('BE-LI-TEMP-CLI', 'LinkedIn Ads · HR directors · BE', 'BE', 'temp', 'linkedin_ads', 'client', 'AUD-BE-HRD', 0, 2500, 10, 0.55, [0.60, 0.45, 0.28], 1150, { ctr: 0.006, lpcvr: 0.10 }),
-    C('BE-META-TEMP-CAN', 'Meta Ads · Logistics candidates · BE', 'BE', 'temp', 'meta_ads', 'candidate', 'AUD-BE-LOG', 0, 2000, 380, 0.7, [0.27, 0.35, 0.40], 0, { ctr: 0.013, lpcvr: 0.12, missingImpressions: ['2026-02', '2026-03', '2026-04'] }),
-    C('BE-JB-TEMP-CAN', 'Job boards · Warehouse operators · BE', 'BE', 'temp', 'job_boards', 'candidate', 'AUD-BE-WH', 0, 2500, 420, 0.75, [0.33, 0.40, 0.45], 0, { ctr: 0.02, lpcvr: 0.15 }),
-    C('NL-GS-TEMP-CLI', 'Google Search · Temp staffing · NL clients', 'NL', 'temp', 'google_search', 'client', 'AUD-NL-OPS', 0, 4000, 28, 0.82, [0.55, 0.45, 0.32], 1200, { ctr: 0.05, lpcvr: 0.06 }),
-    C('NL-LI-PERM-CLI', 'LinkedIn Ads · Hiring managers · NL perm', 'NL', 'perm', 'linkedin_ads', 'client', 'AUD-NL-HM', 0, 3000, 12, 0.6, [0.60, 0.48, 0.30], 1450, { ctr: 0.0062, lpcvr: 0.10 }),
-    C('NL-JB-TEMP-CAN', 'Job boards · Warehouse operators · NL', 'NL', 'temp', 'job_boards', 'candidate', 'AUD-NL-WH', 0, 3000, 450, 0.75, [0.33, 0.40, 0.45], 0, { ctr: 0.02, lpcvr: 0.15 }),
-    C('DE-GS-TEMP-CLI', 'Google Search · Temp staffing · DE clients', 'DE', 'temp', 'google_search', 'client', 'AUD-DE-OPS', 6, 5000, 22, 0.7, [0.50, 0.40, 0.25], 1300, { ctr: 0.046, lpcvr: 0.05 }),
-    C('DE-LI-TEMP-CLI', 'LinkedIn Ads · HR directors · DE', 'DE', 'temp', 'linkedin_ads', 'client', 'AUD-DE-HRD', 6, 4000, 9, 0.5, [0.55, 0.40, 0.20], 1300, { ctr: 0.0055, lpcvr: 0.09 }),
-    C('DE-JB-TEMP-CAN', 'Job boards · Warehouse operators · DE', 'DE', 'temp', 'job_boards', 'candidate', 'AUD-DE-WH', 6, 3500, 380, 0.7, [0.30, 0.38, 0.42], 0, { ctr: 0.019, lpcvr: 0.14 }),
-    C('ES-GS-TEMP-CLI', 'Google Search · Temp staffing · ES clients (test)', 'ES', 'temp', 'google_search', 'client', 'AUD-ES-OPS', 9, 2000, 14, 0.75, [0.55, 0.45, 0.30], 900, { ctr: 0.058, lpcvr: 0.07 }),
-    C('ES-META-TEMP-CAN', 'Meta Ads · Logistics candidates · ES (test)', 'ES', 'temp', 'meta_ads', 'candidate', 'AUD-ES-LOG', 9, 1500, 420, 0.7, [0.28, 0.35, 0.40], 0, { ctr: 0.016, lpcvr: 0.14 }),
+    C('FR-GS-CORE-SL', 'Google Search · HR software · FR demo requests', 'FR', 'core', 'google_search', 'client', 'AUD-FR-HRSW', 0, 9000, 70, 0.72, [0.55, 0.45, 0.30], 1100, { ctr: 0.052, lpcvr: 0.062 }),
+    C('FR-LI-CORE-SL', 'LinkedIn Ads · HR directors · FR', 'FR', 'core', 'linkedin_ads', 'client', 'AUD-FR-HRD', 0, 7000, 30, 0.34, [0.65, 0.50, 0.32], 1250, { ctr: 0.0065, lpcvr: 0.11, ramp: [0.55, 1.65] }),
+    C('FR-LI-PAY-SL', 'LinkedIn Ads · Finance & payroll managers · FR', 'FR', 'pay', 'linkedin_ads', 'client', 'AUD-FR-FIN', 0, 4000, 18, 0.6, [0.60, 0.50, 0.35], 1500, { ctr: 0.0058, lpcvr: 0.10 }),
+    C('FR-META-CORE-SL', 'Meta Ads · SME owners · FR demo requests', 'FR', 'core', 'meta_ads', 'client', 'AUD-FR-SME', 0, 3000, 22, 0.55, [0.35, 0.28, 0.16], 650, { ctr: 0.011, lpcvr: 0.045 }),
+    C('FR-GS-MULTI-SL', 'Google Search · Multi-entity HR · FR', 'FR', 'multi', 'google_search', 'client', 'AUD-FR-MULTI', 0, 4000, 30, 0.7, [0.50, 0.45, 0.30], 1150, { ctr: 0.048, lpcvr: 0.058 }),
+    C('FR-SEO-ALL-SL', 'SEO content hub · FR sales-led', 'FR', 'core', 'seo', 'client', null, 0, 2500, 35, 0.6, [0.45, 0.40, 0.28], 1000, { fixedSpend: true }),
+    C('FR-OUT-MULTI-SL', 'Outbound · Multi-site SMEs · FR (RUBICON lane)', 'FR', 'multi', 'outbound', 'client', 'AUD-FR-MULTI', 3, 1200, 12, 0.5, [0.70, 0.55, 0.30], 1200, {}),
+    C('FR-RV-CORE-SS', 'Review sites · HR software category · FR trials', 'FR', 'core', 'review_sites', 'candidate', 'AUD-FR-REV', 0, 6000, 900, 0.8, [0.35, 0.40, 0.45], 0, { ctr: 0.021, lpcvr: 0.16 }),
+    C('FR-META-CORE-SS', 'Meta Ads · Small-business founders · FR trials', 'FR', 'core', 'meta_ads', 'candidate', 'AUD-FR-SMB', 0, 3500, 700, 0.6, [0.25, 0.35, 0.40], 0, { ctr: 0.014, lpcvr: 0.12 }),
+    C('FR-GS-PAY-SS', 'Google Search · Payroll software · FR trials', 'FR', 'pay', 'google_search', 'candidate', 'AUD-FR-PAY', 0, 2000, 120, 0.7, [0.40, 0.45, 0.30], 0, { ctr: 0.041, lpcvr: 0.09 }),
+    C('BE-GS-CORE-SL', 'Google Search · HR software · BE demo requests', 'BE', 'core', 'google_search', 'client', 'AUD-BE-HRSW', 0, 3500, 26, 0.80, [0.55, 0.45, 0.30], 1050, { ctr: 0.055, lpcvr: 0.065 }),
+    C('BE-LI-CORE-SL', 'LinkedIn Ads · HR directors · BE', 'BE', 'core', 'linkedin_ads', 'client', 'AUD-BE-HRD', 0, 2500, 10, 0.55, [0.60, 0.45, 0.28], 1150, { ctr: 0.006, lpcvr: 0.10 }),
+    C('BE-META-CORE-SS', 'Meta Ads · Small-business founders · BE trials', 'BE', 'core', 'meta_ads', 'candidate', 'AUD-BE-SMB', 0, 2000, 380, 0.7, [0.27, 0.35, 0.40], 0, { ctr: 0.013, lpcvr: 0.12, missingImpressions: ['2026-02', '2026-03', '2026-04'] }),
+    C('BE-RV-CORE-SS', 'Review sites · HR software category · BE trials', 'BE', 'core', 'review_sites', 'candidate', 'AUD-BE-REV', 0, 2500, 420, 0.75, [0.33, 0.40, 0.45], 0, { ctr: 0.02, lpcvr: 0.15 }),
+    C('NL-GS-CORE-SL', 'Google Search · HR software · NL demo requests', 'NL', 'core', 'google_search', 'client', 'AUD-NL-HRSW', 0, 4000, 28, 0.82, [0.55, 0.45, 0.32], 1200, { ctr: 0.05, lpcvr: 0.06 }),
+    C('NL-LI-PAY-SL', 'LinkedIn Ads · Finance & payroll managers · NL', 'NL', 'pay', 'linkedin_ads', 'client', 'AUD-NL-FIN', 0, 3000, 12, 0.6, [0.60, 0.48, 0.30], 1450, { ctr: 0.0062, lpcvr: 0.10 }),
+    C('NL-RV-CORE-SS', 'Review sites · HR software category · NL trials', 'NL', 'core', 'review_sites', 'candidate', 'AUD-NL-REV', 0, 3000, 450, 0.75, [0.33, 0.40, 0.45], 0, { ctr: 0.02, lpcvr: 0.15 }),
+    C('DE-GS-CORE-SL', 'Google Search · HR software · DE demo requests', 'DE', 'core', 'google_search', 'client', 'AUD-DE-HRSW', 6, 5000, 22, 0.7, [0.50, 0.40, 0.25], 1300, { ctr: 0.046, lpcvr: 0.05 }),
+    C('DE-LI-CORE-SL', 'LinkedIn Ads · HR directors · DE', 'DE', 'core', 'linkedin_ads', 'client', 'AUD-DE-HRD', 6, 4000, 9, 0.5, [0.55, 0.40, 0.20], 1300, { ctr: 0.0055, lpcvr: 0.09 }),
+    C('DE-RV-CORE-SS', 'Review sites · HR software category · DE trials', 'DE', 'core', 'review_sites', 'candidate', 'AUD-DE-REV', 6, 3500, 380, 0.7, [0.30, 0.38, 0.42], 0, { ctr: 0.019, lpcvr: 0.14 }),
+    C('ES-GS-CORE-SL', 'Google Search · HR software · ES demo requests (test)', 'ES', 'core', 'google_search', 'client', 'AUD-ES-HRSW', 9, 2000, 14, 0.75, [0.55, 0.45, 0.30], 900, { ctr: 0.058, lpcvr: 0.07 }),
+    C('ES-META-CORE-SS', 'Meta Ads · Small-business founders · ES trials (test)', 'ES', 'core', 'meta_ads', 'candidate', 'AUD-ES-SMB', 9, 1500, 420, 0.7, [0.28, 0.35, 0.40], 0, { ctr: 0.016, lpcvr: 0.14 }),
   ];
 
+  // SaaS self-serve motion: trial sign-ups cost more than job applicants did, but convert better to paid.
+  for (const p of P) if (p.funnel === 'candidate') { p.leadsRef = Math.round(p.leadsRef / 3); p.conv = p.conv.map((c, i) => Math.min(0.9, r2(c * [1.6, 1.4, 1.3][i]))); }
+
   const audiences = [
-    ['AUD-FR-OPS', 'Operations & site managers (search intent) · FR', 'FR', 'client', 'google_search', 'keyword', 'company'],
-    ['AUD-FR-HRD', 'HR & operations directors, logistics/industry, 50–1000 staff · FR', 'FR', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
-    ['AUD-FR-HM', 'Hiring managers, engineering & finance · FR', 'FR', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
+    ['AUD-FR-HRSW', 'HR & office managers searching for HR software · FR', 'FR', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-FR-HRD', 'HR directors, SMEs 50–500 employees · FR', 'FR', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
+    ['AUD-FR-FIN', 'Finance & payroll managers, SMEs · FR', 'FR', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
     ['AUD-FR-SME', 'SME owners, interest-based · FR', 'FR', 'client', 'meta_ads', 'interest', 'freelancer'],
-    ['AUD-FR-FM', 'Facility managers & office managers · FR', 'FR', 'client', 'google_search', 'keyword', 'company'],
-    ['AUD-FR-WH', 'Warehouse operators & forklift drivers · FR', 'FR', 'candidate', 'job_boards', 'job_category', 'company'],
-    ['AUD-FR-LOG', 'Logistics job seekers, 18–55 · FR', 'FR', 'candidate', 'meta_ads', 'interest', 'freelancer'],
-    ['AUD-FR-ENG', 'Engineers searching for jobs · FR', 'FR', 'candidate', 'google_search', 'keyword', 'company'],
-    ['AUD-BE-OPS', 'Operations managers (search intent) · BE', 'BE', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-FR-MULTI', 'Multi-site & multi-entity SMEs (ops and HR leads) · FR', 'FR', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-FR-REV', 'Review-site visitors, HR software category · FR', 'FR', 'candidate', 'review_sites', 'category_listing', 'company'],
+    ['AUD-FR-SMB', 'Small-business founders (10–50 staff), interest-based · FR', 'FR', 'candidate', 'meta_ads', 'interest', 'freelancer'],
+    ['AUD-FR-PAY', 'Payroll software searches (self-serve intent) · FR', 'FR', 'candidate', 'google_search', 'keyword', 'company'],
+    ['AUD-BE-HRSW', 'HR software searches · BE', 'BE', 'client', 'google_search', 'keyword', 'company'],
     ['AUD-BE-HRD', 'HR directors · BE', 'BE', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
-    ['AUD-BE-LOG', 'Logistics job seekers · BE', 'BE', 'candidate', 'meta_ads', 'interest', 'freelancer'],
-    ['AUD-BE-WH', 'Warehouse operators · BE', 'BE', 'candidate', 'job_boards', 'job_category', 'company'],
-    ['AUD-NL-OPS', 'Operations managers (search intent) · NL', 'NL', 'client', 'google_search', 'keyword', 'company'],
-    ['AUD-NL-HM', 'Hiring managers · NL', 'NL', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
-    ['AUD-NL-WH', 'Warehouse operators · NL', 'NL', 'candidate', 'job_boards', 'job_category', 'company'],
-    ['AUD-DE-OPS', 'Operations managers (search intent) · DE', 'DE', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-BE-SMB', 'Small-business founders · BE', 'BE', 'candidate', 'meta_ads', 'interest', 'freelancer'],
+    ['AUD-BE-REV', 'Review-site visitors, HR software category · BE', 'BE', 'candidate', 'review_sites', 'category_listing', 'company'],
+    ['AUD-NL-HRSW', 'HR software searches · NL', 'NL', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-NL-FIN', 'Finance & payroll managers · NL', 'NL', 'client', 'linkedin_ads', 'matched_attributes', 'freelancer'],
+    ['AUD-NL-REV', 'Review-site visitors, HR software category · NL', 'NL', 'candidate', 'review_sites', 'category_listing', 'company'],
+    ['AUD-DE-HRSW', 'HR software searches · DE', 'DE', 'client', 'google_search', 'keyword', 'company'],
     ['AUD-DE-HRD', 'HR directors · DE', 'DE', 'client', 'linkedin_ads', 'matched_attributes', 'company'],
-    ['AUD-DE-WH', 'Warehouse operators · DE', 'DE', 'candidate', 'job_boards', 'job_category', 'company'],
-    ['AUD-ES-OPS', 'Operations managers (search intent) · ES', 'ES', 'client', 'google_search', 'keyword', 'company'],
-    ['AUD-ES-LOG', 'Logistics job seekers · ES', 'ES', 'candidate', 'meta_ads', 'interest', 'company'],
+    ['AUD-DE-REV', 'Review-site visitors, HR software category · DE', 'DE', 'candidate', 'review_sites', 'category_listing', 'company'],
+    ['AUD-ES-HRSW', 'HR software searches · ES', 'ES', 'client', 'google_search', 'keyword', 'company'],
+    ['AUD-ES-SMB', 'Small-business founders · ES', 'ES', 'candidate', 'meta_ads', 'interest', 'company'],
   ].map(([id, name, country, funnel, channel, targeting_type, owner_type]) => ({ id, name, country, funnel, channel, targeting_type, owner_type, documented: owner_type === 'company' }));
 
   const campaigns = P.map((p) => ({ id: p.id, name: p.name, country: p.country, business_unit: p.bu, channel: p.channel, funnel: p.funnel, audience_id: p.audience_id, start_month: MONTHS[p.start], status: 'active', objective: p.funnel === 'client' ? 'client_acquisition' : 'candidate_acquisition', managed_by: p.channel === 'outbound' ? 'company' : 'freelancer' }));
 
   const performance = [], leads = [], opportunities = [], customers = [], revenue = [], budgets = [];
   let leadN = 0, oppN = 0, custN = 0;
-  const churnP = { temp: 0.04, perm: 0.07, fs: 0.025 };
+  const churnP = { core: 0.018, pay: 0.012, multi: 0.01 }; // monthly logo churn (synthetic SaaS SMB range)
 
   for (const p of P) {
     const active = MONTHS.length - p.start;
@@ -204,32 +207,32 @@ function build(seed = SEED) {
   });
 
   const events = [
-    { id: 'EV-01', name: 'Logistics & Warehousing Trade Fair (fictional) · Paris', type: 'trade_fair', country: 'FR', business_unit: 'temp', funnel: 'client', date: '2026-03-18', status: 'completed', cost_eur: 18500, registrants: null, attendees: null, leads: 64, opportunities: 14, pipeline_eur: 196000, won_gross_margin_eur: 38400 },
-    { id: 'EV-02', name: 'HR Leaders Breakfast · Brussels', type: 'roundtable', country: 'BE', business_unit: 'temp', funnel: 'client', date: '2026-04-23', status: 'completed', cost_eur: 3200, registrants: 34, attendees: 22, leads: 15, opportunities: 5, pipeline_eur: 69000, won_gross_margin_eur: 14100 },
-    { id: 'EV-03', name: 'Webinar · Temporary work compliance basics', type: 'webinar', country: 'FR', business_unit: 'temp', funnel: 'client', date: '2026-05-12', status: 'completed', cost_eur: 1400, registrants: 212, attendees: 96, leads: 41, opportunities: 6, pipeline_eur: 72000, won_gross_margin_eur: 0 },
-    { id: 'EV-04', name: 'Job Fair · Rotterdam (fictional)', type: 'job_fair', country: 'NL', business_unit: 'temp', funnel: 'candidate', date: '2026-06-06', status: 'completed', cost_eur: 4800, registrants: null, attendees: 610, leads: 188, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null, placements: 21 },
-    { id: 'EV-05', name: 'Facility Management Forum (fictional) · Lyon', type: 'trade_fair', country: 'FR', business_unit: 'fs', funnel: 'client', date: '2026-09-29', status: 'completed', cost_eur: 9800, registrants: null, attendees: null, leads: 27, opportunities: 4, pipeline_eur: 61000, won_gross_margin_eur: null },
-    { id: 'EV-06', name: 'Webinar · Market entry Germany (DE)', type: 'webinar', country: 'DE', business_unit: 'temp', funnel: 'client', date: '2026-10-14', status: 'completed', cost_eur: 1900, registrants: 88, attendees: 0, leads: 0, opportunities: 0, pipeline_eur: 0, won_gross_margin_eur: 0, note: 'Attendance export missing in fixture: attendees recorded as 0 pending check.' },
-    { id: 'EV-07', name: 'Client breakfast · Amsterdam', type: 'roundtable', country: 'NL', business_unit: 'perm', funnel: 'client', date: '2027-01-21', status: 'planned', cost_eur: 3500, registrants: null, attendees: null, leads: null, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null },
-    { id: 'EV-08', name: 'Job Fair · Madrid (fictional)', type: 'job_fair', country: 'ES', business_unit: 'temp', funnel: 'candidate', date: '2027-02-11', status: 'planned', cost_eur: 4200, registrants: null, attendees: null, leads: null, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null },
+    { id: 'EV-01', name: 'HR Tech Expo (fictional) · Paris', type: 'trade_fair', country: 'FR', business_unit: 'core', funnel: 'client', date: '2026-03-18', status: 'completed', cost_eur: 18500, registrants: null, attendees: null, leads: 64, opportunities: 14, pipeline_eur: 196000, won_gross_margin_eur: 38400 },
+    { id: 'EV-02', name: 'HR Leaders Breakfast · Brussels', type: 'roundtable', country: 'BE', business_unit: 'core', funnel: 'client', date: '2026-04-23', status: 'completed', cost_eur: 3200, registrants: 34, attendees: 22, leads: 15, opportunities: 5, pipeline_eur: 69000, won_gross_margin_eur: 14100 },
+    { id: 'EV-03', name: 'Webinar · Payroll compliance 2026 for SMEs', type: 'webinar', country: 'FR', business_unit: 'pay', funnel: 'client', date: '2026-05-12', status: 'completed', cost_eur: 1400, registrants: 212, attendees: 96, leads: 41, opportunities: 6, pipeline_eur: 72000, won_gross_margin_eur: 0 },
+    { id: 'EV-04', name: 'Product webinar · Quick-start onboarding (NL)', type: 'webinar', country: 'NL', business_unit: 'core', funnel: 'candidate', date: '2026-06-06', status: 'completed', cost_eur: 4800, registrants: null, attendees: 610, leads: 188, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null, placements: 21 },
+    { id: 'EV-05', name: 'Multi-site Operations Forum (fictional) · Lyon', type: 'trade_fair', country: 'FR', business_unit: 'multi', funnel: 'client', date: '2026-09-29', status: 'completed', cost_eur: 9800, registrants: null, attendees: null, leads: 27, opportunities: 4, pipeline_eur: 61000, won_gross_margin_eur: null },
+    { id: 'EV-06', name: 'Webinar · Market entry Germany (DE)', type: 'webinar', country: 'DE', business_unit: 'core', funnel: 'client', date: '2026-10-14', status: 'completed', cost_eur: 1900, registrants: 88, attendees: 0, leads: 0, opportunities: 0, pipeline_eur: 0, won_gross_margin_eur: 0, note: 'Attendance export missing in fixture: attendees recorded as 0 pending check.' },
+    { id: 'EV-07', name: 'Customer breakfast · Amsterdam', type: 'roundtable', country: 'NL', business_unit: 'pay', funnel: 'client', date: '2027-01-21', status: 'planned', cost_eur: 3500, registrants: null, attendees: null, leads: null, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null },
+    { id: 'EV-08', name: 'Product webinar · Quick-start onboarding (ES)', type: 'webinar', country: 'ES', business_unit: 'core', funnel: 'candidate', date: '2027-02-11', status: 'planned', cost_eur: 4200, registrants: null, attendees: null, leads: null, opportunities: null, pipeline_eur: null, won_gross_margin_eur: null },
   ];
 
   const experiments = [
-    { id: 'EXP-01', name: 'Landing page: short form vs long form', hypothesis: 'A 4-field form increases lead conversion rate without lowering MQL rate.', campaign_id: 'FR-GS-TEMP-CLI', country: 'FR', funnel: 'client', metric: 'landing_conversion_rate', start: '2026-05-04', end: '2026-06-15', status: 'completed', control_n: 4200, control_conversions: 252, variant_n: 4150, variant_conversions: 319, mde_relative: 0.15, owner: 'freelancer' },
-    { id: 'EXP-02', name: 'LinkedIn: lead gen form vs landing page', hypothesis: 'Native lead forms lower CPL but may reduce lead quality.', campaign_id: 'FR-LI-TEMP-CLI', country: 'FR', funnel: 'client', metric: 'mql_rate', start: '2026-06-01', end: '2026-07-31', status: 'completed', control_n: 180, control_conversions: 117, variant_n: 210, variant_conversions: 118, mde_relative: 0.15, owner: 'freelancer' },
-    { id: 'EXP-03', name: 'Job ad: salary displayed vs hidden', hypothesis: 'Showing the hourly rate increases qualified application rate.', campaign_id: 'FR-JB-TEMP-CAN', country: 'FR', funnel: 'candidate', metric: 'qualified_application_rate', start: '2026-09-01', end: '2026-10-15', status: 'completed', control_n: 2600, control_conversions: 880, variant_n: 2580, variant_conversions: 1010, mde_relative: 0.10, owner: 'company' },
-    { id: 'EXP-04', name: 'BE: bilingual FR/NL ad copy', hypothesis: 'Bilingual ads raise CTR in Flanders-targeted placements.', campaign_id: 'BE-GS-TEMP-CLI', country: 'BE', funnel: 'client', metric: 'ctr', start: '2026-10-01', end: null, status: 'running', control_n: 5200, control_conversions: 281, variant_n: 5050, variant_conversions: 297, mde_relative: 0.10, owner: 'company' },
-    { id: 'EXP-05', name: 'Meta SME: video vs static creative', hypothesis: 'Video creative improves lead-to-MQL rate for SME owners.', campaign_id: 'FR-META-TEMP-CLI', country: 'FR', funnel: 'client', metric: 'mql_rate', start: '2026-04-01', end: '2026-05-15', status: 'completed', control_n: 95, control_conversions: 31, variant_n: 88, variant_conversions: 33, mde_relative: 0.20, owner: 'freelancer' },
-    { id: 'EXP-06', name: 'NL: case-study landing page', hypothesis: 'A sector case-study page increases demo-request rate.', campaign_id: 'NL-GS-TEMP-CLI', country: 'NL', funnel: 'client', metric: 'landing_conversion_rate', start: '2026-07-01', end: '2026-08-31', status: 'completed', control_n: 2100, control_conversions: 126, variant_n: null, variant_conversions: null, mde_relative: 0.15, owner: 'freelancer', note: 'Variant results not exported by the previous provider.' },
-    { id: 'EXP-07', name: 'DE: German-native vs translated copy', hypothesis: 'Native copywriting lowers CPC-to-lead cost in DE.', campaign_id: 'DE-GS-TEMP-CLI', country: 'DE', funnel: 'client', metric: 'landing_conversion_rate', start: null, end: null, status: 'proposed', control_n: null, control_conversions: null, variant_n: null, variant_conversions: null, mde_relative: 0.15, owner: 'company' },
-    { id: 'EXP-08', name: 'Job ad: shift schedule in title', hypothesis: 'Showing shift hours in titles lowers no-show at interview.', campaign_id: 'NL-JB-TEMP-CAN', country: 'NL', funnel: 'candidate', metric: 'interview_show_rate', start: '2026-08-01', end: '2026-09-15', status: 'completed', control_n: 410, control_conversions: 164, variant_n: 395, variant_conversions: 150, mde_relative: 0.15, owner: 'company' },
+    { id: 'EXP-01', name: 'Demo request page: short form vs long form', hypothesis: 'A 4-field demo form increases conversion rate without lowering MQL rate.', campaign_id: 'FR-GS-CORE-SL', country: 'FR', funnel: 'client', metric: 'landing_conversion_rate', start: '2026-05-04', end: '2026-06-15', status: 'completed', control_n: 4200, control_conversions: 252, variant_n: 4150, variant_conversions: 319, mde_relative: 0.15, owner: 'freelancer' },
+    { id: 'EXP-02', name: 'LinkedIn: lead gen form vs landing page', hypothesis: 'Native lead forms lower CPL but may reduce lead quality.', campaign_id: 'FR-LI-CORE-SL', country: 'FR', funnel: 'client', metric: 'mql_rate', start: '2026-06-01', end: '2026-07-31', status: 'completed', control_n: 180, control_conversions: 117, variant_n: 210, variant_conversions: 118, mde_relative: 0.15, owner: 'freelancer' },
+    { id: 'EXP-03', name: 'Trial sign-up: pricing shown vs hidden', hypothesis: 'Showing per-employee pricing on the sign-up page increases the activated-trial rate.', campaign_id: 'FR-RV-CORE-SS', country: 'FR', funnel: 'candidate', metric: 'trial_activation_rate', start: '2026-09-01', end: '2026-10-15', status: 'completed', control_n: 1100, control_conversions: 374, variant_n: 1080, variant_conversions: 430, mde_relative: 0.10, owner: 'company' },
+    { id: 'EXP-04', name: 'BE: bilingual FR/NL ad copy', hypothesis: 'Bilingual ads raise CTR in Flanders-targeted placements.', campaign_id: 'BE-GS-CORE-SL', country: 'BE', funnel: 'client', metric: 'ctr', start: '2026-10-01', end: null, status: 'running', control_n: 5200, control_conversions: 281, variant_n: 5050, variant_conversions: 297, mde_relative: 0.10, owner: 'company' },
+    { id: 'EXP-05', name: 'Meta SME: video vs static creative', hypothesis: 'Video creative improves lead-to-MQL rate for SME owners.', campaign_id: 'FR-META-CORE-SL', country: 'FR', funnel: 'client', metric: 'mql_rate', start: '2026-04-01', end: '2026-05-15', status: 'completed', control_n: 95, control_conversions: 31, variant_n: 88, variant_conversions: 33, mde_relative: 0.20, owner: 'freelancer' },
+    { id: 'EXP-06', name: 'NL: customer case-study landing page', hypothesis: 'A customer case-study page increases demo-request rate.', campaign_id: 'NL-GS-CORE-SL', country: 'NL', funnel: 'client', metric: 'landing_conversion_rate', start: '2026-07-01', end: '2026-08-31', status: 'completed', control_n: 2100, control_conversions: 126, variant_n: null, variant_conversions: null, mde_relative: 0.15, owner: 'freelancer', note: 'Variant results not exported by the previous provider.' },
+    { id: 'EXP-07', name: 'DE: German-native vs translated copy', hypothesis: 'Native copywriting lowers CPC-to-lead cost in DE.', campaign_id: 'DE-GS-CORE-SL', country: 'DE', funnel: 'client', metric: 'landing_conversion_rate', start: null, end: null, status: 'proposed', control_n: null, control_conversions: null, variant_n: null, variant_conversions: null, mde_relative: 0.15, owner: 'company' },
+    { id: 'EXP-08', name: 'Onboarding: guided setup checklist', hypothesis: 'A guided setup checklist raises trial-to-PQL conversion.', campaign_id: 'NL-RV-CORE-SS', country: 'NL', funnel: 'candidate', metric: 'trial_to_pql_rate', start: '2026-08-01', end: '2026-09-15', status: 'completed', control_n: 410, control_conversions: 164, variant_n: 395, variant_conversions: 150, mde_relative: 0.15, owner: 'company' },
   ];
 
   const growthDecisions = [
-    { id: 'GD-H01', date: '2026-02-03', decided_by: 'freelancer', scope: 'FR-LI-TEMP-CLI', decision: 'SCALE', change: 'Monthly budget ramp started', rationale: null, evidence: null, outcome_reviewed: false },
-    { id: 'GD-H02', date: '2026-03-30', decided_by: 'freelancer', scope: 'FR-META-TEMP-CLI', decision: 'HOLD', change: 'Budget kept flat', rationale: 'CPL acceptable', evidence: 'CPL only, no downstream conversion check', outcome_reviewed: false },
-    { id: 'GD-H03', date: '2026-05-20', decided_by: 'management', scope: 'DE', decision: 'TEST', change: 'Germany launch approved from June', rationale: 'Large market, one rep hired', evidence: 'Board memo (not in handover pack)', outcome_reviewed: false },
-    { id: 'GD-H04', date: '2026-08-25', decided_by: 'management', scope: 'ES', decision: 'TEST', change: 'Spain test approved from September, half a rep shared', rationale: 'Low CPC market', evidence: null, outcome_reviewed: false },
+    { id: 'GD-H01', date: '2026-02-03', decided_by: 'freelancer', scope: 'FR-LI-CORE-SL', decision: 'SCALE', change: 'Monthly budget ramp started', rationale: null, evidence: null, outcome_reviewed: false },
+    { id: 'GD-H02', date: '2026-03-30', decided_by: 'freelancer', scope: 'FR-META-CORE-SL', decision: 'HOLD', change: 'Budget kept flat', rationale: 'CPL acceptable', evidence: 'CPL only, no downstream conversion check', outcome_reviewed: false },
+    { id: 'GD-H03', date: '2026-05-20', decided_by: 'management', scope: 'DE', decision: 'TEST', change: 'Germany launch approved from June', rationale: 'Large SME market, one account executive hired', evidence: 'Board memo (not in handover pack)', outcome_reviewed: false },
+    { id: 'GD-H04', date: '2026-08-25', decided_by: 'management', scope: 'ES', decision: 'TEST', change: 'Spain test approved from September, half an AE shared', rationale: 'Low CPC market', evidence: null, outcome_reviewed: false },
     { id: 'GD-H05', date: '2026-10-28', decided_by: 'management', scope: 'marketing_function', decision: 'OPTIMIZE', change: 'Freelance contract ends 2026-11-30; marketing internalised', rationale: 'Ownership and control of data and spend', evidence: 'Contract notice', outcome_reviewed: false },
   ];
 
@@ -238,7 +241,7 @@ function build(seed = SEED) {
     A('AS-01', 'campaign_history', 'Google Ads account (search, all countries)', 'Google Ads', 'company', true, true, '2026-11-20', 'available', null, 'Company MCC owns the account; freelancer has standard access.'),
     A('AS-02', 'ad_accounts', 'Meta Business portfolio & ad account', 'Meta', 'freelancer', false, false, null, 'partial', 'ownership', 'Ad account sits in the freelancer’s business portfolio. Company is only an advertiser partner.'),
     A('AS-03', 'ad_accounts', 'LinkedIn Campaign Manager account', 'LinkedIn', 'company', true, false, '2026-11-18', 'available', null, 'Company page admin confirmed; billing on company card.'),
-    A('AS-04', 'ad_accounts', 'Job board employer accounts (FR, BE, NL, DE)', 'Job boards', 'company', true, true, '2026-11-15', 'available', null, null),
+    A('AS-04', 'ad_accounts', 'Review-site vendor profiles & PPC (FR, BE, NL, DE)', 'Review sites', 'company', true, true, '2026-11-15', 'available', null, null),
     A('AS-05', 'asset_ownership', 'Domain names & DNS', 'Registrar', 'company', true, true, '2026-11-10', 'available', null, null),
     A('AS-06', 'analytics', 'GA4 property (main site)', 'Google Analytics 4', 'company', true, false, '2026-11-12', 'partial', 'tracking', 'Key events exist but their definitions are not documented; two duplicate lead events suspected.'),
     A('AS-07', 'analytics', 'Google Tag Manager container', 'GTM', 'freelancer', false, false, null, 'partial', 'ownership', 'Container created under the freelancer’s account; company has read access only.'),
@@ -246,7 +249,7 @@ function build(seed = SEED) {
     A('AS-09', 'search_console', 'Search Console · .de domain', 'Search Console', 'freelancer', false, false, null, 'missing', 'ownership', 'Verified via the freelancer’s DNS TXT record only.'),
     A('AS-10', 'crm', 'CRM (company instance)', 'CRM', 'company', true, true, '2026-11-25', 'available', null, 'Lifecycle stages exist; MQL definition not written down.'),
     A('AS-11', 'crm', 'Lead source & UTM conventions', 'CRM', 'freelancer', true, false, null, 'partial', 'documentation', 'UTM naming changed in May 2026; mapping table not provided.'),
-    A('AS-12', 'audiences', 'LinkedIn matched audiences (HR directors, hiring managers)', 'LinkedIn', 'freelancer', true, false, null, 'partial', 'documentation', 'Source lists and consent basis not documented.'),
+    A('AS-12', 'audiences', 'LinkedIn matched audiences (HR directors, finance managers)', 'LinkedIn', 'freelancer', true, false, null, 'partial', 'documentation', 'Source lists and consent basis not documented.'),
     A('AS-13', 'audiences', 'Meta custom & lookalike audiences', 'Meta', 'freelancer', false, false, null, 'missing', 'ownership', 'Lives in the freelancer’s portfolio (see AS-02).'),
     A('AS-14', 'ad_creatives', 'Creative library (source files)', 'Shared drive', 'freelancer', false, false, null, 'missing', 'ownership', 'Only exported PNG/MP4 received; layered source files not handed over.'),
     A('AS-15', 'ad_creatives', 'Brand guidelines', 'Shared drive', 'company', true, true, '2026-09-01', 'available', null, null),

@@ -2,7 +2,7 @@
  * Outbound & revenue acquisition — 14-stage funnel built on the RUBICON lane.
  *
  * Volumes come from `outboundFunnel` (FR live rows end exactly on the V1
- * FR-OUT-FS-CLI campaign; BE/NL/DE pilots are prepared but NOT sent). Costs come
+ * FR-OUT-MULTI-SL campaign; BE/NL/DE pilots are prepared but NOT sent). Costs come
  * from the ledger. Nothing here sends a message: sequences are simulation & drafts.
  */
 'use strict';
@@ -105,13 +105,13 @@ function funnel(D, f = {}) {
     const next = blockers.length ? (st.key === 'sequenced' && pilots.length ? 'Review drafts and approve or reject each pilot in the Approval Center.' : `Resolve: ${blockers[0]}`) : passRate === null ? 'Refresh addressable market with sourced data in replay mode.' : 'No blocker: keep monitoring weekly.';
     return { ...st, passRateKind: st.key === 'contacts_identified' ? 'contacts_per_account' : i === 1 ? 'monthly_market_coverage' : 'conversion', volume: v, perMonth: round(perMonth, 1), passRate, cost: cost ? round(cost, 2) : 0, costPerUnit: cost && v ? round(cost / v, 2) : null, cumulativeCost: round(cumulative, 2), processingDays: st.days, processingNote: st.days === null ? 'stock, not a flow' : 'planning assumption (not measured)', quality, sources: st.key === 'sourced' ? uniq(rows.map((r) => (providers[r.provider] || {}).name || r.provider)) : st.rubicon ? [`RUBICON · ${st.rubicon}`] : ['CRM'], capacity, utilization, blockers, nextAction: next };
   });
-  return { filter: f, months, rows: rows.length, countries, stages, costNote: costs.note, totalCost: round(cumulative, 2), simulationOnly: true, note: 'FR rows reconcile with campaign FR-OUT-FS-CLI. BE/NL/DE are prepared pilots: no message was or will be sent by this demo.' };
+  return { filter: f, months, rows: rows.length, countries, stages, costNote: costs.note, totalCost: round(cumulative, 2), simulationOnly: true, note: 'FR rows reconcile with campaign FR-OUT-MULTI-SL. BE/NL/DE are prepared pilots: no message was or will be sent by this demo.' };
 }
 
 const TEMPLATES = {
-  facility_manager: { subject: 'Night cleaning gaps across {{site_count}} sites', body: 'Hello {{first_name}},\n\nMulti-site teams like {{company}} often see cleaning quality vary between sites, especially on night shifts. We run professional facility care with one quality standard across every site.\n\nWould a 20-minute call to compare your current set-up make sense?\n\n{{sender_name}}' },
-  operations_director: { subject: 'One standard for facility services across your sites', body: 'Hello {{first_name}},\n\nHarmonising facility services across {{site_count}} sites usually means several contracts and uneven SLAs. We help operations teams move to one provider and one reporting format.\n\nWorth a short exchange?\n\n{{sender_name}}' },
-  site_manager: { subject: 'Cover for peak periods at {{company}}', body: 'Hello {{first_name}},\n\nWhen volumes peak, cleaning and support staff are the first gaps. We provide trained teams within 48 hours.\n\nShall I send two time slots?\n\n{{sender_name}}' },
+  hr_director: { subject: 'Hours lost on HR admin across {{site_count}} sites', body: 'Hello {{first_name}},\n\nHR teams in companies like {{company}} often juggle absences, documents and onboarding across {{site_count}} sites in spreadsheets. Our HR software puts it in one place, with one approval flow for every site.\n\nWould a 20-minute demo on your own use case make sense?\n\n{{sender_name}}' },
+  cfo: { subject: 'One payroll for all your entities', body: 'Hello {{first_name}},\n\nRunning payroll for {{site_count}} entities usually means several tools and manual reconciliations. We help finance teams move to one payroll and one reporting format.\n\nWorth a short exchange?\n\n{{sender_name}}' },
+  office_manager: { subject: 'Onboarding new hires at {{company}}', body: 'Hello {{first_name}},\n\nWhen hiring picks up, onboarding paperwork is the first bottleneck. Our onboarding checklists are ready in a day.\n\nShall I send two time slots?\n\n{{sender_name}}' },
 };
 
 function sequences(D, f = {}) {
@@ -123,7 +123,7 @@ function sequences(D, f = {}) {
     const variants = seq.variants.map((v) => { const r = st.filter((x) => x.variant === v.id); return { ...v, delivered: tot('delivered', r), positive: tot('replies_positive', r), meetings: tot('meetings', r), positiveRate: tot('delivered', r) ? round(tot('replies_positive', r) / tot('delivered', r), 4) : null }; });
     const ab = variants.length === 2 ? twoProportionTest(variants[0].positive, variants[0].delivered, variants[1].positive, variants[1].delivered) : { ok: false, code: 'single_variant', explanation: 'Only one variant: no A/B test.' };
     const sent = tot('sent'), delivered = tot('delivered');
-    const t = TEMPLATES[seq.persona] || TEMPLATES.facility_manager;
+    const t = TEMPLATES[seq.persona] || TEMPLATES.hr_director;
     return { ...seq, metrics: { sent, delivered, bounced: tot('bounced'), deliverability: sent ? round(delivered / sent, 4) : null, bounceRate: sent ? round(tot('bounced') / sent, 4) : null, replies: tot('replies'), positive: tot('replies_positive'), unsubscribes: tot('replies_unsubscribe'), unsubscribeRate: delivered ? round(tot('replies_unsubscribe') / delivered, 4) : null, meetings: tot('meetings'), opportunities: tot('opportunities'), replyRate: delivered ? round(tot('replies') / delivered, 4) : null, positiveRate: delivered ? round(tot('replies_positive') / delivered, 4) : null },
       steps, variants, abTest: ab.ok ? { ...ab, verdict: ab.pValue < 0.05 ? (ab.absoluteLift > 0 ? 'B wins' : 'A wins') : 'no significant difference yet' } : { verdict: 'not testable', explanation: ab.explanation },
       draft: { subject: t.subject, body: t.body, language: seq.language, placeholders: ['first_name', 'company', 'site_count', 'sender_name'], status: seq.status === 'live' ? 'template in use (simulation)' : 'draft — native-language rewrite required before approval', sendEnabled: false } };
@@ -138,7 +138,7 @@ function replyClasses(D, f = {}) {
 }
 
 function revenueLearning(D) {
-  const ids = new Set(['FR-OUT-FS-CLI']);
+  const ids = new Set(['FR-OUT-MULTI-SL']);
   const cust = D.customers.filter((c) => ids.has(c.source_campaign_id));
   const rev = D.revenue.filter((r) => cust.some((c) => c.id === r.customer_id));
   const opps = D.opportunities.filter((o) => ids.has(o.campaign_id));

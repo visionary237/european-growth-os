@@ -2,7 +2,7 @@ id,name,type,funnels,min_test_budget_eur,has_impressions
 google_search,Google Search,paid,client|candidate,1500,true
 linkedin_ads,LinkedIn Ads,paid,client|candidate,2000,true
 meta_ads,Meta Ads,paid,client|candidate,1000,true
-job_boards,Job boards (Indeed-type),paid,candidate,1000,true
+review_sites,Software review sites & marketplaces,paid,candidate,1000,true
 seo,SEO & content,owned,client|candidate,1500,false
 outbound,Outbound (RUBICON lane),owned,client,800,false
 events,Events & webinars,earned,client|candidate,2000,false

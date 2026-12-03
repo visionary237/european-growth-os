@@ -108,7 +108,7 @@ const IMPL = {
     return {
       findings: [
         { id: 'F1', severity: 'info', statement: `Opportunity win rate ${pct(out.pipeline.winRate)} (${out.pipeline.won} won, ${out.pipeline.lost} lost, ${out.pipeline.open} open).`, evidence: [ev('pipeline.winRate'), ev('pipeline.won'), ev('pipeline.lost'), ev('pipeline.open')] },
-        ...out.leaks.map((l, i) => ({ id: `F${i + 2}`, severity: 'warning', statement: `${l.country} ${l.funnel} funnel: ${l.stage} at ${pct(l.rate)} vs ${pct(l.companyRate)} company-wide.`, evidence: [ev(`leaks[${i}].rate`), ev(`leaks[${i}].companyRate`)] })),
+        ...out.leaks.map((l, i) => ({ id: `F${i + 2}`, severity: 'warning', statement: `${l.country} ${l.funnel === 'candidate' ? 'self-serve' : 'sales-led'} funnel: ${l.stage} at ${pct(l.rate)} vs ${pct(l.companyRate)} company-wide.`, evidence: [ev(`leaks[${i}].rate`), ev(`leaks[${i}].companyRate`)] })),
       ],
       recommendations: out.leaks.map((l, i) => ({ id: `R${i + 1}`, action: `Review ${l.country} ${l.stage} with sales: qualification criteria, response time, offer fit.`, decision: 'OPTIMIZE', rationale: 'Stage conversion below 80% of company rate.', evidence: [ev(`leaks[${i}].gap`), ev(`leaks[${i}].thresholdPctOfCompanyRate`)], requiresApproval: true })),
       hypotheses: out.leaks.map((l, i) => ({ id: `HY${i + 1}`, statement: `Faster first response in ${l.country} raises ${l.stage} conversion toward the company rate.`, metric: 'stage_conversion_rate', threshold: `≥ ${pct(l.companyRate)}`, horizonDays: 60 })),

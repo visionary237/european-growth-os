@@ -24,7 +24,7 @@ Audit performed before any V2 change. V1 baseline: 10 business modules, 74 tests
 
 | Gap in V1 | V2 addition |
 |---|---|
-| Single-company name shared with RUBICON | Fictional *VELTRION Workforce Europe*. Name checked on 2026-12-03 (no staffing company of that name found; the nearest names are unrelated firms such as Veltris). A trademark search is still recommended |
+| Single-company name shared with RUBICON | Fictional *QUORVELL People Cloud* (B2B SaaS, replaces the earlier staffing case *VELTRION*). Name checked on 2026-12-03: no software company of that name found in a web search. A trademark search is still recommended before publication. |
 | Costs limited to media + fees | Cost ledger: 21 categories, shared/step/tiered costs, allocation, 6 reconciliation checks (`engine/finops.cjs`) |
 | Outbound only as one campaign line | 14-stage funnel with filters, sequences, reply classes, simulator (`engine/outbound.cjs`) |
 | Scale engine limited to ad campaigns | 8 channel families with provenance, hurdle and unallocated reserve (`engine/channels.cjs`) |

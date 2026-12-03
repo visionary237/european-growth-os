@@ -16,7 +16,7 @@ const MIN_CHURN_EVENTS = 5;
 
 const LABELS = {
   client: { leads: 'Leads', mqls: 'MQLs', sqls: 'SQLs', customers: 'New customers', cpl: 'CPL', cpql: 'CPQL', l2m: 'Lead-to-MQL', m2s: 'MQL-to-SQL', s2c: 'SQL-to-customer', cac: 'CAC (media)' },
-  candidate: { leads: 'Applicants', mqls: 'Qualified candidates', sqls: 'Interviewed', customers: 'Placements', cpl: 'Cost per applicant', cpql: 'Cost per qualified candidate', l2m: 'Applicant-to-qualified', m2s: 'Qualified-to-interview', s2c: 'Interview-to-placement', cac: 'Cost per placement' },
+  candidate: { leads: 'Trial sign-ups', mqls: 'Activated trials', sqls: 'PQLs', customers: 'Paid subscriptions', cpl: 'Cost per trial sign-up', cpql: 'Cost per activated trial', l2m: 'Sign-up-to-activation', m2s: 'Activation-to-PQL', s2c: 'PQL-to-paid', cac: 'Self-serve CAC (cost per paid subscription)' },
 };
 
 function matches(row, filter) {
@@ -107,9 +107,9 @@ function computeKpis(D, filter = {}, opts = {}) {
   put(kpi('fully_loaded_cost', 'Fully loaded marketing cost', 'EUR', 'spend + overhead allocated by spend share', round(loaded, 0), { spend, overhead: round(overhead, 0) }));
 
   if (S.funnel === 'candidate') {
-    const why = 'Candidate funnel: revenue is earned on client contracts, not attributed to candidate campaigns. Use cost per placement.';
+    const why = 'Self-serve funnel: subscription revenue is not attributed per account in this release. Judge it on self-serve CAC (cost per paid subscription) against the plan target.';
     for (const [id, label, unit, f] of [['cac', 'CAC', 'EUR', 'spend / new customers'], ['roas', 'ROAS', 'ratio', 'attributed revenue / spend'], ['marketing_roi', 'Marketing ROI', 'ratio', '(attributed GM − loaded cost) / loaded cost'], ['contribution_margin', 'Contribution margin', 'EUR', 'attributed GM − loaded cost'], ['ltv', 'LTV', 'EUR', 'avg monthly GM / monthly churn'], ['ltv_cac', 'LTV/CAC', 'ratio', 'LTV / CAC'], ['payback_months', 'Payback period', 'months', 'CAC / avg monthly GM'], ['pipeline_generated', 'Pipeline generated', 'EUR', 'Σ opportunity amount']]) put(nullKpi(id, label, unit, f, 'not_applicable_candidate_funnel', why));
-    put(ratio('cac_fully_loaded', 'Fully loaded cost per placement', 'EUR', 'loaded cost / placements', loaded, customers));
+    put(ratio('cac_fully_loaded', 'Self-serve CAC (fully loaded)', 'EUR', 'loaded cost / paid subscriptions', loaded, customers));
   } else {
     put(ratio('cac_fully_loaded', 'CAC (fully loaded)', 'EUR', 'loaded cost / new customers', loaded, customers, { zeroDenominator: 'No new customer: fully loaded CAC is undefined.' }));
     const rev = sum(S.revenue, (r) => r.revenue_eur), gm = sum(S.revenue, (r) => r.gross_margin_eur);
@@ -150,8 +150,8 @@ function computeKpis(D, filter = {}, opts = {}) {
   const curve = responseCurve(byMonth, opts.curve);
   const mId = S.funnel === 'client' ? 'marginal_cac' : 'marginal_cost_per_placement';
   put(curve.marginalCac !== null
-    ? kpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal cost per placement', 'EUR', '(1 / (a·b·x^(b−1))) / lead→customer rate at current spend x', curve.marginalCac, { elasticity: curve.elasticity, r2: curve.r2, currentMonthlySpend: curve.currentMonthlySpend }, { warning: curve.assumption })
-    : nullKpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal cost per placement', 'EUR', 'marginal CPL / lead→customer rate', curve.reason.code, curve.reason.explanation));
+    ? kpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal self-serve CAC', 'EUR', '(1 / (a·b·x^(b−1))) / lead→customer rate at current spend x', curve.marginalCac, { elasticity: curve.elasticity, r2: curve.r2, currentMonthlySpend: curve.currentMonthlySpend }, { warning: curve.assumption })
+    : nullKpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal self-serve CAC', 'EUR', 'marginal CPL / lead→customer rate', curve.reason.code, curve.reason.explanation));
 
   return { filter, funnel: S.funnel, rows: P.length, campaigns: S.campaignIds.length, kpis: out, curve };
 }

@@ -152,7 +152,7 @@ const ENTITIES = {
   businessUnits: { table: 'business_units', key: 'id', title: 'Business unit', fields: {
     id: ['string', true], name: ['string', true], gross_margin_rate: ['number', true, { min: 0, max: 1 }],
     target_cac_eur: ['number', false, { min: 0 }], target_payback_months: ['number', false, { min: 0 }],
-    target_cost_per_placement_eur: ['number', false, { min: 0 }], monthly_churn_assumption: ['number', false, { min: 0, max: 1 }], funnels: ['string[]', true] } },
+    primary: ['boolean', false], target_cost_per_placement_eur: ['number', false, { min: 0 }], monthly_churn_assumption: ['number', false, { min: 0, max: 1 }], funnels: ['string[]', true] } },
   channels: { table: 'marketing_channels', key: 'id', title: 'Marketing channel', fields: {
     id: ['string', true], name: ['string', true], type: ['string', true, { enum: ['paid', 'owned', 'earned'] }], funnels: ['string[]', true],
     min_test_budget_eur: ['number', true, { min: 0 }], has_impressions: ['boolean', true] } },
@@ -395,7 +395,7 @@ const MIN_CHURN_EVENTS = 5;
 
 const LABELS = {
   client: { leads: 'Leads', mqls: 'MQLs', sqls: 'SQLs', customers: 'New customers', cpl: 'CPL', cpql: 'CPQL', l2m: 'Lead-to-MQL', m2s: 'MQL-to-SQL', s2c: 'SQL-to-customer', cac: 'CAC (media)' },
-  candidate: { leads: 'Applicants', mqls: 'Qualified candidates', sqls: 'Interviewed', customers: 'Placements', cpl: 'Cost per applicant', cpql: 'Cost per qualified candidate', l2m: 'Applicant-to-qualified', m2s: 'Qualified-to-interview', s2c: 'Interview-to-placement', cac: 'Cost per placement' },
+  candidate: { leads: 'Trial sign-ups', mqls: 'Activated trials', sqls: 'PQLs', customers: 'Paid subscriptions', cpl: 'Cost per trial sign-up', cpql: 'Cost per activated trial', l2m: 'Sign-up-to-activation', m2s: 'Activation-to-PQL', s2c: 'PQL-to-paid', cac: 'Self-serve CAC (cost per paid subscription)' },
 };
 
 function matches(row, filter) {
@@ -486,9 +486,9 @@ function computeKpis(D, filter = {}, opts = {}) {
   put(kpi('fully_loaded_cost', 'Fully loaded marketing cost', 'EUR', 'spend + overhead allocated by spend share', round(loaded, 0), { spend, overhead: round(overhead, 0) }));
 
   if (S.funnel === 'candidate') {
-    const why = 'Candidate funnel: revenue is earned on client contracts, not attributed to candidate campaigns. Use cost per placement.';
+    const why = 'Self-serve funnel: subscription revenue is not attributed per account in this release. Judge it on self-serve CAC (cost per paid subscription) against the plan target.';
     for (const [id, label, unit, f] of [['cac', 'CAC', 'EUR', 'spend / new customers'], ['roas', 'ROAS', 'ratio', 'attributed revenue / spend'], ['marketing_roi', 'Marketing ROI', 'ratio', '(attributed GM − loaded cost) / loaded cost'], ['contribution_margin', 'Contribution margin', 'EUR', 'attributed GM − loaded cost'], ['ltv', 'LTV', 'EUR', 'avg monthly GM / monthly churn'], ['ltv_cac', 'LTV/CAC', 'ratio', 'LTV / CAC'], ['payback_months', 'Payback period', 'months', 'CAC / avg monthly GM'], ['pipeline_generated', 'Pipeline generated', 'EUR', 'Σ opportunity amount']]) put(nullKpi(id, label, unit, f, 'not_applicable_candidate_funnel', why));
-    put(ratio('cac_fully_loaded', 'Fully loaded cost per placement', 'EUR', 'loaded cost / placements', loaded, customers));
+    put(ratio('cac_fully_loaded', 'Self-serve CAC (fully loaded)', 'EUR', 'loaded cost / paid subscriptions', loaded, customers));
   } else {
     put(ratio('cac_fully_loaded', 'CAC (fully loaded)', 'EUR', 'loaded cost / new customers', loaded, customers, { zeroDenominator: 'No new customer: fully loaded CAC is undefined.' }));
     const rev = sum(S.revenue, (r) => r.revenue_eur), gm = sum(S.revenue, (r) => r.gross_margin_eur);
@@ -529,8 +529,8 @@ function computeKpis(D, filter = {}, opts = {}) {
   const curve = responseCurve(byMonth, opts.curve);
   const mId = S.funnel === 'client' ? 'marginal_cac' : 'marginal_cost_per_placement';
   put(curve.marginalCac !== null
-    ? kpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal cost per placement', 'EUR', '(1 / (a·b·x^(b−1))) / lead→customer rate at current spend x', curve.marginalCac, { elasticity: curve.elasticity, r2: curve.r2, currentMonthlySpend: curve.currentMonthlySpend }, { warning: curve.assumption })
-    : nullKpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal cost per placement', 'EUR', 'marginal CPL / lead→customer rate', curve.reason.code, curve.reason.explanation));
+    ? kpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal self-serve CAC', 'EUR', '(1 / (a·b·x^(b−1))) / lead→customer rate at current spend x', curve.marginalCac, { elasticity: curve.elasticity, r2: curve.r2, currentMonthlySpend: curve.currentMonthlySpend }, { warning: curve.assumption })
+    : nullKpi(mId, S.funnel === 'client' ? 'Marginal CAC' : 'Marginal self-serve CAC', 'EUR', 'marginal CPL / lead→customer rate', curve.reason.code, curve.reason.explanation));
 
   return { filter, funnel: S.funnel, rows: P.length, campaigns: S.campaignIds.length, kpis: out, curve };
 }
@@ -623,7 +623,7 @@ function decideCampaign(D, camp, ctx, cfg = DEFAULTS) {
   const reasons = [];
   let decision;
 
-  if (!isNum(target)) { decision = 'HOLD'; reasons.push({ code: 'no_target_defined', text: `No cost target defined for ${bu.name} (${funnel} funnel): the engine cannot judge efficiency.` }); }
+  if (!isNum(target)) { decision = 'HOLD'; reasons.push({ code: 'no_target_defined', text: `No cost target defined for ${bu.name} (${funnel === 'candidate' ? 'self-serve' : 'sales-led'} funnel): the engine cannot judge efficiency.` }); }
   else if (months < cfg.minMonths || customers < minC) {
     if (months >= cfg.minMonths && spend >= cfg.stopCostMultiple * target && (!isNum(cac) || cac > 2 * target)) {
       decision = 'STOP'; reasons.push({ code: 'expensive_without_evidence', text: `${months} months and €${eurTxt(spend)} spent (≥ ${cfg.stopCostMultiple}× target) with ${customers} result(s): average cost ${isNum(cac) ? '€' + eurTxt(cac) : 'undefined'} vs target €${eurTxt(target)}.` });
@@ -756,11 +756,11 @@ function scenarios(D, decisionList, funnel = 'client', cfg = DEFAULTS) {
 
 // ── Transferability between countries ──
 const LOCAL_NOTES = {
-  DE: ['Temporary agency work is governed by the Arbeitnehmerüberlassungsgesetz (AÜG): have ad copy and offer terms reviewed by local counsel.'],
+  DE: ['Works councils (Betriebsrat) often co-decide on HR software: plan a data-protection (DSGVO) pack and German hosting answer before demos.'],
   BE: ['Bilingual market: plan FR and NL creative and landing pages.'],
-  PL: ['Validate local temporary-work regulations with counsel before launch.'],
-  IT: ['Validate local temporary-work regulations with counsel before launch.'],
-  ES: ['Validate local temporary-work regulations with counsel before launch.'],
+  PL: ['Localise payroll rules (ZUS) and invoicing in PLN before launch.'],
+  IT: ['Localise payroll rules and e-invoicing (SdI) before launch.'],
+  ES: ['Localise payroll rules (Seguridad Social) before launch.'],
 };
 
 /** Market similarity between two countries on the synthetic indices (0–1). */
@@ -807,7 +807,7 @@ function transferability(D, decisionList) {
       if (cap.status === 'no_sales_capacity') blockers.push('No sales capacity in this market: leads would not be worked.');
       if (existing) continue; // already running there: judged on its own data, not transferred
       adaptations.push(...localAdaptations(src, t));
-      adaptations.push(`Rebuild audience ${camp.audience_id ? camp.audience_id.replace(src.id, t.id) : ''} with local keywords/job titles; do not reuse ${src.id} lists.`.replace('  ', ' '));
+      adaptations.push(`Rebuild audience ${camp.audience_id ? camp.audience_id.replace(src.id, t.id) : ''} with local keywords and job titles; do not reuse ${src.id} lists.`.replace('  ', ' '));
       const level = blockers.length ? 'blocked' : score >= 70 ? 'pilot' : score >= 55 ? 'prepare' : 'not_now';
       out.push({ source_campaign_id: s.campaign_id, sourceCountry: s.country, targetCountry: t.id, channel: s.channel, business_unit: s.business_unit, score, parts, level, blockers, adaptations, suggestedPilotBudget: (D.channels.find((c) => c.id === s.channel) || {}).min_test_budget_eur || null, sourceEvidence: { avgCac: s.evidence.avgCost, customers: s.evidence.customers, confidence: s.confidence } });
     }
@@ -1002,7 +1002,8 @@ function audit(D) {
 // ── 3 · European Market Intelligence ──
 function market(D, { audit: A }) {
   const bus = byId(D.businessUnits);
-  const tempTarget = bus.temp ? bus.temp.target_cac_eur : null;
+  const primaryBu = Object.values(bus).find((b) => b.primary) || bus.temp;
+  const tempTarget = primaryBu ? primaryBu.target_cac_eur : null;
   const caps = byId(scale.capacity(D).map((c) => ({ ...c, id: c.country })));
   const countries = D.countries.map((c) => {
     const parts = [
@@ -1036,7 +1037,7 @@ function acquisition(D, { audit: A }) {
 // ── 5 · Conversion & CRM Lifecycle ──
 function conversion(D) {
   const stages = { client: ['leads', 'mqls', 'sqls', 'customers'], candidate: ['leads', 'mqls', 'sqls', 'customers'] };
-  const names = { client: ['Lead', 'MQL', 'SQL', 'Customer'], candidate: ['Applicant', 'Qualified', 'Interviewed', 'Placed'] };
+  const names = { client: ['Lead', 'MQL', 'SQL', 'Customer'], candidate: ['Trial sign-up', 'Activated', 'PQL', 'Paid'] };
   const funnel = (f, filter = {}) => {
     const rows = D.performance.filter((r) => r.funnel === f && Object.entries(filter).every(([k, v]) => r[k] === v));
     const counts = stages[f].map((s) => sum(rows, (r) => r[s]));
@@ -1059,7 +1060,7 @@ function conversion(D) {
   out.retention = { customers: D.customers.length, churned: churned.length, active: D.customers.length - churned.length };
   out.lifecycleGaps = [
     ...D.marketingAssets.filter((a) => a.category === 'crm' && /MQL definition not written|mapping table not provided/i.test(a.notes || '')).map((a) => ({ assetId: a.id, gap: a.notes })),
-    { assetId: null, gap: 'Candidate funnel stages are not stored in the CRM in fixture data (aggregates only): define stage owners before replay mode.' },
+    { assetId: null, gap: 'Self-serve funnel stages (trial, activation, PQL) are not stored in the CRM in fixture data (aggregates only): define stage owners before replay mode.' },
   ];
   try { out.crmHygiene = rubicon.postCallLane(); } catch (e) { out.crmHygiene = { error: String(e.message || e) }; }
   return out;
@@ -1106,7 +1107,7 @@ function commsEvents(D) {
   const done = events.filter((e) => e.status === 'completed');
   const planned = events.filter((e) => e.status === 'planned').sort((a, b) => (a.date < b.date ? -1 : 1));
   const calendar = [
-    ...planned.map((e) => ({ date: e.date, type: 'event', title: e.name, country: e.country, status: 'planned', prep: ['Define target accounts/candidates and goal (leads, meetings)', 'Landing page + UTM in company-owned tools', 'Post-event follow-up sequence within 48 h'] })),
+    ...planned.map((e) => ({ date: e.date, type: 'event', title: e.name, country: e.country, status: 'planned', prep: ['Define target accounts and goal (leads, demos, trials)', 'Landing page + UTM in company-owned tools', 'Post-event follow-up sequence within 48 h'] })),
     { date: '2026-12-09', type: 'communication', title: 'Internal: marketing internalisation update to sales teams', country: 'ALL', status: 'proposal', prep: ['Who to contact for leads/campaigns', 'New lead routing', 'MQL definition'] },
     { date: '2027-01-12', type: 'communication', title: 'Q1 campaign calendar & budget proposal to management', country: 'ALL', status: 'proposal', prep: ['Scale decisions', 'Budget scenarios', 'Experiment backlog'] },
   ].sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -1125,7 +1126,7 @@ function reporting(D, deps) {
     { id: 'H1', text: `Client acquisition: ${k.customers.value} new clients for €${fmt(k.spend.value)} media/campaign spend; media CAC €${fmt(k.cac.value)}, fully loaded €${fmt(k.cac_fully_loaded.value)}.`, evidence: ['audit.company.client.customers', 'audit.company.client.cac', 'audit.company.client.cac_fully_loaded'] },
     { id: 'H2', text: `Marginal CAC (€${fmt(k.marginal_cac.value)}) is ${isNum(k.marginal_cac.value) && isNum(k.cac.value) ? (k.marginal_cac.value / k.cac.value).toFixed(1) : 'n/a'}× the average: the portfolio is past its efficient spend level in several cells.`, evidence: ['audit.company.client.marginal_cac', 'audit.company.client.cac'] },
     { id: 'H3', text: `Reallocation proposal: ${stopped.length} STOP, ${scaled.length} SCALE; €${fmt(alloc.unallocated)} of the current €${fmt(alloc.totals.currentSpend)} monthly client budget cannot be placed efficiently under current constraints.`, evidence: ['budget.decisionCounts', 'budget.allocation.client.unallocated'] },
-    { id: 'H4', text: `Candidate acquisition: ${kc.customers.value} placements at €${fmt(kc.cost_per_placement.value)} per placement.`, evidence: ['audit.company.candidate.customers', 'audit.company.candidate.cost_per_placement'] },
+    { id: 'H4', text: `Self-serve acquisition: ${kc.customers.value} paid subscriptions at €${fmt(kc.cost_per_placement.value)} per paid subscription.`, evidence: ['audit.company.candidate.customers', 'audit.company.candidate.cost_per_placement'] },
     { id: 'H5', text: `Handover: ${H.riskCounts.critical} critical asset risks, ${H.supportDaysLeft} day(s) of paid support left.`, evidence: ['handover.riskCounts', 'handover.supportDaysLeft'] },
   ];
   const r = (horizon, items) => items.map((x, i) => ({ id: `${horizon}-${String(i + 1).padStart(2, '0')}`, horizon, ...x }));
@@ -1134,7 +1135,7 @@ function reporting(D, deps) {
       ...H.checklist.filter((c) => c.risk === 'critical').map((c) => ({ title: `Secure: ${c.asset}`, why: c.actions[0], owner: 'Growth & Acquisition Manager', kpi: 'Critical handover risks = 0', source: `handover.${c.assetId}` })),
       { title: 'Freeze the tracking plan: document GA4 key events, dedupe lead events, UTM convention', why: 'Every KPI depends on it.', owner: 'Growth & Acquisition Manager', kpi: 'Lead reconciliation check passes on live data', source: 'audit.dataQuality' },
       ...stopped.map((d) => ({ title: `Propose STOP: ${d.campaign_id}`, why: d.reasons[0].text, owner: 'Growth & Acquisition Manager → approval: Management', kpi: 'Spend reallocated', source: `budget.decisions.${d.campaign_id}` })),
-      { title: 'Write lifecycle definitions (Lead, MQL, SQL; candidate stages) with Sales', why: C.lifecycleGaps.length ? C.lifecycleGaps[0].gap : 'Shared definitions', owner: 'Growth + Sales leads', kpi: 'Definitions signed off', source: 'conversion.lifecycleGaps' },
+      { title: 'Write lifecycle definitions (Lead, MQL, SQL; trial, activation, PQL) with Sales and Product', why: C.lifecycleGaps.length ? C.lifecycleGaps[0].gap : 'Shared definitions', owner: 'Growth + Sales leads', kpi: 'Definitions signed off', source: 'conversion.lifecycleGaps' },
     ]),
     ...r('D60', [
       ...scaled.map((d) => ({ title: `Propose SCALE (+${Math.round(scale.DEFAULTS.maxIncrease * 100)}% max): ${d.campaign_id}`, why: d.reasons[d.reasons.length - 1].text, owner: 'Growth & Acquisition Manager → approval: Management', kpi: `Marginal cost ≤ €${d.evidence.target}`, source: `budget.decisions.${d.campaign_id}` })),
@@ -1217,7 +1218,7 @@ function outboundLane(input) {
     actions: { planned: o.metrics.plannedActions, promisedFollowUpsPlaced: o.metrics.promisedFollowUpsPlaced, escalated: o.metrics.promisedFollowUpsEscalated, byRep: o.repLoad },
     enrichment: { pendingQuotes: o.quotes.length, pendingQuoteMaxCents: o.metrics.pendingQuoteMaxCents, actualSpendCents: o.metrics.actualSpendCents },
     guarantees: o.guarantees,
-    note: 'Real RUBICON engine run on its own reference demo workspace ("Northbay", fictional, FR facility services) — kept as shipped by RUBICON, distinct from the VELTRION case-study data. Process metrics only; no RUBICON conversion performance has been measured.',
+    note: 'Real RUBICON engine run on its own reference demo workspace ("Northbay", fictional, FR facility services) — kept as shipped by RUBICON, distinct from the QUORVELL case-study data. Process metrics only; no RUBICON conversion performance has been measured.',
   };
 }
 
@@ -3509,7 +3510,7 @@ const IMPL = {
     return {
       findings: [
         { id: 'F1', severity: 'info', statement: `Opportunity win rate ${pct(out.pipeline.winRate)} (${out.pipeline.won} won, ${out.pipeline.lost} lost, ${out.pipeline.open} open).`, evidence: [ev('pipeline.winRate'), ev('pipeline.won'), ev('pipeline.lost'), ev('pipeline.open')] },
-        ...out.leaks.map((l, i) => ({ id: `F${i + 2}`, severity: 'warning', statement: `${l.country} ${l.funnel} funnel: ${l.stage} at ${pct(l.rate)} vs ${pct(l.companyRate)} company-wide.`, evidence: [ev(`leaks[${i}].rate`), ev(`leaks[${i}].companyRate`)] })),
+        ...out.leaks.map((l, i) => ({ id: `F${i + 2}`, severity: 'warning', statement: `${l.country} ${l.funnel === 'candidate' ? 'self-serve' : 'sales-led'} funnel: ${l.stage} at ${pct(l.rate)} vs ${pct(l.companyRate)} company-wide.`, evidence: [ev(`leaks[${i}].rate`), ev(`leaks[${i}].companyRate`)] })),
       ],
       recommendations: out.leaks.map((l, i) => ({ id: `R${i + 1}`, action: `Review ${l.country} ${l.stage} with sales: qualification criteria, response time, offer fit.`, decision: 'OPTIMIZE', rationale: 'Stage conversion below 80% of company rate.', evidence: [ev(`leaks[${i}].gap`), ev(`leaks[${i}].thresholdPctOfCompanyRate`)], requiresApproval: true })),
       hypotheses: out.leaks.map((l, i) => ({ id: `HY${i + 1}`, statement: `Faster first response in ${l.country} raises ${l.stage} conversion toward the company rate.`, metric: 'stage_conversion_rate', threshold: `≥ ${pct(l.companyRate)}`, horizonDays: 60 })),
@@ -3742,18 +3743,18 @@ function unitEconomics(D, filter = {}) {
   for (const k of Object.values(out)) k.scope = 'outbound (fully loaded: sourcing, enrichment, verification, AI drafting, sending, mailboxes)';
 
   const v1 = computeKpis(D, { funnel: 'client' }).kpis;
-  put({ ...v1.cac, id: 'media_cac', label: 'Media CAC', scope: 'client funnel · campaign costs only' });
-  put({ ...v1.cac_fully_loaded, id: 'marketing_cac_fully_loaded', label: 'Marketing CAC (fully loaded)', scope: 'client funnel · all marketing-allocated costs (KPI engine, same calculation)' });
-  put({ ...v1.marginal_cac, id: 'marginal_cac', scope: 'client funnel · response curve' });
+  put({ ...v1.cac, id: 'media_cac', label: 'Media CAC', scope: 'sales-led funnel · campaign costs only' });
+  put({ ...v1.cac_fully_loaded, id: 'marketing_cac_fully_loaded', label: 'Marketing CAC (fully loaded)', scope: 'sales-led funnel · all marketing-allocated costs (KPI engine, same calculation)' });
+  put({ ...v1.marginal_cac, id: 'marginal_cac', scope: 'sales-led funnel · response curve' });
   const salesCost = sum(allocate(D.costLedger || []), (r) => r.sales_eur);
-  put(ratio('full_cac_incl_sales', 'Full CAC incl. sales costs', 'EUR', '(marketing fully loaded cost for client funnel + sales-allocated costs) / new clients', isNum(v1.fully_loaded_cost.value) ? v1.fully_loaded_cost.value + salesCost : null, v1.customers.value, { inputs: { salesCost: round(salesCost, 0) } }));
+  put(ratio('full_cac_incl_sales', 'Full CAC incl. sales costs', 'EUR', '(marketing fully loaded cost for sales-led funnel + sales-allocated costs) / new clients', isNum(v1.fully_loaded_cost.value) ? v1.fully_loaded_cost.value + salesCost : null, v1.customers.value, { inputs: { salesCost: round(salesCost, 0) } }));
   const runs = D.agentRuns || [];
   const agentCost = sum(runs, (r) => r.cost_eur), billed = runs.filter((r) => r.cost_eur > 0).length, validatedOutputs = sum(runs.filter((r) => r.validated), (r) => r.outputs);
   put(ratio('cost_per_agent_mission', 'Cost per agent mission', 'EUR', 'agent execution cost / billed missions', agentCost, billed, { digits: 3 }));
   put(ratio('cost_per_validated_output', 'Cost per validated agent output', 'EUR', 'agent execution cost / validated outputs', agentCost, validatedOutputs, { digits: 3 }));
   // Company-level contribution (client GM − ALL marketing-allocated costs, client + candidate)
   const gm = sum(D.revenue, (r) => r.gross_margin_eur), mkt = sum(allocate(D.costLedger || []), (r) => r.marketing_eur);
-  put(kpi('marketing_contribution', 'Marketing contribution (company, observed)', 'EUR', 'observed client gross margin − all marketing-allocated costs', round(gm - mkt, 0), { gm: round(gm, 0), marketingCosts: round(mkt, 0) }, { warning: 'Gross margin observed inside the 12-month window; candidate-funnel costs included, their value sits in client margin.' }));
+  put(kpi('marketing_contribution', 'Marketing contribution (company, observed)', 'EUR', 'observed client gross margin − all marketing-allocated costs', round(gm - mkt, 0), { gm: round(gm, 0), marketingCosts: round(mkt, 0) }, { warning: 'Gross margin observed inside the 12-month window (sales-led customers). Self-serve funnel costs are included but self-serve subscription revenue is not attributed in this release, so contribution is conservative.' }));
   put(ratio('marketing_roi', 'Marketing ROI (company, observed)', 'ratio', '(GM − marketing costs) / marketing costs', gm - mkt, mkt, { digits: 3 }));
   return out;
 }
@@ -3784,7 +3785,7 @@ module.exports = { run, registry, reconcile, unitEconomics, budgetVariance, allo
  * Outbound & revenue acquisition — 14-stage funnel built on the RUBICON lane.
  *
  * Volumes come from `outboundFunnel` (FR live rows end exactly on the V1
- * FR-OUT-FS-CLI campaign; BE/NL/DE pilots are prepared but NOT sent). Costs come
+ * FR-OUT-MULTI-SL campaign; BE/NL/DE pilots are prepared but NOT sent). Costs come
  * from the ledger. Nothing here sends a message: sequences are simulation & drafts.
  */
 'use strict';
@@ -3887,13 +3888,13 @@ function funnel(D, f = {}) {
     const next = blockers.length ? (st.key === 'sequenced' && pilots.length ? 'Review drafts and approve or reject each pilot in the Approval Center.' : `Resolve: ${blockers[0]}`) : passRate === null ? 'Refresh addressable market with sourced data in replay mode.' : 'No blocker: keep monitoring weekly.';
     return { ...st, passRateKind: st.key === 'contacts_identified' ? 'contacts_per_account' : i === 1 ? 'monthly_market_coverage' : 'conversion', volume: v, perMonth: round(perMonth, 1), passRate, cost: cost ? round(cost, 2) : 0, costPerUnit: cost && v ? round(cost / v, 2) : null, cumulativeCost: round(cumulative, 2), processingDays: st.days, processingNote: st.days === null ? 'stock, not a flow' : 'planning assumption (not measured)', quality, sources: st.key === 'sourced' ? uniq(rows.map((r) => (providers[r.provider] || {}).name || r.provider)) : st.rubicon ? [`RUBICON · ${st.rubicon}`] : ['CRM'], capacity, utilization, blockers, nextAction: next };
   });
-  return { filter: f, months, rows: rows.length, countries, stages, costNote: costs.note, totalCost: round(cumulative, 2), simulationOnly: true, note: 'FR rows reconcile with campaign FR-OUT-FS-CLI. BE/NL/DE are prepared pilots: no message was or will be sent by this demo.' };
+  return { filter: f, months, rows: rows.length, countries, stages, costNote: costs.note, totalCost: round(cumulative, 2), simulationOnly: true, note: 'FR rows reconcile with campaign FR-OUT-MULTI-SL. BE/NL/DE are prepared pilots: no message was or will be sent by this demo.' };
 }
 
 const TEMPLATES = {
-  facility_manager: { subject: 'Night cleaning gaps across {{site_count}} sites', body: 'Hello {{first_name}},\n\nMulti-site teams like {{company}} often see cleaning quality vary between sites, especially on night shifts. We run professional facility care with one quality standard across every site.\n\nWould a 20-minute call to compare your current set-up make sense?\n\n{{sender_name}}' },
-  operations_director: { subject: 'One standard for facility services across your sites', body: 'Hello {{first_name}},\n\nHarmonising facility services across {{site_count}} sites usually means several contracts and uneven SLAs. We help operations teams move to one provider and one reporting format.\n\nWorth a short exchange?\n\n{{sender_name}}' },
-  site_manager: { subject: 'Cover for peak periods at {{company}}', body: 'Hello {{first_name}},\n\nWhen volumes peak, cleaning and support staff are the first gaps. We provide trained teams within 48 hours.\n\nShall I send two time slots?\n\n{{sender_name}}' },
+  hr_director: { subject: 'Hours lost on HR admin across {{site_count}} sites', body: 'Hello {{first_name}},\n\nHR teams in companies like {{company}} often juggle absences, documents and onboarding across {{site_count}} sites in spreadsheets. Our HR software puts it in one place, with one approval flow for every site.\n\nWould a 20-minute demo on your own use case make sense?\n\n{{sender_name}}' },
+  cfo: { subject: 'One payroll for all your entities', body: 'Hello {{first_name}},\n\nRunning payroll for {{site_count}} entities usually means several tools and manual reconciliations. We help finance teams move to one payroll and one reporting format.\n\nWorth a short exchange?\n\n{{sender_name}}' },
+  office_manager: { subject: 'Onboarding new hires at {{company}}', body: 'Hello {{first_name}},\n\nWhen hiring picks up, onboarding paperwork is the first bottleneck. Our onboarding checklists are ready in a day.\n\nShall I send two time slots?\n\n{{sender_name}}' },
 };
 
 function sequences(D, f = {}) {
@@ -3905,7 +3906,7 @@ function sequences(D, f = {}) {
     const variants = seq.variants.map((v) => { const r = st.filter((x) => x.variant === v.id); return { ...v, delivered: tot('delivered', r), positive: tot('replies_positive', r), meetings: tot('meetings', r), positiveRate: tot('delivered', r) ? round(tot('replies_positive', r) / tot('delivered', r), 4) : null }; });
     const ab = variants.length === 2 ? twoProportionTest(variants[0].positive, variants[0].delivered, variants[1].positive, variants[1].delivered) : { ok: false, code: 'single_variant', explanation: 'Only one variant: no A/B test.' };
     const sent = tot('sent'), delivered = tot('delivered');
-    const t = TEMPLATES[seq.persona] || TEMPLATES.facility_manager;
+    const t = TEMPLATES[seq.persona] || TEMPLATES.hr_director;
     return { ...seq, metrics: { sent, delivered, bounced: tot('bounced'), deliverability: sent ? round(delivered / sent, 4) : null, bounceRate: sent ? round(tot('bounced') / sent, 4) : null, replies: tot('replies'), positive: tot('replies_positive'), unsubscribes: tot('replies_unsubscribe'), unsubscribeRate: delivered ? round(tot('replies_unsubscribe') / delivered, 4) : null, meetings: tot('meetings'), opportunities: tot('opportunities'), replyRate: delivered ? round(tot('replies') / delivered, 4) : null, positiveRate: delivered ? round(tot('replies_positive') / delivered, 4) : null },
       steps, variants, abTest: ab.ok ? { ...ab, verdict: ab.pValue < 0.05 ? (ab.absoluteLift > 0 ? 'B wins' : 'A wins') : 'no significant difference yet' } : { verdict: 'not testable', explanation: ab.explanation },
       draft: { subject: t.subject, body: t.body, language: seq.language, placeholders: ['first_name', 'company', 'site_count', 'sender_name'], status: seq.status === 'live' ? 'template in use (simulation)' : 'draft — native-language rewrite required before approval', sendEnabled: false } };
@@ -3920,7 +3921,7 @@ function replyClasses(D, f = {}) {
 }
 
 function revenueLearning(D) {
-  const ids = new Set(['FR-OUT-FS-CLI']);
+  const ids = new Set(['FR-OUT-MULTI-SL']);
   const cust = D.customers.filter((c) => ids.has(c.source_campaign_id));
   const rev = D.revenue.filter((r) => cust.some((c) => c.id === r.customer_id));
   const opps = D.opportunities.filter((o) => ids.has(o.campaign_id));
@@ -4034,7 +4035,7 @@ function profiles(D, cfg = DEFAULTS) {
 
   // Organic & content — partition of the FR content hub (same data as the V1 SEO campaign)
   const assets = Object.fromEntries((D.contentAssets || []).map((a) => [a.id, a]));
-  const seoCamp = D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-CLI');
+  const seoCamp = D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-SL');
   const s2c = sum(seoCamp, (r) => r.sqls) ? sum(seoCamp, (r) => r.customers) / sum(seoCamp, (r) => r.sqls) : 0;
   for (const [family, types] of [['organic', ['article', 'guide', 'landing_page']], ['content', ['lead_magnet', 'webinar_replay']]]) {
     const cp = (D.contentPerformance || []).filter((x) => assets[x.asset_id] && types.includes(assets[x.asset_id].type));
@@ -4190,11 +4191,12 @@ function costs(D, pb) {
 
 function evaluateCriteria(D, pb, res) {
   const bus = byId(D.businessUnits);
-  const target = bus.temp ? bus.temp.target_cac_eur : null;
+  const primaryBu = Object.values(bus).find((b) => b.primary) || bus.temp;
+  const target = primaryBu ? primaryBu.target_cac_eur : null;
   return (pb.success_criteria || []).map((c) => {
     const m = res.metrics[c.metric];
     let threshold = null;
-    if (/business-unit target/.test(c.threshold)) threshold = c.metric === 'cost_per_placement' ? (bus.temp || {}).target_cost_per_placement_eur : target;
+    if (/business-unit target/.test(c.threshold)) threshold = c.metric === 'cost_per_placement' ? (primaryBu || {}).target_cost_per_placement_eur : target;
     else if (/1\.25× target/.test(c.threshold)) threshold = target * 1.25;
     else if (/€/.test(c.threshold)) threshold = Number(c.threshold.replace(/[^0-9.]/g, ''));
     if (!m || !isNum(m.value) || !isNum(threshold)) return { ...c, status: 'not_measurable', value: m ? m.value : null, thresholdValue: threshold, reason: !m ? 'Metric not produced by linked data.' : 'Threshold or value missing.' };
@@ -4354,7 +4356,7 @@ function objectivesVsResults(D, V1) {
     const c = V1.audit.byCountry.find((x) => x.country === o.country) || { client: {}, candidate: {} };
     const val = (k, f = 'client') => (c[f][k] ? c[f][k].value : null);
     const row = (metric, actual, target, better) => ({ metric, actual, target, attainment: isNum(actual) && target ? round(actual / target, 3) : null, status: !isNum(actual) ? 'no_data' : better === 'low' ? (actual <= target ? 'on_track' : 'behind') : actual >= target ? 'on_track' : actual >= 0.85 * target ? 'at_risk' : 'behind' });
-    return { country: o.country, source: o.source, rows: [row('new_clients', val('customers'), o.new_clients_target, 'high'), row('pipeline_eur', val('pipeline_generated'), o.pipeline_target_eur, 'high'), row('placements', val('customers', 'candidate'), o.placements_target, 'high'), row('media_cac_eur', val('cac'), o.cac_cap_eur, 'low')] };
+    return { country: o.country, source: o.source, rows: [row('new_clients', val('customers'), o.new_clients_target, 'high'), row('pipeline_eur', val('pipeline_generated'), o.pipeline_target_eur, 'high'), row('paid_subscriptions', val('customers', 'candidate'), o.placements_target, 'high'), row('media_cac_eur', val('cac'), o.cac_cap_eur, 'low')] };
   });
 }
 
@@ -4406,12 +4408,15 @@ function commandCenter(D, V1, V2) {
   const gm = sum(D.revenue, (r) => r.gross_margin_eur), rev = sum(D.revenue, (r) => r.revenue_eur);
   const alloc = V1.budget.allocation.client;
   const lastGm = (() => { const ms = uniq(D.revenue.map((r) => r.month)).sort(); return sum(D.revenue.filter((r) => r.month === ms[ms.length - 1]), (r) => r.gross_margin_eur); })();
+  const lastRev = (() => { const ms = uniq(D.revenue.map((r) => r.month)).sort(); return sum(D.revenue.filter((r) => r.month === ms[ms.length - 1]), (r) => r.revenue_eur); })();
   const churn = D.customers.filter((c) => c.churned_month).length / Math.max(1, D.revenue.length);
   const forecast = [1, 2, 3].map((h) => ({ horizon: `M+${h}`, newClients: round(alloc.totals.proposedResults, 1), gmRunRate: round(lastGm * Math.pow(1 - churn, h), 0), basis: 'base allocation projection + existing-client margin decayed by observed churn (model, not a commitment)' }));
   const kpis = [
     { id: 'new_clients', label: 'New B2B clients', value: k.customers.value, unit: 'count', drill: { view: 'run-paid' } },
     { id: 'pipeline', label: 'Pipeline generated', value: k.pipeline_generated.value, unit: 'EUR', drill: { view: 'run-crm' } },
     { id: 'revenue', label: 'Client revenue (observed)', value: round(rev, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
+    { id: 'arr', label: 'ARR run-rate (sales-led, observed)', value: round(lastRev * 12, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
+    { id: 'logo_churn', label: 'Monthly logo churn (observed)', value: round(churn, 4), unit: 'ratio', drill: { view: 'run-crm' } },
     { id: 'gross_margin', label: 'Gross margin (observed)', value: round(gm, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
     { id: 'marketing_investment', label: 'Marketing investment (fully loaded)', value: V2.finops.registry.marketing, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'contribution', label: 'Marketing contribution', value: ue.marketing_contribution.value, unit: 'EUR', drill: { view: 'run-finops' } },
@@ -4420,7 +4425,7 @@ function commandCenter(D, V1, V2) {
     { id: 'loaded_cac', label: 'Marketing CAC (fully loaded)', value: ue.marketing_cac_fully_loaded.value, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'full_cac', label: 'Full CAC incl. sales', value: ue.full_cac_incl_sales.value, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'marginal_cac', label: 'Marginal CAC', value: ue.marginal_cac.value, unit: 'EUR', drill: { view: 'scale-marginal' } },
-    { id: 'placements', label: 'Placements (candidate funnel)', value: kc.customers.value, unit: 'count', drill: { view: 'run-paid' } },
+    { id: 'placements', label: 'Paid subscriptions (self-serve)', value: kc.customers.value, unit: 'count', drill: { view: 'run-paid' } },
     { id: 'budget_variance', label: 'Budget variance', value: V2.finops.budgetVariance.total.variance, unit: 'EUR', drill: { view: 'run-finops' } },
   ];
   return { kpis, objectives: objectivesVsResults(D, V1), countries: countryPerformance(D, V1, V2), forecast, allocation: { client: { budget: alloc.budget, proposed: alloc.totals.proposedSpend, unallocated: alloc.unallocated }, channels: V2.channels.allocation }, risks: risks(D, V1, V2), opportunities: [
@@ -4483,8 +4488,8 @@ function content(D, V1) {
   });
   const months = uniq((D.contentPerformance || []).map((x) => x.month)).sort();
   const monthly = months.map((m) => { const rs = D.contentPerformance.filter((x) => x.month === m); return { month: m, sessions: sum(rs, (x) => x.sessions), leads: sum(rs, (x) => x.leads), qualified: sum(rs, (x) => x.qualified_leads), cost: sum(rs, (x) => x.production_and_update_cost_eur) }; });
-  const seoAttr = V1.audit.attribution.byCampaign.find((c) => c.campaign_id === 'FR-SEO-ALL-CLI');
-  return { assets, monthly, keywords: D.keywordOpportunities || [], pipelineAttribution: seoAttr || null, reconciliation: { contentLeads: sum(D.contentPerformance || [], (x) => x.leads), seoCampaignLeads: sum(D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-CLI'), (r) => r.leads) }, note: 'Content leads reconcile with the V1 SEO campaign. Keyword volume/difficulty are synthetic indices.' };
+  const seoAttr = V1.audit.attribution.byCampaign.find((c) => c.campaign_id === 'FR-SEO-ALL-SL');
+  return { assets, monthly, keywords: D.keywordOpportunities || [], pipelineAttribution: seoAttr || null, reconciliation: { contentLeads: sum(D.contentPerformance || [], (x) => x.leads), seoCampaignLeads: sum(D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-SL'), (r) => r.leads) }, note: 'Content leads reconcile with the V1 SEO campaign. Keyword volume/difficulty are synthetic indices.' };
 }
 
 function stack(D) {

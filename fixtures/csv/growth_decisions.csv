@@ -1,6 +1,6 @@
 id,date,decided_by,scope,decision,change,rationale,evidence,outcome_reviewed
-GD-H01,2026-02-03,freelancer,FR-LI-TEMP-CLI,SCALE,Monthly budget ramp started,,,false
-GD-H02,2026-03-30,freelancer,FR-META-TEMP-CLI,HOLD,Budget kept flat,CPL acceptable,"CPL only, no downstream conversion check",false
-GD-H03,2026-05-20,management,DE,TEST,Germany launch approved from June,"Large market, one rep hired",Board memo (not in handover pack),false
-GD-H04,2026-08-25,management,ES,TEST,"Spain test approved from September, half a rep shared",Low CPC market,,false
+GD-H01,2026-02-03,freelancer,FR-LI-CORE-SL,SCALE,Monthly budget ramp started,,,false
+GD-H02,2026-03-30,freelancer,FR-META-CORE-SL,HOLD,Budget kept flat,CPL acceptable,"CPL only, no downstream conversion check",false
+GD-H03,2026-05-20,management,DE,TEST,Germany launch approved from June,"Large SME market, one account executive hired",Board memo (not in handover pack),false
+GD-H04,2026-08-25,management,ES,TEST,"Spain test approved from September, half an AE shared",Low CPC market,,false
 GD-H05,2026-10-28,management,marketing_function,OPTIMIZE,Freelance contract ends 2026-11-30; marketing internalised,Ownership and control of data and spend,Contract notice,false

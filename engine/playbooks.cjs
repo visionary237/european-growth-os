@@ -57,11 +57,12 @@ function costs(D, pb) {
 
 function evaluateCriteria(D, pb, res) {
   const bus = byId(D.businessUnits);
-  const target = bus.temp ? bus.temp.target_cac_eur : null;
+  const primaryBu = Object.values(bus).find((b) => b.primary) || bus.temp;
+  const target = primaryBu ? primaryBu.target_cac_eur : null;
   return (pb.success_criteria || []).map((c) => {
     const m = res.metrics[c.metric];
     let threshold = null;
-    if (/business-unit target/.test(c.threshold)) threshold = c.metric === 'cost_per_placement' ? (bus.temp || {}).target_cost_per_placement_eur : target;
+    if (/business-unit target/.test(c.threshold)) threshold = c.metric === 'cost_per_placement' ? (primaryBu || {}).target_cost_per_placement_eur : target;
     else if (/1\.25× target/.test(c.threshold)) threshold = target * 1.25;
     else if (/€/.test(c.threshold)) threshold = Number(c.threshold.replace(/[^0-9.]/g, ''));
     if (!m || !isNum(m.value) || !isNum(threshold)) return { ...c, status: 'not_measurable', value: m ? m.value : null, thresholdValue: threshold, reason: !m ? 'Metric not produced by linked data.' : 'Threshold or value missing.' };

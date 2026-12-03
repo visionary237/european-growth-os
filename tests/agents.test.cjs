@@ -36,7 +36,7 @@ test('evidence paths resolve, including key filters', () => {
   assert.equal(getPath({ a: [{ id: 'x', v: 1 }, { id: 'y', v: 2 }] }, 'a[id=y].v'), 2);
   assert.equal(getPath({ a: [5, 6] }, 'a[1]'), 6);
   assert.equal(getPath({ a: {} }, 'a.b.c'), undefined);
-  assert.deepEqual(numbersIn('FR-GS-TEMP-CLI costs €2,622 vs 3000 (1.5×) EXP-01'), [2622, 3000, 1.5]);
+  assert.deepEqual(numbersIn('FR-GS-CORE-SL costs €2,622 vs 3000 (1.5×) EXP-01'), [2622, 3000, 1.5]);
 });
 
 test('validator rejects invented numbers, unresolvable evidence, tampered values and auto-apply', () => {

@@ -24,8 +24,8 @@ function content(D, V1) {
   });
   const months = uniq((D.contentPerformance || []).map((x) => x.month)).sort();
   const monthly = months.map((m) => { const rs = D.contentPerformance.filter((x) => x.month === m); return { month: m, sessions: sum(rs, (x) => x.sessions), leads: sum(rs, (x) => x.leads), qualified: sum(rs, (x) => x.qualified_leads), cost: sum(rs, (x) => x.production_and_update_cost_eur) }; });
-  const seoAttr = V1.audit.attribution.byCampaign.find((c) => c.campaign_id === 'FR-SEO-ALL-CLI');
-  return { assets, monthly, keywords: D.keywordOpportunities || [], pipelineAttribution: seoAttr || null, reconciliation: { contentLeads: sum(D.contentPerformance || [], (x) => x.leads), seoCampaignLeads: sum(D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-CLI'), (r) => r.leads) }, note: 'Content leads reconcile with the V1 SEO campaign. Keyword volume/difficulty are synthetic indices.' };
+  const seoAttr = V1.audit.attribution.byCampaign.find((c) => c.campaign_id === 'FR-SEO-ALL-SL');
+  return { assets, monthly, keywords: D.keywordOpportunities || [], pipelineAttribution: seoAttr || null, reconciliation: { contentLeads: sum(D.contentPerformance || [], (x) => x.leads), seoCampaignLeads: sum(D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-SL'), (r) => r.leads) }, note: 'Content leads reconcile with the V1 SEO campaign. Keyword volume/difficulty are synthetic indices.' };
 }
 
 function stack(D) {

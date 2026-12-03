@@ -1,23 +1,23 @@
 id,name,country,business_unit,channel,funnel,audience_id,start_month,status,objective,managed_by
-FR-GS-TEMP-CLI,Google Search · Temp staffing · FR clients,FR,temp,google_search,client,AUD-FR-OPS,2025-12,active,client_acquisition,freelancer
-FR-LI-TEMP-CLI,LinkedIn Ads · HR & Ops directors · FR,FR,temp,linkedin_ads,client,AUD-FR-HRD,2025-12,active,client_acquisition,freelancer
-FR-LI-PERM-CLI,LinkedIn Ads · Hiring managers · FR perm,FR,perm,linkedin_ads,client,AUD-FR-HM,2025-12,active,client_acquisition,freelancer
-FR-META-TEMP-CLI,Meta Ads · SME owners · FR,FR,temp,meta_ads,client,AUD-FR-SME,2025-12,active,client_acquisition,freelancer
-FR-GS-FS-CLI,Google Search · Facility services · FR,FR,fs,google_search,client,AUD-FR-FM,2025-12,active,client_acquisition,freelancer
-FR-SEO-ALL-CLI,SEO content hub · FR clients,FR,temp,seo,client,,2025-12,active,client_acquisition,freelancer
-FR-OUT-FS-CLI,Outbound · Facility services · FR (RUBICON lane),FR,fs,outbound,client,AUD-FR-FM,2026-03,active,client_acquisition,company
-FR-JB-TEMP-CAN,Job boards · Warehouse operators · FR,FR,temp,job_boards,candidate,AUD-FR-WH,2025-12,active,candidate_acquisition,freelancer
-FR-META-TEMP-CAN,Meta Ads · Logistics candidates · FR,FR,temp,meta_ads,candidate,AUD-FR-LOG,2025-12,active,candidate_acquisition,freelancer
-FR-GS-PERM-CAN,Google Search · Engineers · FR perm candidates,FR,perm,google_search,candidate,AUD-FR-ENG,2025-12,active,candidate_acquisition,freelancer
-BE-GS-TEMP-CLI,Google Search · Temp staffing · BE clients,BE,temp,google_search,client,AUD-BE-OPS,2025-12,active,client_acquisition,freelancer
-BE-LI-TEMP-CLI,LinkedIn Ads · HR directors · BE,BE,temp,linkedin_ads,client,AUD-BE-HRD,2025-12,active,client_acquisition,freelancer
-BE-META-TEMP-CAN,Meta Ads · Logistics candidates · BE,BE,temp,meta_ads,candidate,AUD-BE-LOG,2025-12,active,candidate_acquisition,freelancer
-BE-JB-TEMP-CAN,Job boards · Warehouse operators · BE,BE,temp,job_boards,candidate,AUD-BE-WH,2025-12,active,candidate_acquisition,freelancer
-NL-GS-TEMP-CLI,Google Search · Temp staffing · NL clients,NL,temp,google_search,client,AUD-NL-OPS,2025-12,active,client_acquisition,freelancer
-NL-LI-PERM-CLI,LinkedIn Ads · Hiring managers · NL perm,NL,perm,linkedin_ads,client,AUD-NL-HM,2025-12,active,client_acquisition,freelancer
-NL-JB-TEMP-CAN,Job boards · Warehouse operators · NL,NL,temp,job_boards,candidate,AUD-NL-WH,2025-12,active,candidate_acquisition,freelancer
-DE-GS-TEMP-CLI,Google Search · Temp staffing · DE clients,DE,temp,google_search,client,AUD-DE-OPS,2026-06,active,client_acquisition,freelancer
-DE-LI-TEMP-CLI,LinkedIn Ads · HR directors · DE,DE,temp,linkedin_ads,client,AUD-DE-HRD,2026-06,active,client_acquisition,freelancer
-DE-JB-TEMP-CAN,Job boards · Warehouse operators · DE,DE,temp,job_boards,candidate,AUD-DE-WH,2026-06,active,candidate_acquisition,freelancer
-ES-GS-TEMP-CLI,Google Search · Temp staffing · ES clients (test),ES,temp,google_search,client,AUD-ES-OPS,2026-09,active,client_acquisition,freelancer
-ES-META-TEMP-CAN,Meta Ads · Logistics candidates · ES (test),ES,temp,meta_ads,candidate,AUD-ES-LOG,2026-09,active,candidate_acquisition,freelancer
+FR-GS-CORE-SL,Google Search · HR software · FR demo requests,FR,core,google_search,client,AUD-FR-HRSW,2025-12,active,client_acquisition,freelancer
+FR-LI-CORE-SL,LinkedIn Ads · HR directors · FR,FR,core,linkedin_ads,client,AUD-FR-HRD,2025-12,active,client_acquisition,freelancer
+FR-LI-PAY-SL,LinkedIn Ads · Finance & payroll managers · FR,FR,pay,linkedin_ads,client,AUD-FR-FIN,2025-12,active,client_acquisition,freelancer
+FR-META-CORE-SL,Meta Ads · SME owners · FR demo requests,FR,core,meta_ads,client,AUD-FR-SME,2025-12,active,client_acquisition,freelancer
+FR-GS-MULTI-SL,Google Search · Multi-entity HR · FR,FR,multi,google_search,client,AUD-FR-MULTI,2025-12,active,client_acquisition,freelancer
+FR-SEO-ALL-SL,SEO content hub · FR sales-led,FR,core,seo,client,,2025-12,active,client_acquisition,freelancer
+FR-OUT-MULTI-SL,Outbound · Multi-site SMEs · FR (RUBICON lane),FR,multi,outbound,client,AUD-FR-MULTI,2026-03,active,client_acquisition,company
+FR-RV-CORE-SS,Review sites · HR software category · FR trials,FR,core,review_sites,candidate,AUD-FR-REV,2025-12,active,candidate_acquisition,freelancer
+FR-META-CORE-SS,Meta Ads · Small-business founders · FR trials,FR,core,meta_ads,candidate,AUD-FR-SMB,2025-12,active,candidate_acquisition,freelancer
+FR-GS-PAY-SS,Google Search · Payroll software · FR trials,FR,pay,google_search,candidate,AUD-FR-PAY,2025-12,active,candidate_acquisition,freelancer
+BE-GS-CORE-SL,Google Search · HR software · BE demo requests,BE,core,google_search,client,AUD-BE-HRSW,2025-12,active,client_acquisition,freelancer
+BE-LI-CORE-SL,LinkedIn Ads · HR directors · BE,BE,core,linkedin_ads,client,AUD-BE-HRD,2025-12,active,client_acquisition,freelancer
+BE-META-CORE-SS,Meta Ads · Small-business founders · BE trials,BE,core,meta_ads,candidate,AUD-BE-SMB,2025-12,active,candidate_acquisition,freelancer
+BE-RV-CORE-SS,Review sites · HR software category · BE trials,BE,core,review_sites,candidate,AUD-BE-REV,2025-12,active,candidate_acquisition,freelancer
+NL-GS-CORE-SL,Google Search · HR software · NL demo requests,NL,core,google_search,client,AUD-NL-HRSW,2025-12,active,client_acquisition,freelancer
+NL-LI-PAY-SL,LinkedIn Ads · Finance & payroll managers · NL,NL,pay,linkedin_ads,client,AUD-NL-FIN,2025-12,active,client_acquisition,freelancer
+NL-RV-CORE-SS,Review sites · HR software category · NL trials,NL,core,review_sites,candidate,AUD-NL-REV,2025-12,active,candidate_acquisition,freelancer
+DE-GS-CORE-SL,Google Search · HR software · DE demo requests,DE,core,google_search,client,AUD-DE-HRSW,2026-06,active,client_acquisition,freelancer
+DE-LI-CORE-SL,LinkedIn Ads · HR directors · DE,DE,core,linkedin_ads,client,AUD-DE-HRD,2026-06,active,client_acquisition,freelancer
+DE-RV-CORE-SS,Review sites · HR software category · DE trials,DE,core,review_sites,candidate,AUD-DE-REV,2026-06,active,candidate_acquisition,freelancer
+ES-GS-CORE-SL,Google Search · HR software · ES demo requests (test),ES,core,google_search,client,AUD-ES-HRSW,2026-09,active,client_acquisition,freelancer
+ES-META-CORE-SS,Meta Ads · Small-business founders · ES trials (test),ES,core,meta_ads,candidate,AUD-ES-SMB,2026-09,active,candidate_acquisition,freelancer

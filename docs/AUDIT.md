@@ -23,7 +23,7 @@ Audit performed on 2026-12-02 before any code was written.
 
 ## Shared fictional company
 
-V1 reused RUBICON's fictional *Northbay* name. Since V2, the case-study company is the fictional *VELTRION Workforce Europe*, with three business units: Temporary Staffing, Permanent Placement, and Facility & Business Services. RUBICON still runs on its own reference demo workspace (Northbay), which is labelled as such in the UI.
+V1 reused RUBICON's fictional *Northbay* name. V2 used a fictional staffing group (*VELTRION Workforce Europe*). Since V2.1, the case-study company is the fictional B2B SaaS *QUORVELL People Cloud* (HR & payroll software for SMEs), with three business units: HR Core suite, Payroll module and Multi-entity plan, and two motions: sales-led and self-serve. RUBICON still runs on its own reference demo workspace (Northbay), which is labelled as such in the UI.
 
 ## Constraints carried into the sprint
 

@@ -11,7 +11,7 @@
 - [ ] `npm run build` has been run (site/ and dist/ are up to date).
 - [ ] No secret: `git grep -nE "(api[_-]?key|secret|token|password)\s*[:=]\s*['\"][A-Za-z0-9]{12,}"` returns nothing.
 - [ ] No personal data: every company, account and person in `fixtures/` is synthetic.
-- [ ] Trademark check of the fictional name *VELTRION Workforce Europe* (e.g. EUIPO eSearch), and rename in `scripts/generate-fixtures.cjs` if needed.
+- [ ] Trademark check of the fictional name *QUORVELL People Cloud* (e.g. EUIPO eSearch), and rename in `scripts/generate-fixtures.cjs` if needed.
 - [ ] Redistribution: `vendor/rubicon` is MIT (LICENSE kept). There are no other third-party components and no npm dependency.
 
 ## Commands

@@ -48,7 +48,8 @@ function audit(D) {
 // ── 3 · European Market Intelligence ──
 function market(D, { audit: A }) {
   const bus = byId(D.businessUnits);
-  const tempTarget = bus.temp ? bus.temp.target_cac_eur : null;
+  const primaryBu = Object.values(bus).find((b) => b.primary) || bus.temp;
+  const tempTarget = primaryBu ? primaryBu.target_cac_eur : null;
   const caps = byId(scale.capacity(D).map((c) => ({ ...c, id: c.country })));
   const countries = D.countries.map((c) => {
     const parts = [
@@ -82,7 +83,7 @@ function acquisition(D, { audit: A }) {
 // ── 5 · Conversion & CRM Lifecycle ──
 function conversion(D) {
   const stages = { client: ['leads', 'mqls', 'sqls', 'customers'], candidate: ['leads', 'mqls', 'sqls', 'customers'] };
-  const names = { client: ['Lead', 'MQL', 'SQL', 'Customer'], candidate: ['Applicant', 'Qualified', 'Interviewed', 'Placed'] };
+  const names = { client: ['Lead', 'MQL', 'SQL', 'Customer'], candidate: ['Trial sign-up', 'Activated', 'PQL', 'Paid'] };
   const funnel = (f, filter = {}) => {
     const rows = D.performance.filter((r) => r.funnel === f && Object.entries(filter).every(([k, v]) => r[k] === v));
     const counts = stages[f].map((s) => sum(rows, (r) => r[s]));
@@ -105,7 +106,7 @@ function conversion(D) {
   out.retention = { customers: D.customers.length, churned: churned.length, active: D.customers.length - churned.length };
   out.lifecycleGaps = [
     ...D.marketingAssets.filter((a) => a.category === 'crm' && /MQL definition not written|mapping table not provided/i.test(a.notes || '')).map((a) => ({ assetId: a.id, gap: a.notes })),
-    { assetId: null, gap: 'Candidate funnel stages are not stored in the CRM in fixture data (aggregates only): define stage owners before replay mode.' },
+    { assetId: null, gap: 'Self-serve funnel stages (trial, activation, PQL) are not stored in the CRM in fixture data (aggregates only): define stage owners before replay mode.' },
   ];
   try { out.crmHygiene = rubicon.postCallLane(); } catch (e) { out.crmHygiene = { error: String(e.message || e) }; }
   return out;
@@ -152,7 +153,7 @@ function commsEvents(D) {
   const done = events.filter((e) => e.status === 'completed');
   const planned = events.filter((e) => e.status === 'planned').sort((a, b) => (a.date < b.date ? -1 : 1));
   const calendar = [
-    ...planned.map((e) => ({ date: e.date, type: 'event', title: e.name, country: e.country, status: 'planned', prep: ['Define target accounts/candidates and goal (leads, meetings)', 'Landing page + UTM in company-owned tools', 'Post-event follow-up sequence within 48 h'] })),
+    ...planned.map((e) => ({ date: e.date, type: 'event', title: e.name, country: e.country, status: 'planned', prep: ['Define target accounts and goal (leads, demos, trials)', 'Landing page + UTM in company-owned tools', 'Post-event follow-up sequence within 48 h'] })),
     { date: '2026-12-09', type: 'communication', title: 'Internal: marketing internalisation update to sales teams', country: 'ALL', status: 'proposal', prep: ['Who to contact for leads/campaigns', 'New lead routing', 'MQL definition'] },
     { date: '2027-01-12', type: 'communication', title: 'Q1 campaign calendar & budget proposal to management', country: 'ALL', status: 'proposal', prep: ['Scale decisions', 'Budget scenarios', 'Experiment backlog'] },
   ].sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -171,7 +172,7 @@ function reporting(D, deps) {
     { id: 'H1', text: `Client acquisition: ${k.customers.value} new clients for €${fmt(k.spend.value)} media/campaign spend; media CAC €${fmt(k.cac.value)}, fully loaded €${fmt(k.cac_fully_loaded.value)}.`, evidence: ['audit.company.client.customers', 'audit.company.client.cac', 'audit.company.client.cac_fully_loaded'] },
     { id: 'H2', text: `Marginal CAC (€${fmt(k.marginal_cac.value)}) is ${isNum(k.marginal_cac.value) && isNum(k.cac.value) ? (k.marginal_cac.value / k.cac.value).toFixed(1) : 'n/a'}× the average: the portfolio is past its efficient spend level in several cells.`, evidence: ['audit.company.client.marginal_cac', 'audit.company.client.cac'] },
     { id: 'H3', text: `Reallocation proposal: ${stopped.length} STOP, ${scaled.length} SCALE; €${fmt(alloc.unallocated)} of the current €${fmt(alloc.totals.currentSpend)} monthly client budget cannot be placed efficiently under current constraints.`, evidence: ['budget.decisionCounts', 'budget.allocation.client.unallocated'] },
-    { id: 'H4', text: `Candidate acquisition: ${kc.customers.value} placements at €${fmt(kc.cost_per_placement.value)} per placement.`, evidence: ['audit.company.candidate.customers', 'audit.company.candidate.cost_per_placement'] },
+    { id: 'H4', text: `Self-serve acquisition: ${kc.customers.value} paid subscriptions at €${fmt(kc.cost_per_placement.value)} per paid subscription.`, evidence: ['audit.company.candidate.customers', 'audit.company.candidate.cost_per_placement'] },
     { id: 'H5', text: `Handover: ${H.riskCounts.critical} critical asset risks, ${H.supportDaysLeft} day(s) of paid support left.`, evidence: ['handover.riskCounts', 'handover.supportDaysLeft'] },
   ];
   const r = (horizon, items) => items.map((x, i) => ({ id: `${horizon}-${String(i + 1).padStart(2, '0')}`, horizon, ...x }));
@@ -180,7 +181,7 @@ function reporting(D, deps) {
       ...H.checklist.filter((c) => c.risk === 'critical').map((c) => ({ title: `Secure: ${c.asset}`, why: c.actions[0], owner: 'Growth & Acquisition Manager', kpi: 'Critical handover risks = 0', source: `handover.${c.assetId}` })),
       { title: 'Freeze the tracking plan: document GA4 key events, dedupe lead events, UTM convention', why: 'Every KPI depends on it.', owner: 'Growth & Acquisition Manager', kpi: 'Lead reconciliation check passes on live data', source: 'audit.dataQuality' },
       ...stopped.map((d) => ({ title: `Propose STOP: ${d.campaign_id}`, why: d.reasons[0].text, owner: 'Growth & Acquisition Manager → approval: Management', kpi: 'Spend reallocated', source: `budget.decisions.${d.campaign_id}` })),
-      { title: 'Write lifecycle definitions (Lead, MQL, SQL; candidate stages) with Sales', why: C.lifecycleGaps.length ? C.lifecycleGaps[0].gap : 'Shared definitions', owner: 'Growth + Sales leads', kpi: 'Definitions signed off', source: 'conversion.lifecycleGaps' },
+      { title: 'Write lifecycle definitions (Lead, MQL, SQL; trial, activation, PQL) with Sales and Product', why: C.lifecycleGaps.length ? C.lifecycleGaps[0].gap : 'Shared definitions', owner: 'Growth + Sales leads', kpi: 'Definitions signed off', source: 'conversion.lifecycleGaps' },
     ]),
     ...r('D60', [
       ...scaled.map((d) => ({ title: `Propose SCALE (+${Math.round(scale.DEFAULTS.maxIncrease * 100)}% max): ${d.campaign_id}`, why: d.reasons[d.reasons.length - 1].text, owner: 'Growth & Acquisition Manager → approval: Management', kpi: `Marginal cost ≤ €${d.evidence.target}`, source: `budget.decisions.${d.campaign_id}` })),

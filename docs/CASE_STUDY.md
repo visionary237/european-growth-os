@@ -1,22 +1,22 @@
 # Case study: European Growth OS
 
-*Portfolio project for a Head of Marketing Europe role. All figures come from a **simulated** run on an **entirely fictional** company (VELTRION Workforce Europe). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
+*Portfolio project for a Head of Marketing Europe role. All figures come from a **simulated** run on an **entirely fictional** company (QUORVELL People Cloud). It is not the hiring company and not any real company. The figures show what the system computes, not results it achieved.*
 
 ## Context
 
-VELTRION is a European multi-site staffing and talent-services group, active in FR, BE, NL, DE and ES, with IT and PL as candidate markets. Its marketing was run by a freelancer until 30 November, with two weeks of paid support. The company wants to:
+QUORVELL is a European B2B SaaS company selling HR and payroll software to SMEs (50–500 employees), active in FR, BE, NL, DE and ES, with IT and PL as candidate markets. Its marketing was run by a freelancer until 30 November, with two weeks of paid support. The company wants to:
 
 - internalise the function and recover every asset;
 - harmonise fragmented data;
-- grow two funnels that must never be mixed: B2B clients and candidates;
+- grow two motions that must never be mixed: sales-led (demo → opportunity → annual contract) and self-serve (free trial → activation → PQL → paid subscription);
 - decide where the next euro goes, country by country.
 
 ## Problem
 
 1. **Ownership risk.** 8 critical assets (ad accounts, tag container, landing pages, automations) sit in the freelancer's accounts.
-2. **Average metrics hide saturation.** Media CAC is €2,622, but the **marginal** CAC is €7,132. Adding budget to the current mix buys expensive clients.
-3. **The real ceiling is sales capacity.** France runs at 97% of its SQL capacity, so more French leads would not be worked.
-4. **Hidden costs.** Media is only part of the cost. The fully loaded marketing CAC is €3,082, and including sales it is €4,814.
+2. **Average metrics hide saturation.** Media CAC is €2,770, but the **marginal** CAC is €6,961. Adding budget to the current mix buys expensive customers.
+3. **The real ceiling is sales capacity.** France runs at 96% of its SQL capacity, so more French leads would not be worked.
+4. **Hidden costs.** Media is only part of the cost. The fully loaded marketing CAC is €3,253, and including sales it is €5,066.
 5. **AI without control is a liability.** Agents must never invent a number or act without approval.
 
 ## What the system does
@@ -25,7 +25,7 @@ VELTRION is a European multi-site staffing and talent-services group, active in 
 - Handover center: risks, rupture scenarios and a securing plan.
 - Outbound operations: 14 stages, with costs, capacity and blockers at each stage.
 - Email sequences: simulation and drafts only.
-- Paid, inbound and CRM views, with the client and candidate funnels kept apart.
+- Paid, inbound and CRM views, with the sales-led and self-serve funnels kept apart.
 - Brand and events.
 - FinOps: one ledger, 21 categories, shared costs counted once, 6 reconciliation checks.
 
@@ -46,10 +46,10 @@ VELTRION is a European multi-site staffing and talent-services group, active in 
 
 ## Key findings of the simulated run
 
-- **Reallocate before adding.** Campaign decisions: 2 SCALE, 11 OPTIMIZE, 3 TEST, 3 HOLD, 3 STOP. About €6k of the €57.6k monthly client budget cannot be placed efficiently under current constraints.
-- **Outbound is cheap but bounded by sales.** In FR it costs €274 per opportunity and €150 per meeting. The binding constraint is French sales capacity, not mailboxes or data.
-- **More budget is not the answer yet.** At +25% budget the multichannel engine keeps €13k unallocated: no channel clears the €1.5 GM-per-€ hurdle within its constraints.
-- **Playbooks travel with conditions.** The facility outbound playbook scores 88 for Germany, but its draft lists the adaptations first: native copy, AÜG review, bid recalibration, data coverage.
+- **Reallocate before adding.** Campaign decisions: 3 SCALE, 12 OPTIMIZE, 3 TEST, 0 HOLD, 4 STOP. About €14.6k of the €58.6k monthly sales-led budget cannot be placed efficiently under current constraints.
+- **Outbound is cheap but bounded by sales.** In FR it costs €336 per opportunity and €166 per qualified meeting. The binding constraint is French sales capacity, not mailboxes or data.
+- **More budget is not the answer yet.** At +25% budget the multichannel engine keeps €13.6k unallocated: no channel clears the €1.5 GM-per-€ hurdle within its constraints.
+- **Playbooks travel with conditions.** The multi-site outbound playbook scores 88 for Germany, but its draft lists the adaptations first: native copy, a works-council and data-protection (DSGVO) pack, bid recalibration, data coverage.
 
 ## Engineering choices
 

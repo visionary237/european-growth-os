@@ -2,12 +2,12 @@
 
 ## Decision per active campaign
 
-Inputs: media cost per result (CAC or cost per placement), marginal cost at current spend, the business-unit target, sample (results, months), response-curve elasticity, and country sales capacity (client funnel).
+Inputs: media cost per result (CAC or self-serve CAC), marginal cost at current spend, the business-unit target, sample (results, months), response-curve elasticity, and country sales capacity (client funnel).
 
 | Order | Condition | Decision |
 |---|---|---|
 | 1 | no target for the business unit / funnel | HOLD |
-| 2 | < 4 months or < min sample (5 clients / 20 placements) | TEST, or **STOP** if ≥ 4 months, spend ≥ 3× target and cost > 2× target (or no result) |
+| 2 | < 4 months or < min sample (5 customers / 20 paid subscriptions) | TEST, or **STOP** if ≥ 4 months, spend ≥ 3× target and cost > 2× target (or no result) |
 | 3 | cost > 1.5× target | STOP, unless marginal ≤ target (OPTIMIZE) or the market is in launch/test phase for < 9 months (OPTIMIZE, *launch-phase protection*) |
 | 4 | target < cost ≤ 1.5× target | OPTIMIZE |
 | 5 | cost ≤ target, elasticity ≤ 0 | OPTIMIZE (saturated, no response to spend) |
@@ -21,7 +21,7 @@ Confidence is high if results ≥ 2× the minimum, ≥ 6 months and curve R² �
 ## Allocation (per funnel pool)
 
 - Bounds: STOP → 0; TEST → max(current, channel minimum test budget), taken from the **exploration reserve** (10% by default); HOLD → current (up to +30% when the only blocker is capacity, so freed capacity can be reused); OPTIMIZE → −30% to current; SCALE → current to +30%.
-- Greedy €250 steps to the line with the highest marginal value: Δleads × lead→customer rate × value per result. Value = 12-month GM per new client, or 1 per placement.
+- Greedy €250 steps to the line with the highest marginal value: Δleads × lead→customer rate × value per result. Value = 12-month GM per new client, or 1 per paid self-serve subscription.
 - A client step is refused if it would push the country's projected SQLs above sales capacity.
 - Budget that cannot be placed is reported as `unallocated`, with the binding constraint.
 - Every output has `autoApply:false`. The engine never changes a real budget.

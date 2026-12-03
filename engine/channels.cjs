@@ -63,7 +63,7 @@ function profiles(D, cfg = DEFAULTS) {
 
   // Organic & content — partition of the FR content hub (same data as the V1 SEO campaign)
   const assets = Object.fromEntries((D.contentAssets || []).map((a) => [a.id, a]));
-  const seoCamp = D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-CLI');
+  const seoCamp = D.performance.filter((r) => r.campaign_id === 'FR-SEO-ALL-SL');
   const s2c = sum(seoCamp, (r) => r.sqls) ? sum(seoCamp, (r) => r.customers) / sum(seoCamp, (r) => r.sqls) : 0;
   for (const [family, types] of [['organic', ['article', 'guide', 'landing_page']], ['content', ['lead_magnet', 'webinar_replay']]]) {
     const cp = (D.contentPerformance || []).filter((x) => assets[x.asset_id] && types.includes(assets[x.asset_id].type));

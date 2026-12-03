@@ -19,7 +19,7 @@ Senior growth analyst for the multichannel acquisition layer. You turn the modul
 Contract: `agents/acquisition-agent/contract.json` (input = module output, output = shared agent contract).
 
 ## Method
-1. Identify best and worst campaigns on CAC / cost per placement.
+1. Identify best and worst campaigns on CAC / self-serve CAC (cost per paid subscription).
 2. Report campaigns whose response curve cannot be fitted and why.
 3. Summarise the RUBICON outbound lane without restating its internals.
 

@@ -1,47 +1,49 @@
-# Executive report · VELTRION Workforce Europe (fictional)
+# Executive report · QUORVELL People Cloud (fictional)
 
 > SIMULATED DATA — fictional company, synthetic figures. As of 2026-12-02.
 
 ## Headline numbers
-- **New B2B clients:** 224
-- **Pipeline generated:** €11,566,680
-- **Client revenue (observed):** €4,767,384
-- **Gross margin (observed):** €1,106,378
-- **Marketing investment (fully loaded):** €984,203
-- **Marketing contribution:** €122,175
-- **Marketing ROI:** 12.4%
-- **Media CAC:** €2,622
-- **Marketing CAC (fully loaded):** €3,082
-- **Full CAC incl. sales:** €4,814
-- **Marginal CAC:** €7,132
-- **Placements (candidate funnel):** 1,973
-- **Budget variance:** −€3,862
+- **New B2B clients:** 214
+- **Pipeline generated:** €11,831,472
+- **Client revenue (observed):** €1,714,835
+- **ARR run-rate (sales-led, observed):** €3,674,340
+- **Monthly logo churn (observed):** 1.2%
+- **Gross margin (observed):** €1,337,890
+- **Marketing investment (fully loaded):** €991,273
+- **Marketing contribution:** €346,617
+- **Marketing ROI:** 35%
+- **Media CAC:** €2,770
+- **Marketing CAC (fully loaded):** €3,253
+- **Full CAC incl. sales:** €5,066
+- **Marginal CAC:** €6,961
+- **Paid subscriptions (self-serve):** 1,953
+- **Budget variance:** −€4,762
 
 ## Objectives vs results (demo targets)
-- **FR:** new clients on track (160 / 120) · pipeline eur on track (7,963,092 / 6,500,000) · placements behind (1,032 / 1,500) · media cac eur on track (2,300 / 3,000)
-- **BE:** new clients behind (24 / 30) · pipeline eur on track (1,404,108 / 1,400,000) · placements on track (485 / 260) · media cac eur on track (3,018 / 3,200)
-- **NL:** new clients at risk (28 / 32) · pipeline eur at risk (1,548,912 / 1,600,000) · placements at risk (294 / 300) · media cac eur on track (3,053 / 3,200)
-- **DE:** new clients behind (7 / 15) · pipeline eur behind (556,152 / 900,000) · placements at risk (109 / 120) · media cac eur behind (7,836 / 4,500)
-- **ES:** new clients on track (5 / 3) · pipeline eur behind (94,416 / 150,000) · placements on track (53 / 40) · media cac eur on track (1,294 / 3,000)
+- **FR:** new clients on track (154 / 120) · pipeline eur on track (8,019,996 / 6,500,000) · paid subscriptions at risk (996 / 1,100) · media cac eur on track (2,493 / 3,000)
+- **BE:** new clients behind (21 / 30) · pipeline eur at risk (1,223,388 / 1,400,000) · paid subscriptions on track (485 / 400) · media cac eur on track (3,195 / 3,200)
+- **NL:** new clients on track (35 / 32) · pipeline eur on track (2,046,240 / 1,600,000) · paid subscriptions on track (334 / 320) · media cac eur on track (2,423 / 3,200)
+- **DE:** new clients behind (3 / 15) · pipeline eur behind (499,692 / 900,000) · paid subscriptions at risk (103 / 120) · media cac eur behind (16,980 / 4,500)
+- **ES:** new clients behind (1 / 3) · pipeline eur behind (42,156 / 150,000) · paid subscriptions at risk (35 / 40) · media cac eur behind (6,060 / 3,000)
 
 ## Top risks
 - [critical] 8 marketing assets not owned by the company: 12 days of paid freelance support left. Meta Business portfolio & ad account, Google Tag Manager container, Search Console · .de domain…
-- [high] Sales capacity FR at 97%: Additional leads in this market would not be worked; scaling is blocked by sales, not marketing.
-- [high] 5 client campaign(s) saturated: Marginal cost ≥ 2× average on FR-LI-TEMP-CLI, FR-LI-PERM-CLI, FR-META-TEMP-CLI, NL-LI-PERM-CLI, DE-LI-TEMP-CLI.
+- [high] Sales capacity FR at 96%: Additional leads in this market would not be worked; scaling is blocked by sales, not marketing.
+- [high] 6 client campaign(s) saturated: Marginal cost ≥ 2× average on FR-GS-CORE-SL, FR-LI-CORE-SL, FR-LI-PAY-SL, FR-META-CORE-SL, FR-OUT-MULTI-SL, BE-LI-CORE-SL.
 - [high] Meta Ads owned by freelancer: Ad account in freelancer portfolio
 - [high] GA4 + Tag Manager owned by freelancer: GTM container owned by freelancer
 - [high] No-code landing page builder owned by freelancer: Hosted in freelancer workspace
 
 ## Recommended decisions (approval required)
-- SCALE: 2 campaign(s)
-- OPTIMIZE: 11 campaign(s)
+- SCALE: 3 campaign(s)
+- OPTIMIZE: 12 campaign(s)
 - TEST: 3 campaign(s)
-- HOLD: 3 campaign(s)
-- STOP: 3 campaign(s)
-- Client acquisition: 224 new clients for €587,240 media/campaign spend; media CAC €2,622, fully loaded €3,082.
-- Marginal CAC (€7,132) is 2.7× the average: the portfolio is past its efficient spend level in several cells.
-- Reallocation proposal: 3 STOP, 2 SCALE; €6,057 of the current €57,625 monthly client budget cannot be placed efficiently under current constraints.
-- Candidate acquisition: 1973 placements at €126 per placement.
+- HOLD: 0 campaign(s)
+- STOP: 4 campaign(s)
+- Client acquisition: 214 new clients for €592,870 media/campaign spend; media CAC €2,770, fully loaded €3,253.
+- Marginal CAC (€6,961) is 2.5× the average: the portfolio is past its efficient spend level in several cells.
+- Reallocation proposal: 4 STOP, 3 SCALE; €14,623 of the current €58,577 monthly client budget cannot be placed efficiently under current constraints.
+- Self-serve acquisition: 1953 paid subscriptions at €128 per paid subscription.
 - Handover: 8 critical asset risks, 12 day(s) of paid support left.
 
 ## Next 30 days
@@ -54,9 +56,10 @@
 - Secure: Lead routing & nurture automations — Transfer ownership / grant company admin, then remove personal access.
 - Secure: Personal logins used for platform 2FA — Transfer ownership / grant company admin, then remove personal access.
 - Freeze the tracking plan: document GA4 key events, dedupe lead events, UTM convention — Every KPI depends on it.
-- Propose STOP: FR-META-TEMP-CLI — 12 months and €34,860 spent (≥ 3× target) with 3 result(s): average cost €11,620 vs target €3,000.
-- Propose STOP: BE-LI-TEMP-CLI — 12 months and €31,680 spent (≥ 3× target) with 4 result(s): average cost €7,920 vs target €3,000.
-- Propose STOP: DE-LI-TEMP-CLI — 6 months and €25,120 spent (≥ 3× target) with 2 result(s): average cost €12,560 vs target €3,000.
-- Write lifecycle definitions (Lead, MQL, SQL; candidate stages) with Sales — Lifecycle stages exist; MQL definition not written down.
+- Propose STOP: FR-META-CORE-SL — Average cost €7,502 is 2.5× the €3,000 target over 5 results.
+- Propose STOP: BE-LI-CORE-SL — Average cost €5,872 is 1.96× the €3,000 target over 5 results.
+- Propose STOP: DE-GS-CORE-SL — 6 months and €28,880 spent (≥ 3× target) with 3 result(s): average cost €9,627 vs target €3,000.
+- Propose STOP: DE-LI-CORE-SL — 6 months and €22,060 spent (≥ 3× target) with 0 result(s): average cost undefined vs target €3,000.
+- Write lifecycle definitions (Lead, MQL, SQL; trial, activation, PQL) with Sales and Product — Lifecycle stages exist; MQL definition not written down.
 
 _Generated by European Growth OS from engine outputs. Every figure is reproducible with `npm run demo`._

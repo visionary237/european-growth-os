@@ -1,9 +1,9 @@
 id,keyword,country,intent,monthly_volume_index,difficulty_index,current_position,target_asset_id,synthetic
-KW-01,temp staffing agency logistics,FR,transactional,68,20,,CT-03,true
-KW-02,interim entrepôt,FR,transactional,20,40,,,true
-KW-03,multi-site cleaning contract,FR,commercial,39,63,,CT-05,true
-KW-04,uitzendbureau logistiek,BE,transactional,41,85,,CT-09,true
-KW-05,Zeitarbeit Lager,DE,transactional,28,72,,,true
-KW-06,Arbeitnehmerüberlassung Kosten,DE,commercial,51,85,24,CT-10,true
-KW-07,shift scheduling template,FR,informational,26,68,,,true
-KW-08,ETT logística,ES,transactional,61,46,,,true
+KW-01,démo logiciel rh,FR,transactional,68,20,,CT-03,true
+KW-02,logiciel rh pme,FR,transactional,20,40,22,CT-01,true
+KW-03,logiciel paie multi-sociétés,FR,commercial,98,39,,CT-05,true
+KW-04,hr software kmo,BE,transactional,98,27,,CT-09,true
+KW-05,HR Software KMU,DE,transactional,51,85,,,true
+KW-06,Personalsoftware Mittelstand,DE,commercial,49,67,25,CT-10,true
+KW-07,modèle checklist onboarding,FR,informational,61,46,,,true
+KW-08,software rrhh pymes,ES,transactional,79,86,,,true

@@ -13,7 +13,7 @@ function objectivesVsResults(D, V1) {
     const c = V1.audit.byCountry.find((x) => x.country === o.country) || { client: {}, candidate: {} };
     const val = (k, f = 'client') => (c[f][k] ? c[f][k].value : null);
     const row = (metric, actual, target, better) => ({ metric, actual, target, attainment: isNum(actual) && target ? round(actual / target, 3) : null, status: !isNum(actual) ? 'no_data' : better === 'low' ? (actual <= target ? 'on_track' : 'behind') : actual >= target ? 'on_track' : actual >= 0.85 * target ? 'at_risk' : 'behind' });
-    return { country: o.country, source: o.source, rows: [row('new_clients', val('customers'), o.new_clients_target, 'high'), row('pipeline_eur', val('pipeline_generated'), o.pipeline_target_eur, 'high'), row('placements', val('customers', 'candidate'), o.placements_target, 'high'), row('media_cac_eur', val('cac'), o.cac_cap_eur, 'low')] };
+    return { country: o.country, source: o.source, rows: [row('new_clients', val('customers'), o.new_clients_target, 'high'), row('pipeline_eur', val('pipeline_generated'), o.pipeline_target_eur, 'high'), row('paid_subscriptions', val('customers', 'candidate'), o.placements_target, 'high'), row('media_cac_eur', val('cac'), o.cac_cap_eur, 'low')] };
   });
 }
 
@@ -65,12 +65,15 @@ function commandCenter(D, V1, V2) {
   const gm = sum(D.revenue, (r) => r.gross_margin_eur), rev = sum(D.revenue, (r) => r.revenue_eur);
   const alloc = V1.budget.allocation.client;
   const lastGm = (() => { const ms = uniq(D.revenue.map((r) => r.month)).sort(); return sum(D.revenue.filter((r) => r.month === ms[ms.length - 1]), (r) => r.gross_margin_eur); })();
+  const lastRev = (() => { const ms = uniq(D.revenue.map((r) => r.month)).sort(); return sum(D.revenue.filter((r) => r.month === ms[ms.length - 1]), (r) => r.revenue_eur); })();
   const churn = D.customers.filter((c) => c.churned_month).length / Math.max(1, D.revenue.length);
   const forecast = [1, 2, 3].map((h) => ({ horizon: `M+${h}`, newClients: round(alloc.totals.proposedResults, 1), gmRunRate: round(lastGm * Math.pow(1 - churn, h), 0), basis: 'base allocation projection + existing-client margin decayed by observed churn (model, not a commitment)' }));
   const kpis = [
     { id: 'new_clients', label: 'New B2B clients', value: k.customers.value, unit: 'count', drill: { view: 'run-paid' } },
     { id: 'pipeline', label: 'Pipeline generated', value: k.pipeline_generated.value, unit: 'EUR', drill: { view: 'run-crm' } },
     { id: 'revenue', label: 'Client revenue (observed)', value: round(rev, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
+    { id: 'arr', label: 'ARR run-rate (sales-led, observed)', value: round(lastRev * 12, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
+    { id: 'logo_churn', label: 'Monthly logo churn (observed)', value: round(churn, 4), unit: 'ratio', drill: { view: 'run-crm' } },
     { id: 'gross_margin', label: 'Gross margin (observed)', value: round(gm, 0), unit: 'EUR', drill: { view: 'scale-countries' } },
     { id: 'marketing_investment', label: 'Marketing investment (fully loaded)', value: V2.finops.registry.marketing, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'contribution', label: 'Marketing contribution', value: ue.marketing_contribution.value, unit: 'EUR', drill: { view: 'run-finops' } },
@@ -79,7 +82,7 @@ function commandCenter(D, V1, V2) {
     { id: 'loaded_cac', label: 'Marketing CAC (fully loaded)', value: ue.marketing_cac_fully_loaded.value, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'full_cac', label: 'Full CAC incl. sales', value: ue.full_cac_incl_sales.value, unit: 'EUR', drill: { view: 'run-finops' } },
     { id: 'marginal_cac', label: 'Marginal CAC', value: ue.marginal_cac.value, unit: 'EUR', drill: { view: 'scale-marginal' } },
-    { id: 'placements', label: 'Placements (candidate funnel)', value: kc.customers.value, unit: 'count', drill: { view: 'run-paid' } },
+    { id: 'placements', label: 'Paid subscriptions (self-serve)', value: kc.customers.value, unit: 'count', drill: { view: 'run-paid' } },
     { id: 'budget_variance', label: 'Budget variance', value: V2.finops.budgetVariance.total.variance, unit: 'EUR', drill: { view: 'run-finops' } },
   ];
   return { kpis, objectives: objectivesVsResults(D, V1), countries: countryPerformance(D, V1, V2), forecast, allocation: { client: { budget: alloc.budget, proposed: alloc.totals.proposedSpend, unallocated: alloc.unallocated }, channels: V2.channels.allocation }, risks: risks(D, V1, V2), opportunities: [

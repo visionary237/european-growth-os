@@ -1,6 +1,6 @@
 id,period,country,new_clients_target,pipeline_target_eur,placements_target,cac_cap_eur,source
-OBJ-FR,2025-12/2026-11,FR,120,6500000,1500,3000,demo target (illustrative)
-OBJ-BE,2025-12/2026-11,BE,30,1400000,260,3200,demo target (illustrative)
-OBJ-NL,2025-12/2026-11,NL,32,1600000,300,3200,demo target (illustrative)
+OBJ-FR,2025-12/2026-11,FR,120,6500000,1100,3000,demo target (illustrative)
+OBJ-BE,2025-12/2026-11,BE,30,1400000,400,3200,demo target (illustrative)
+OBJ-NL,2025-12/2026-11,NL,32,1600000,320,3200,demo target (illustrative)
 OBJ-DE,2025-12/2026-11,DE,15,900000,120,4500,demo target (illustrative)
 OBJ-ES,2025-12/2026-11,ES,3,150000,40,3000,demo target (illustrative)

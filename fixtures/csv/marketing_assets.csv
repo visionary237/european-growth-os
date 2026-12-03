@@ -2,7 +2,7 @@ id,category,name,platform,owner_type,admin_access_company,documented,last_verifi
 AS-01,campaign_history,"Google Ads account (search, all countries)",Google Ads,company,true,true,2026-11-20,available,false,,Company MCC owns the account; freelancer has standard access.
 AS-02,ad_accounts,Meta Business portfolio & ad account,Meta,freelancer,false,false,,partial,false,ownership,Ad account sits in the freelancer’s business portfolio. Company is only an advertiser partner.
 AS-03,ad_accounts,LinkedIn Campaign Manager account,LinkedIn,company,true,false,2026-11-18,available,false,,Company page admin confirmed; billing on company card.
-AS-04,ad_accounts,"Job board employer accounts (FR, BE, NL, DE)",Job boards,company,true,true,2026-11-15,available,false,,
+AS-04,ad_accounts,"Review-site vendor profiles & PPC (FR, BE, NL, DE)",Review sites,company,true,true,2026-11-15,available,false,,
 AS-05,asset_ownership,Domain names & DNS,Registrar,company,true,true,2026-11-10,available,false,,
 AS-06,analytics,GA4 property (main site),Google Analytics 4,company,true,false,2026-11-12,partial,true,tracking,Key events exist but their definitions are not documented; two duplicate lead events suspected.
 AS-07,analytics,Google Tag Manager container,GTM,freelancer,false,false,,partial,true,ownership,Container created under the freelancer’s account; company has read access only.
@@ -10,7 +10,7 @@ AS-08,search_console,Search Console · .fr / .be / .nl,Search Console,company,tr
 AS-09,search_console,Search Console · .de domain,Search Console,freelancer,false,false,,missing,false,ownership,Verified via the freelancer’s DNS TXT record only.
 AS-10,crm,CRM (company instance),CRM,company,true,true,2026-11-25,available,true,,Lifecycle stages exist; MQL definition not written down.
 AS-11,crm,Lead source & UTM conventions,CRM,freelancer,true,false,,partial,true,documentation,UTM naming changed in May 2026; mapping table not provided.
-AS-12,audiences,"LinkedIn matched audiences (HR directors, hiring managers)",LinkedIn,freelancer,true,false,,partial,true,documentation,Source lists and consent basis not documented.
+AS-12,audiences,"LinkedIn matched audiences (HR directors, finance managers)",LinkedIn,freelancer,true,false,,partial,true,documentation,Source lists and consent basis not documented.
 AS-13,audiences,Meta custom & lookalike audiences,Meta,freelancer,false,false,,missing,true,ownership,Lives in the freelancer’s portfolio (see AS-02).
 AS-14,ad_creatives,Creative library (source files),Shared drive,freelancer,false,false,,missing,false,ownership,Only exported PNG/MP4 received; layered source files not handed over.
 AS-15,ad_creatives,Brand guidelines,Shared drive,company,true,true,2026-09-01,available,false,,
