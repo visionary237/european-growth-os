@@ -268,3 +268,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 a.btn { color: var(--text-primary); font-weight: 500; } a.btn.primary { color: #fff; } a.btn.primary:hover { background: var(--accent); filter: brightness(1.08); }
 a.btn.ghost { border-color: transparent; background: transparent; color: var(--accent); }
 .pnav a.btn.primary { color: #fff; }
+body.curated #tour-start { display: none; }
+.concepts { gap: 8px; flex-wrap: wrap; }
+.concept { padding: 8px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-1); font-weight: 600; }

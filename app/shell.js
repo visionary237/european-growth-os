@@ -463,56 +463,45 @@
   const tag = (kind) => h('span', { class: `ptag ptag-${kind}` }, { sim: 'Simulé · observé', model: 'Modèle · estimation', proj: 'Projection', op: 'Opérationnel dans la démo', part: 'Partiel', out: 'Hors de cette version' }[kind]);
   const big = (v) => h('div', { class: 'big-num' }, v);
   function presentNav(cur) {
-    return h('nav', { class: 'pnav', 'aria-label': 'Parcours' }, [['home', 'Accueil'], ['strategy', 'Stratégie · Direction générale']].map(([id, l]) => h('a', { href: `#${id}`, 'aria-current': cur === id ? 'page' : null }, l)), h('a', { href: '#app', class: 'btn primary small' }, 'Manipuler le logiciel →'));
+    return h('nav', { class: 'pnav', 'aria-label': 'Parcours' }, [['home', 'Accueil'], ['strategy', 'Stratégie · Direction générale']].map(([id, l]) => h('a', { href: `#${id}`, 'aria-current': cur === id ? 'page' : null }, l)), h('a', { href: '#run-outbound', class: 'btn primary small' }, 'Voir l’outil →'));
   }
   function landing() {
     const k = KX();
     const paths = [
-      ['strategy', '01', 'Explorer la stratégie', 'Direction générale', 'Cinq indicateurs, trois décisions, les prochaines actions. Chaque chiffre est expliqué simplement et mène à son détail.'],
-      ['app', '02', 'Manipuler le logiciel', 'Démonstration complète', 'Les 31 écrans du logiciel : passation, acquisition, FinOps, playbooks, agents IA, scaling européen. Les filtres relancent le moteur en direct.'],
+      ['strategy', '01', 'Explorer la stratégie', 'Direction générale', 'L’essentiel en un écran.'],
+      ['run-outbound', '02', 'Voir l’outil en action', 'Prospection et agents IA', 'Le pilotage du quotidien : prospection, missions des agents IA, validations.'],
     ];
     return [h('section', { class: 'landing' },
-      h('div', { class: 'pill', style: 'display:inline-block' }, `Un projet de ${AUTHOR} · Candidature Growth Marketing Manager Europe`),
+      h('div', { class: 'pill', style: 'align-self:flex-start' }, `Un projet de ${AUTHOR} · Candidature Growth Marketing Manager Europe`),
       h('h1', {}, 'Ma vision du poste de Growth Marketing Manager Europe, matérialisée sous forme de logiciel.'),
-      h('p', { class: 'lede' }, 'European Growth OS montre comment je reprendrais en main le marketing d’une entreprise européenne, comment je piloterais sa marque et sa croissance dans cinq pays, et comment je rendrais compte à la direction du coût complet de chaque décision.'),
+      h('p', { class: 'lede' }, 'Un outil de pilotage du marketing européen au quotidien.'),
       h('div', { class: 'paths' }, paths.map(([v, n, t, sub, d]) => h('a', { href: `#${v}`, class: `path-card${v === 'strategy' ? ' primary' : ''}` }, h('span', { class: 'n' }, n), h('b', {}, t), h('span', { class: 'sub' }, sub), h('span', { class: 'muted' }, d), h('span', { class: 'go' }, 'Commencer →')))),
-      h('div', { class: 'landing-foot muted small' }, `Cas d’étude : ${D0.meta.company.name.replace(' (fictional)', '')}, éditeur SaaS B2B fictif (logiciel RH et paie pour PME). Toutes les données sont simulées : ce ne sont ni des résultats commerciaux, ni des données de l’entreprise qui recrute. Résultat clé simulé : ${num(k.new_clients.value)} nouveaux clients en 12 mois pour un coût complet de ${eur(k.full_cac.value)} par client, ventes incluses.`))];
+      h('div', { class: 'landing-foot muted small' }, `Cas fictif : ${D0.meta.company.name.replace(' (fictional)', '')}, éditeur SaaS B2B. Données simulées.`))];
   }
 
   // ── Strategy: executive summary for general management ──
   function strategy() {
-    const k = KX(); const cap = M.budget.capacity.find((c) => c.country === 'FR'); const al = M.budget.allocation.client; const dc = M.budget.decisionCounts;
-    const ss = M.audit.company.candidate;
+    const k = KX(); const cap = M.budget.capacity.find((c) => c.country === 'FR'); const dc = M.budget.decisionCounts;
     const KP = [
-      ['new_clients', num(k.new_clients.value), 'Nouveaux clients (12 mois)', 'Contrats signés via le parcours commercial (démo → contrat).', 'sim', 'run-paid'],
-      ['arr', eurK(k.arr.value), 'Revenu récurrent annualisé (ARR)', 'Revenu du dernier mois × 12, clients du parcours commercial.', 'sim', 'scale-countries'],
-      ['full_cac', eur(k.full_cac.value), 'Coût complet d’un nouveau client', 'Tous les coûts marketing du parcours commercial + les coûts commerciaux, divisés par les nouveaux clients.', 'sim', 'run-finops'],
-      ['marginal_cac', eur(k.marginal_cac.value), 'Coût du prochain client', `Ce que coûterait un client de plus avec le mix actuel : ${(k.marginal_cac.value / k.media_cac.value).toFixed(1).replace('.', ',')} fois le coût moyen.`, 'model', 'scale-marginal'],
-      ['contribution', eurK(k.contribution.value), 'Contribution du marketing', 'Marge brute des clients − tous les coûts marketing. Prudente : le revenu des abonnements en essai gratuit n’est pas encore attribué.', 'sim', 'run-finops'],
+      [num(k.new_clients.value), 'Nouveaux clients (12 mois)', 'sim'],
+      [eurK(k.arr.value), 'Revenu récurrent annualisé (ARR)', 'sim'],
+      [eur(k.full_cac.value), 'Coût complet d’un nouveau client', 'sim'],
+      [eur(k.marginal_cac.value), 'Coût du prochain client', 'model'],
+      [eurK(k.contribution.value), 'Contribution du marketing', 'sim'],
     ];
-    const D30 = M.reporting.roadmap.filter((r) => r.horizon === 'D30');
     return [h('section', { class: 'exec' },
-      h('div', { class: 'muted small' }, `Executive summary · ${D0.meta.company.name.replace(' (fictional)', '')} (fictif) · données simulées`),
-      h('h1', {}, 'Ce que la direction doit retenir'),
-      h('p', { class: 'lede' }, 'Le marketing produit des clients, mais l’euro supplémentaire coûte déjà cher et la France est limitée par sa capacité commerciale. La priorité est de sécuriser, puis de réallouer avant d’augmenter le budget.'),
-      h('h2', {}, 'Cinq indicateurs stratégiques'),
-      h('div', { class: 'grid g5' }, KP.map(([id, v, l, d, t, view]) => h('button', { type: 'button', class: 'kpi-tile exec-kpi', onclick: () => go(view) }, h('div', { class: 'label' }, l), big(v), h('div', { class: 'muted small' }, d), tag(t), h('span', { class: 'chip-link' }, 'Détail →')))),
-      h('p', { class: 'muted small' }, `Parcours en essai gratuit, suivi à part : ${num(ss.customers.value)} abonnements payants à ${eur(ss.cost_per_placement.value)} par abonnement (objectif 150 €).`),
-      h('h2', {}, 'Trois décisions majeures'),
+      h('div', { class: 'muted small' }, `${D0.meta.company.name.replace(' (fictional)', '')} (fictif) · données simulées`),
+      h('h1', {}, 'Ce que la direction peut retenir'),
+      h('h2', {}, 'Cinq indicateurs'),
+      h('div', { class: 'grid g5' }, KP.map(([v, l, t]) => h('div', { class: 'kpi-tile exec-kpi' }, h('div', { class: 'label' }, l), big(v), tag(t)))),
+      h('h2', {}, 'Trois décisions'),
       h('div', { class: 'grid g3' },
-        card('1 · Sécuriser avant d’optimiser', link('run-handover', 'Détail'), h('p', {}, `${M.handover.riskCounts.critical} actifs critiques (comptes publicitaires, tags, landing pages, automatisations) sont encore détenus par le freelance, avec ${M.handover.supportDaysLeft} jours de support restants.`), h('p', { class: 'muted small' }, 'Échéance : avant la fin du support payé.')),
-        card('2 · Réallouer avant d’augmenter', link('scale-budget', 'Détail'), h('p', {}, `Arrêter ${dc.STOP} campagnes, en renforcer ${dc.SCALE}. Dépense mensuelle : ${eur(al.totals.currentSpend)} → ${eur(al.totals.proposedSpend)}, pour ${num(al.totals.proposedResults, 1)} nouveaux clients projetés par mois au lieu de ${num(al.totals.currentResults, 1)}.`), tag('proj')),
-        card('3 · Lever la limite commerciale', link('scale-marginal', 'Détail'), h('p', {}, `La France utilise ${pct(cap.utilization, 0)} de sa capacité commerciale : renforcer l’équipe de vente avant d’ajouter du budget marketing, et piloter la croissance en Belgique et en Allemagne.`), tag('sim'))),
-      h('div', { class: 'grid g2', style: 'margin-top:12px' },
-        card('Prochaines actions', null, h('ul', { class: 'list' }, D30.slice(0, 6).map((r) => h('li', {}, r.title)), D30.length > 6 ? h('li', { class: 'muted' }, `+ ${D30.length - 6} autres actions`) : null)),
-        card('Projections du modèle', tag('proj'), table([{ label: 'Horizon', key: 'horizon' }, { label: 'Nouveaux clients / mois', num: true, render: (r) => num(r.newClients, 1) }, { label: 'Marge brute mensuelle', num: true, render: (r) => eurK(r.gmRunRate) }], V2.executive.forecast), h('p', { class: 'muted small' }, 'Projection à partir de l’allocation proposée et du churn observé. Ce n’est pas un engagement.'))),
-      h('h2', {}, 'Comprendre en une minute'),
-      h('div', { class: 'grid g4' },
-        card('CAC marginal', null, h('p', {}, 'Le coût moyen dit combien a coûté un client. Le CAC marginal dit combien coûtera le suivant. Quand il dépasse nettement la moyenne, ajouter du budget détruit de la valeur.')),
-        card('Coût complet de la croissance', null, h('p', {}, 'Média + outils + prestataires + équipe marketing + coûts commerciaux, chaque coût compté une seule fois. C’est le vrai prix d’un client.')),
-        card('Saturation commerciale', null, h('p', {}, 'Si les commerciaux ne peuvent pas traiter plus de leads, en acheter davantage ne crée pas de clients. Il faut d’abord augmenter la capacité de vente.')),
-        card('Arbitrage budgétaire', null, h('p', {}, 'Chaque euro va là où il rapporte le plus, dans les limites de chaque canal et de chaque pays. L’argent qui ne trouve pas d’usage rentable reste non alloué.'))),
-      h('div', { class: 'flex', style: 'margin-top:16px' }, h('a', { href: '#govern-command', class: 'btn primary' }, 'Tous les détails · Executive Command Center'), h('a', { href: '#govern-report', class: 'btn' }, 'Rapport de direction')))];
+        card('1 · Sécuriser', null, h('p', {}, `${M.handover.riskCounts.critical} actifs critiques sous gestion du free-lance.`)),
+        card('2 · Réallouer avant d’augmenter', null, h('p', {}, `${dc.STOP} campagnes à arrêter, ${dc.SCALE} à renforcer.`)),
+        card('3 · Lever la limite commerciale', null, h('p', {}, `France à ${pct(cap.utilization, 0)} de sa capacité commerciale.`))),
+      h('h2', {}, '1 min'),
+      h('div', { class: 'flex concepts' }, ['CAC marginal', 'Coût complet de la croissance', 'Saturation commerciale', 'Arbitrage budgétaire'].map((t) => h('span', { class: 'concept' }, t))),
+      h('div', { class: 'flex', style: 'margin-top:16px' }, h('a', { href: '#run-outbound', class: 'btn primary' }, 'Voir l’outil en action →')))];
   }
 
   // ═════════════ router ═════════════
@@ -522,22 +511,29 @@
     ['SCALE', 'European expansion', [['scale-countries', 'Country performance', countriesView], ['scale-channels', 'Multichannel scale', channelsView], ['scale-outbound-sim', 'Outbound scale simulator', outboundSimView], ['scale-budget', 'Budget allocation', () => U.v1.budgetView()], ['scale-marginal', 'Marginal economics & capacity', () => U.v1.scaleView()], ['scale-transfer', 'Transferability & localization', transferView], ['scale-roadmap', 'Expansion roadmap', expansionView]]],
     ['GOVERN', 'Executive command', [['govern-command', 'Executive command center', commandCenter], ['govern-report', 'Executive report', reportView], ['govern-risks', 'Risks & dependencies', risksView], ['govern-coverage', 'Role coverage matrix', coverageView]]],
   ];
+  // Curated by default: the daily cockpit (outbound + AI team). Full software with ?complet (for the interview).
+  const FULL = /[?&]complet\b/.test(location.search);
+  const CURATED = [['RUN', 'Prospection', ['run-outbound', 'run-sequences']], ['BUILD', 'Équipe IA', ['build-workforce', 'build-mission', 'build-approvals']]];
   const PRESENT = { home: ['PRESENT', 'Accueil', landing], strategy: ['PRESENT', 'Stratégie', strategy] };
   const VIEWS = { ...PRESENT, app: ['HOME', 'Welcome', home] };
   for (const [sp, , items] of SPACES) for (const [id, label, fn] of items) VIEWS[id] = [sp, label, fn];
   const VIEW_LABEL = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [k, v[1]]));
+  const SHOWN = FULL ? SPACES : CURATED.map(([sp, sub, ids]) => [sp, sub, ids.map((id) => [id, VIEWS[id][1], VIEWS[id][2]])]);
+  const ALLOWED = new Set(['home', 'strategy', ...SHOWN.flatMap(([, , items]) => items.map((x) => x[0]))]);
+  if (!FULL) document.body.classList.add('curated');
   const LEGACY = { overview: 'run-overview', handover: 'run-handover', market: 'build-market', acquisition: 'run-paid', conversion: 'run-crm', budget: 'scale-budget', experiments: 'build-experiments', scale: 'scale-marginal', roadmap: 'govern-command' };
   state.navOpen = Object.assign({ RUN: true, BUILD: true, SCALE: true, GOVERN: true }, store.get('gos-nav', {}));
 
   function renderNav(current) {
     const nav = document.getElementById('nav');
-    nav.replaceChildren(h('a', { href: '#home', class: 'top' }, '← Parcours de présentation'), h('a', { href: '#app', class: 'top', 'aria-current': current === 'app' ? 'page' : null }, 'Welcome'),
-      ...SPACES.map(([sp, sub, items]) => h('div', { class: 'group', 'data-open': String(!!state.navOpen[sp]) }, h('button', { type: 'button', class: 'group-head', style: `--g:var(--space-${sp})`, 'aria-expanded': String(!!state.navOpen[sp]), onclick: () => { state.navOpen[sp] = !state.navOpen[sp]; store.set('gos-nav', state.navOpen); renderNav(current); } }, h('span', { class: 'dot' }), sp, h('span', { class: 'sub' }, sub), h('span', { class: 'chev' }, '▾')),
+    nav.replaceChildren(h('a', { href: '#home', class: 'top' }, '← Accueil'), FULL ? h('a', { href: '#app', class: 'top', 'aria-current': current === 'app' ? 'page' : null }, 'Welcome') : h('a', { href: '#strategy', class: 'top' }, 'Stratégie'),
+      ...SHOWN.map(([sp, sub, items]) => h('div', { class: 'group', 'data-open': String(!!state.navOpen[sp]) }, h('button', { type: 'button', class: 'group-head', style: `--g:var(--space-${sp})`, 'aria-expanded': String(!!state.navOpen[sp]), onclick: () => { state.navOpen[sp] = !state.navOpen[sp]; store.set('gos-nav', state.navOpen); renderNav(current); } }, h('span', { class: 'dot' }), sp, h('span', { class: 'sub' }, sub), h('span', { class: 'chev' }, '▾')),
         h('div', { class: 'items' }, items.map(([id, label]) => h('a', { href: `#${id}`, 'aria-current': id === current ? 'page' : null, onclick: () => document.body.classList.remove('nav-open') }, label))))));
   }
   function render() {
     let id = (location.hash || '#home').slice(1);
     if (LEGACY[id]) id = LEGACY[id];
+    if (!FULL && !ALLOWED.has(id)) id = id === 'home' || !location.hash ? 'home' : 'run-outbound';
     const v = VIEWS[id] || VIEWS.home; if (!VIEWS[id]) id = 'home';
     renderNav(id);
     const present = v[0] === 'PRESENT'; document.body.classList.toggle('present', present);

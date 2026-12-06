@@ -14,12 +14,10 @@
 
 ## Two entry paths
 
-The demo opens on two paths, with the technical navigation hidden until you choose the second one:
+1. **Explorer la stratégie** — one screen for general management: five indicators, three decisions.
+2. **Voir l’outil en action** — the daily cockpit: outbound operations, email sequences, AI team, mission control, approval center.
 
-1. **Explorer la stratégie — Direction générale.** An executive summary: five strategic indicators, three major decisions, the next actions, model projections clearly labelled as projections, and one-minute explanations of the key concepts. Every tile opens its detailed screen.
-2. **Manipuler le logiciel — Démonstration complète.** The full software (31 screens, RUN / BUILD / SCALE / GOVERN) with the original 90-second tour.
-
-Campaign codes are shown as business labels in the interface (e.g. `FR-GS-CORE-SL` → *Search · RH Core · FR*); the codes remain in the data, exports and evidence paths.
+The full software (31 screens, RUN / BUILD / SCALE / GOVERN, 90-second tour) opens with `?complet` in the URL, e.g. `demo.html?complet#app`.
 
 ## The software tour (path 3)
 
