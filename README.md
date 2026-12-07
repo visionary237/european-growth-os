@@ -15,7 +15,7 @@
 ## Two entry paths
 
 1. **Explorer la stratégie** — one screen for general management: five indicators, three decisions.
-2. **Voir l’outil en action** — the daily cockpit: outbound operations, email sequences, AI team, mission control, approval center.
+2. **Voir l’outil en action** — the daily cockpit, starting with the AI team: AI agents, mission control, approval center, outbound operations, email sequences.
 
 The full software (31 screens, RUN / BUILD / SCALE / GOVERN, 90-second tour) opens with `?complet` in the URL, e.g. `demo.html?complet#app`.
 

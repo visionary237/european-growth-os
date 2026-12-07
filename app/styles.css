@@ -271,3 +271,8 @@ a.btn.ghost { border-color: transparent; background: transparent; color: var(--a
 body.curated #tour-start { display: none; }
 .concepts { gap: 8px; flex-wrap: wrap; }
 .concept { padding: 8px 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-1); font-weight: 600; }
+.team-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); text-decoration: none; color: var(--text-primary); }
+.team-strip:hover, .team-strip:focus-visible { border-color: var(--accent); }
+.team-avatars { display: flex; flex-wrap: wrap; gap: 10px; }
+.team-av { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 56px; }
+.team-strip .go { color: var(--accent); font-weight: 600; }

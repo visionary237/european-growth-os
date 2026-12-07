@@ -463,19 +463,20 @@
   const tag = (kind) => h('span', { class: `ptag ptag-${kind}` }, { sim: 'Simulé · observé', model: 'Modèle · estimation', proj: 'Projection', op: 'Opérationnel dans la démo', part: 'Partiel', out: 'Hors de cette version' }[kind]);
   const big = (v) => h('div', { class: 'big-num' }, v);
   function presentNav(cur) {
-    return h('nav', { class: 'pnav', 'aria-label': 'Parcours' }, [['home', 'Accueil'], ['strategy', 'Stratégie · Direction générale']].map(([id, l]) => h('a', { href: `#${id}`, 'aria-current': cur === id ? 'page' : null }, l)), h('a', { href: '#run-outbound', class: 'btn primary small' }, 'Voir l’outil →'));
+    return h('nav', { class: 'pnav', 'aria-label': 'Parcours' }, [['home', 'Accueil'], ['strategy', 'Stratégie · Direction générale'], ['build-workforce', 'Équipe IA']].map(([id, l]) => h('a', { href: `#${id}`, 'aria-current': cur === id ? 'page' : null }, l)), h('a', { href: '#build-workforce', class: 'btn primary small' }, 'Voir l’outil →'));
   }
   function landing() {
     const k = KX();
     const paths = [
       ['strategy', '01', 'Explorer la stratégie', 'Direction générale', 'L’essentiel en un écran.'],
-      ['run-outbound', '02', 'Voir l’outil en action', 'Prospection et agents IA', 'Le pilotage du quotidien : prospection, missions des agents IA, validations.'],
+      ['build-workforce', '02', 'Voir l’outil en action', 'Agents IA et prospection', 'Le pilotage du quotidien : l’équipe d’agents IA, leurs missions, la prospection et les validations.'],
     ];
     return [h('section', { class: 'landing' },
       h('div', { class: 'pill', style: 'align-self:flex-start' }, `Un projet de ${AUTHOR} · Candidature Growth Marketing Manager Europe`),
       h('h1', {}, 'Ma vision du poste de Growth Marketing Manager Europe, matérialisée sous forme de logiciel.'),
       h('p', { class: 'lede' }, 'Un outil de pilotage du marketing européen au quotidien.'),
       h('div', { class: 'paths' }, paths.map(([v, n, t, sub, d]) => h('a', { href: `#${v}`, class: `path-card${v === 'strategy' ? ' primary' : ''}` }, h('span', { class: 'n' }, n), h('b', {}, t), h('span', { class: 'sub' }, sub), h('span', { class: 'muted' }, d), h('span', { class: 'go' }, 'Commencer →')))),
+      h('a', { href: '#build-workforce', class: 'team-strip', 'aria-label': 'Découvrir l’équipe IA' }, h('div', { class: 'team-avatars' }, V2.workforce.identities.map((i) => h('span', { class: 'team-av', title: `${i.name} · ${i.role}` }, avatar(i.id, 40), h('span', { class: 'small' }, i.name)))), h('span', { class: 'go' }, `Mon équipe de ${V2.workforce.identities.length} agents IA →`)),
       h('div', { class: 'landing-foot muted small' }, `Cas fictif : ${D0.meta.company.name.replace(' (fictional)', '')}, éditeur SaaS B2B. Données simulées.`))];
   }
 
@@ -501,7 +502,7 @@
         card('3 · Lever la limite commerciale', null, h('p', {}, `France à ${pct(cap.utilization, 0)} de sa capacité commerciale.`))),
       h('h2', {}, '1 min'),
       h('div', { class: 'flex concepts' }, ['CAC marginal', 'Coût complet de la croissance', 'Saturation commerciale', 'Arbitrage budgétaire'].map((t) => h('span', { class: 'concept' }, t))),
-      h('div', { class: 'flex', style: 'margin-top:16px' }, h('a', { href: '#run-outbound', class: 'btn primary' }, 'Voir l’outil en action →')))];
+      h('div', { class: 'flex', style: 'margin-top:16px' }, h('a', { href: '#build-workforce', class: 'btn primary' }, 'Voir l’outil en action →')))];
   }
 
   // ═════════════ router ═════════════
@@ -513,7 +514,7 @@
   ];
   // Curated by default: the daily cockpit (outbound + AI team). Full software with ?complet (for the interview).
   const FULL = /[?&]complet\b/.test(location.search);
-  const CURATED = [['RUN', 'Prospection', ['run-outbound', 'run-sequences']], ['BUILD', 'Équipe IA', ['build-workforce', 'build-mission', 'build-approvals']]];
+  const CURATED = [['BUILD', 'Équipe IA', ['build-workforce', 'build-mission', 'build-approvals']], ['RUN', 'Prospection', ['run-outbound', 'run-sequences']]];
   const PRESENT = { home: ['PRESENT', 'Accueil', landing], strategy: ['PRESENT', 'Stratégie', strategy] };
   const VIEWS = { ...PRESENT, app: ['HOME', 'Welcome', home] };
   for (const [sp, , items] of SPACES) for (const [id, label, fn] of items) VIEWS[id] = [sp, label, fn];
@@ -533,7 +534,7 @@
   function render() {
     let id = (location.hash || '#home').slice(1);
     if (LEGACY[id]) id = LEGACY[id];
-    if (!FULL && !ALLOWED.has(id)) id = id === 'home' || !location.hash ? 'home' : 'run-outbound';
+    if (!FULL && !ALLOWED.has(id)) id = id === 'home' || !location.hash ? 'home' : 'build-workforce';
     const v = VIEWS[id] || VIEWS.home; if (!VIEWS[id]) id = 'home';
     renderNav(id);
     const present = v[0] === 'PRESENT'; document.body.classList.toggle('present', present);
