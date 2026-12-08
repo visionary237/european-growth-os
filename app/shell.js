@@ -468,14 +468,14 @@
   function landing() {
     const k = KX();
     const paths = [
-      ['strategy', '01', 'Explorer la stratégie', 'Direction générale', 'L’essentiel en un écran.'],
-      ['build-workforce', '02', 'Voir l’outil en action', 'Agents IA et prospection', 'Le pilotage du quotidien : l’équipe d’agents IA, leurs missions, la prospection et les validations.'],
+      ['strategy', 'Explorer la stratégie', 'Direction générale', 'L’essentiel en un écran.', 'Ouvrir le résumé direction'],
+      ['build-workforce', 'Voir l’outil en action', 'Agents IA et prospection', 'Le pilotage du quotidien : l’équipe d’agents IA, leurs missions, la prospection et les validations.', 'Ouvrir l’équipe IA'],
     ];
     return [h('section', { class: 'landing' },
-      h('div', { class: 'pill', style: 'align-self:flex-start' }, `Un projet de ${AUTHOR} · Candidature Growth Marketing Manager Europe`),
+      h('div', { class: 'byline' }, `${AUTHOR} · Candidature Growth Marketing Manager Europe`),
       h('h1', {}, 'Ma vision du poste de Growth Marketing Manager Europe, matérialisée sous forme de logiciel.'),
       h('p', { class: 'lede' }, 'Un outil de pilotage du marketing européen au quotidien.'),
-      h('div', { class: 'paths' }, paths.map(([v, n, t, sub, d]) => h('a', { href: `#${v}`, class: `path-card${v === 'strategy' ? ' primary' : ''}` }, h('span', { class: 'n' }, n), h('b', {}, t), h('span', { class: 'sub' }, sub), h('span', { class: 'muted' }, d), h('span', { class: 'go' }, 'Commencer →')))),
+      h('div', { class: 'paths' }, paths.map(([v, t, sub, d, cta]) => h('a', { href: `#${v}`, class: `path-card${v === 'strategy' ? ' primary' : ''}` }, h('b', {}, t), h('span', { class: 'sub' }, sub), h('span', { class: 'muted' }, d), h('span', { class: 'go' }, `${cta} →`)))),
       h('a', { href: '#build-workforce', class: 'team-strip', 'aria-label': 'Découvrir l’équipe IA' }, h('div', { class: 'team-avatars' }, V2.workforce.identities.map((i) => h('span', { class: 'team-av', title: `${i.name} · ${i.role}` }, avatar(i.id, 40), h('span', { class: 'small' }, i.name)))), h('span', { class: 'go' }, `Mon équipe de ${V2.workforce.identities.length} agents IA →`)),
       h('div', { class: 'landing-foot muted small' }, `Cas fictif : ${D0.meta.company.name.replace(' (fictional)', '')}, éditeur SaaS B2B. Données simulées.`))];
   }
@@ -499,9 +499,9 @@
       h('div', { class: 'grid g3' },
         card('1 · Sécuriser', null, h('p', {}, `${M.handover.riskCounts.critical} actifs critiques sous gestion du free-lance.`)),
         card('2 · Réallouer avant d’augmenter', null, h('p', {}, `${dc.STOP} campagnes à arrêter, ${dc.SCALE} à renforcer.`)),
-        card('3 · Lever la limite commerciale', null, h('p', {}, `France à ${pct(cap.utilization, 0)} de sa capacité commerciale.`))),
+        card('3 · Lever la limite commerciale', null, h('p', {}, `France à ${pct(cap.utilization, 0)} de sa capacité commerciale.`), h('div', { class: 'progress-row' }, h('span', {}, 'Capacité commerciale utilisée · FR'), h('b', {}, pct(cap.utilization, 0))), h('div', { class: `progress${cap.utilization >= 0.9 ? ' warn' : ''}`, role: 'progressbar', 'aria-valuenow': Math.round(cap.utilization * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': 'Capacité commerciale utilisée en France' }, h('i', { style: `width:${Math.min(100, cap.utilization * 100)}%` })))),
       h('h2', {}, '1 min'),
-      h('div', { class: 'flex concepts' }, ['CAC marginal', 'Coût complet de la croissance', 'Saturation commerciale', 'Arbitrage budgétaire'].map((t) => h('span', { class: 'concept' }, t))),
+      h('div', { class: 'flex concepts' }, [['CAC marginal', 'Ce que coûte le prochain client, pas le client moyen.'], ['Coût complet de la croissance', 'Média, outils, prestataires, équipe et ventes : chaque coût compté une fois.'], ['Saturation commerciale', 'Quand les commerciaux ne peuvent plus traiter de leads supplémentaires.'], ['Arbitrage budgétaire', 'Chaque euro va là où il rapporte le plus, dans les limites de chaque canal.']].map(([t, d]) => h('span', { class: 'concept', tabindex: '0' }, t, h('span', { class: 'hc', role: 'tooltip' }, h('b', {}, t), d)))),
       h('div', { class: 'flex', style: 'margin-top:16px' }, h('a', { href: '#build-workforce', class: 'btn primary' }, 'Voir l’outil en action →')))];
   }
 
@@ -513,28 +513,29 @@
     ['GOVERN', 'Executive command', [['govern-command', 'Executive command center', commandCenter], ['govern-report', 'Executive report', reportView], ['govern-risks', 'Risks & dependencies', risksView], ['govern-coverage', 'Role coverage matrix', coverageView]]],
   ];
   // Curated by default: the daily cockpit (outbound + AI team). Full software with ?complet (for the interview).
-  const FULL = /[?&]complet\b/.test(location.search);
+  let FULL = /[?&]complet\b/.test(location.search) || store.get('gos-full', false) === true;
   const CURATED = [['BUILD', 'Équipe IA', ['build-workforce', 'build-mission', 'build-approvals']], ['RUN', 'Prospection', ['run-outbound', 'run-sequences']]];
   const PRESENT = { home: ['PRESENT', 'Accueil', landing], strategy: ['PRESENT', 'Stratégie', strategy] };
   const VIEWS = { ...PRESENT, app: ['HOME', 'Welcome', home] };
   for (const [sp, , items] of SPACES) for (const [id, label, fn] of items) VIEWS[id] = [sp, label, fn];
   const VIEW_LABEL = Object.fromEntries(Object.entries(VIEWS).map(([k, v]) => [k, v[1]]));
-  const SHOWN = FULL ? SPACES : CURATED.map(([sp, sub, ids]) => [sp, sub, ids.map((id) => [id, VIEWS[id][1], VIEWS[id][2]])]);
-  const ALLOWED = new Set(['home', 'strategy', ...SHOWN.flatMap(([, , items]) => items.map((x) => x[0]))]);
-  if (!FULL) document.body.classList.add('curated');
+  const shown = () => (FULL ? SPACES : CURATED.map(([sp, sub, ids]) => [sp, sub, ids.map((id) => [id, VIEWS[id][1], VIEWS[id][2]])]));
+  const allowed = () => new Set(['home', 'strategy', ...shown().flatMap(([, , items]) => items.map((x) => x[0]))]);
+  document.body.classList.toggle('curated', !FULL);
   const LEGACY = { overview: 'run-overview', handover: 'run-handover', market: 'build-market', acquisition: 'run-paid', conversion: 'run-crm', budget: 'scale-budget', experiments: 'build-experiments', scale: 'scale-marginal', roadmap: 'govern-command' };
   state.navOpen = Object.assign({ RUN: true, BUILD: true, SCALE: true, GOVERN: true }, store.get('gos-nav', {}));
 
   function renderNav(current) {
     const nav = document.getElementById('nav');
     nav.replaceChildren(h('a', { href: '#home', class: 'top' }, '← Accueil'), FULL ? h('a', { href: '#app', class: 'top', 'aria-current': current === 'app' ? 'page' : null }, 'Welcome') : h('a', { href: '#strategy', class: 'top' }, 'Stratégie'),
-      ...SHOWN.map(([sp, sub, items]) => h('div', { class: 'group', 'data-open': String(!!state.navOpen[sp]) }, h('button', { type: 'button', class: 'group-head', style: `--g:var(--space-${sp})`, 'aria-expanded': String(!!state.navOpen[sp]), onclick: () => { state.navOpen[sp] = !state.navOpen[sp]; store.set('gos-nav', state.navOpen); renderNav(current); } }, h('span', { class: 'dot' }), sp, h('span', { class: 'sub' }, sub), h('span', { class: 'chev' }, '▾')),
-        h('div', { class: 'items' }, items.map(([id, label]) => h('a', { href: `#${id}`, 'aria-current': id === current ? 'page' : null, onclick: () => document.body.classList.remove('nav-open') }, label))))));
+      ...shown().map(([sp, sub, items]) => h('div', { class: 'group', 'data-open': String(!!state.navOpen[sp]) }, h('button', { type: 'button', class: 'group-head', style: `--g:var(--space-${sp})`, 'aria-expanded': String(!!state.navOpen[sp]), onclick: () => { state.navOpen[sp] = !state.navOpen[sp]; store.set('gos-nav', state.navOpen); renderNav(current); } }, h('span', { class: 'dot' }), sp, h('span', { class: 'sub' }, sub), h('span', { class: 'chev' }, '▾')),
+        h('div', { class: 'items' }, items.map(([id, label]) => h('a', { href: `#${id}`, 'aria-current': id === current ? 'page' : null, onclick: () => document.body.classList.remove('nav-open') }, label))))),
+      h('label', { class: 'switch-row' }, h('span', {}, 'Afficher tous les écrans'), h('button', { type: 'button', role: 'switch', class: 'switch', 'aria-checked': String(FULL), 'aria-label': 'Afficher tous les écrans', onclick: () => { FULL = !FULL; store.set('gos-full', FULL); document.body.classList.toggle('curated', !FULL); toast(FULL ? 'Tous les écrans sont affichés' : 'Version simplifiée'); if (!FULL && !allowed().has(render.last)) location.hash = '#build-workforce'; else render(); } })));
   }
   function render() {
     let id = (location.hash || '#home').slice(1);
     if (LEGACY[id]) id = LEGACY[id];
-    if (!FULL && !ALLOWED.has(id)) id = id === 'home' || !location.hash ? 'home' : 'build-workforce';
+    if (!FULL && !allowed().has(id)) id = id === 'home' || !location.hash ? 'home' : 'build-workforce';
     const v = VIEWS[id] || VIEWS.home; if (!VIEWS[id]) id = 'home';
     renderNav(id);
     const present = v[0] === 'PRESENT'; document.body.classList.toggle('present', present);

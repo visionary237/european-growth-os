@@ -17,7 +17,9 @@
 1. **Explorer la stratégie** — one screen for general management: five indicators, three decisions.
 2. **Voir l’outil en action** — the daily cockpit, starting with the AI team: AI agents, mission control, approval center, outbound operations, email sequences.
 
-The full software (31 screens, RUN / BUILD / SCALE / GOVERN, 90-second tour) opens with `?complet` in the URL, e.g. `demo.html?complet#app`.
+The full software (31 screens, RUN / BUILD / SCALE / GOVERN, 90-second tour) opens with the **Afficher tous les écrans** switch at the bottom of the sidebar, or with `?complet` in the URL.
+
+Design layer: shadcn/ui-style tokens (zinc neutrals, near-black primary actions, one radius scale, switch, tabs, badges, progress, hover cards) and the Impeccable rules (no numbered section labels, no eyebrow chips, specific calls to action, visible labels). Charts keep the validated data palette.
 
 ## The software tour (path 3)
 
